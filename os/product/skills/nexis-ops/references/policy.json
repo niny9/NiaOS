@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "timezone": "Asia/Shanghai",
+  "plan_gate": "allow_sourced_plan_with_pending_close",
+  "plan_gate_authorization": "2026-11-20 本聊天用户明确选择：按已有明确计划继续发布，未结事项单独追踪",
+  "lease_seconds": 7200,
+  "max_transient_attempts": 3
+}

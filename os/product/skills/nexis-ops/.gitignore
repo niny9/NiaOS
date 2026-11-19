@@ -1,0 +1,3 @@
+.nexis-ops/
+*.private.json
+__pycache__/

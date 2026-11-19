@@ -1,0 +1,26 @@
+{
+  "timezone": "Asia/Shanghai",
+  "identity": {
+    "wrapper_path": null,
+    "expected_app_id": null,
+    "chat_id": null
+  },
+  "base_token": null,
+  "tables": {
+    "weekly": null,
+    "progress": null,
+    "monthly": null,
+    "equity": null,
+    "decisions": null
+  },
+  "views": {
+    "weekly": null,
+    "monthly": null,
+    "progress_form": null
+  },
+  "policy_sources": {
+    "roster_history": null,
+    "equity_rules": null,
+    "latest_plan": null
+  }
+}

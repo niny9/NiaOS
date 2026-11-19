@@ -47,3 +47,7 @@ data/*.db
 # Cache
 .cache/
 archive/
+
+# NEXIS private runtime and local configuration
+.nexis-ops/
+*.private.json

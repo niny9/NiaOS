@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEXIS 副业监控"
+  short_description: "统一副业周月任务、交付证据、权益结算与失败恢复的执行规则"
+  default_prompt: "使用 $nexis-ops 核对 NEXIS 整体进度，区分已完成、待核验与阻塞，并按授权执行对应阶段。"

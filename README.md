@@ -12,7 +12,7 @@ NiaOS/
 │   │   ├── data/         # 数据存储
 │   │   └── *.md          # 文档和报告
 │   ├── content/          # 内容策略、Skills 与制作工作流
-│   └── product/          # 产品操作系统（待完善）
+│   └── product/          # 产品与副业监控工作流
 └── README.md
 ```
 
@@ -26,6 +26,12 @@ NiaOS/
 `按我的账号定位做 HTML`。完整模板见 [SKILL.md](os/content/skills/xiaohongshu/nia-xhs-topic-gate/SKILL.md)，
 与 `nia-xhs-interactive-html`（原称 `nia-xhs-html`）的协同见
 [接入工作流](os/content/workflows/nia-xhs-content-gate.md)。
+
+## Product OS - 产品与副业监控
+
+[NEXIS 统一进度监控](os/product/README.md)将周月目标、任务证据、周会、权益结算和失败恢复放在同一个入口，保留六个既有触发时间。源码、配置示例和22项本地测试位于 [nexis-ops](os/product/skills/nexis-ops/SKILL.md)。
+
+本仓库保存可复用公开版本；实际飞书标识、成员信息、授权政策、运行回执与凭证保留在本地。上传代码不自动启动调度或执行结算。
 
 ## Invest OS - 投资对账系统
 
@@ -84,7 +90,7 @@ python3 ~/.agents/skills/investment-workflow/runner.py full \
   - 自动化层: 待完善（Rockflow MCP、Telegram Bot）
 
 - **Content OS**: 规划中
-- **Product OS**: 规划中
+- **Product OS**: 已接入 NEXIS 统一进度监控；真实调度与经营效果继续验收
 
 ## 开发理念
 
