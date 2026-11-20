@@ -1,6 +1,6 @@
 # Product OS
 
-管理产品与副业的计划、交付、证据、经营结果和运行状态。当前接入NEXIS统一进度监控。
+管理产品与副业的计划、交付、证据、经营结果和运行状态。当前包含产品实操方法论与NEXIS统一进度监控。
 
 ## NEXIS统一监控
 
@@ -32,3 +32,18 @@ python3 os/product/skills/nexis-ops/scripts/ops.py period --id nexus --due 2026-
 ```
 
 已通过22项本地测试与Skill结构检查。真实调度、后台持续运行、线上权限及经营效果仍需在线核验；本机锁不替代远端事务。
+
+## 产品实操方法论
+
+入口：[nia-product-os/SKILL.md](skills/nia-product-os/SKILL.md)。由真实产品实践整理为9个能力域、27项内置与5项同级任务指引，覆盖研究、诊断、机会、分流、PRD/BRD、交付、同口径复测与复盘。
+
+本地CLI支持来源与事实校验、SELF/PRD/BRD分流、用户研究门禁、交付输入检查、同口径复测、实验校准条件和资产净节时核算。32项指引由agent执行；企业数据库、知识库、部署和设计工具仍需实际配置，不能把目录规模当作接通数量。
+
+```bash
+python3 os/product/skills/nia-product-os/scripts/product_os.py catalog
+python3 os/product/skills/nia-product-os/scripts/product_os.py gate os/product/skills/nia-product-os/examples/synthetic.json matrix
+python3 -m unittest discover -s os/product/skills/nia-product-os/tests -v
+```
+
+通过26项本地测试与Skill结构校验。公开示例全部为合成输入；本次原始照片、公司指标、项目事实及个人Career OS更新保留在私有库。
+

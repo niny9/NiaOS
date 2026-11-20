@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "project_id": "synthetic-demo",
+  "sources": [
+    {
+      "id": "S1",
+      "reference": "synthetic interview fixture"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "A synthetic user needs a simpler decision path",
+      "source_ids": [
+        "S1"
+      ],
+      "status": "reported",
+      "observed_at": "2026-11-20",
+      "event_date": null
+    }
+  ],
+  "research": {
+    "reviewed": true,
+    "source_ids": [
+      "S1"
+    ],
+    "needs": "Reduce decision steps; synthetic fixture only"
+  },
+  "prior_art": {
+    "checked": false
+  },
+  "decision": {
+    "can_self_deliver": false,
+    "own_system_change": true,
+    "external_system_change": false,
+    "decided_by": "synthetic PM",
+    "reason": "Requires owned service change"
+  },
+  "metric": {
+    "name": "Synthetic task completion rate",
+    "unit": "ratio",
+    "population": "eligible devices",
+    "numerator": "completed devices",
+    "denominator": "eligible devices",
+    "dedup_key": "device_id",
+    "join_grain": "device",
+    "window_days": 7,
+    "timezone": "Asia/Shanghai",
+    "event_version": "v1",
+    "filters": {
+      "environment": "synthetic"
+    },
+    "proxy": false
+  },
+  "baseline": {
+    "metric": {
+      "name": "Synthetic task completion rate",
+      "unit": "ratio",
+      "population": "eligible devices",
+      "numerator": "completed devices",
+      "denominator": "eligible devices",
+      "dedup_key": "device_id",
+      "join_grain": "device",
+      "window_days": 7,
+      "timezone": "Asia/Shanghai",
+      "event_version": "v1",
+      "filters": {
+        "environment": "synthetic"
+      },
+      "proxy": false
+    },
+    "period_start": "2026-10-01",
+    "source_ref": "synthetic baseline",
+    "numerator": 20,
+    "denominator": 100
+  },
+  "retest": {
+    "metric": {
+      "name": "Synthetic task completion rate",
+      "unit": "ratio",
+      "population": "eligible devices",
+      "numerator": "completed devices",
+      "denominator": "eligible devices",
+      "dedup_key": "device_id",
+      "join_grain": "device",
+      "window_days": 7,
+      "timezone": "Asia/Shanghai",
+      "event_version": "v1",
+      "filters": {
+        "environment": "synthetic"
+      },
+      "proxy": false
+    },
+    "period_start": "2026-10-08",
+    "source_ref": "synthetic retest",
+    "numerator": 25,
+    "denominator": 100
+  },
+  "experiment": {
+    "hypothesis": "Fewer steps increase completion",
+    "okr": "Task completion",
+    "budget": 0,
+    "assignment_unit": "device",
+    "primary_metric": "Synthetic task completion rate",
+    "mde": 0.05,
+    "duration_days": 7,
+    "guardrails": [
+      "errors",
+      "latency"
+    ]
+  },
+  "archive_ref": "synthetic archive",
+  "stakeholders": [
+    "synthetic PM"
+  ],
+  "trd_ref": "synthetic TRD",
+  "git_branch": "example",
+  "deployment": {
+    "status": "success",
+    "receipt": "synthetic fixture, not a real deployment"
+  }
+}

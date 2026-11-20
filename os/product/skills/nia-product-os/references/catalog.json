@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "source": "User supplied methodology screenshots, reviewed 2026-11-20",
+  "counts": {
+    "built_in": 27,
+    "peer": 5
+  },
+  "implementation": "32 reviewed workflow recipes, not 32 implemented service integrations",
+  "recipes": [
+    {
+      "id": "c-end-benchmark",
+      "domain": "竞品与市场",
+      "stage": "L0",
+      "inputs": "截图、版本、采集日期",
+      "outputs": "页面—模块—功能对比、竞争策略与行动",
+      "rule": "区分截图观察与推断；保留来源",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "c-end-benchmark-homefeed",
+      "domain": "竞品与市场",
+      "stage": "L0",
+      "inputs": "多平台首页截图",
+      "outputs": "顶部栏、导航、资源位、信息流四份对比及总报告",
+      "rule": "用同类场景与账号状态比较",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "c-end-benchmark-detail",
+      "domain": "竞品与市场",
+      "stage": "L0",
+      "inputs": "多平台门店页截图",
+      "outputs": "头部品牌、中部决策、底部交易对比及总报告",
+      "rule": "价格、库存、优惠需同时间条件",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "ai-capability-watch",
+      "domain": "竞品与市场",
+      "stage": "L0",
+      "inputs": "已验证竞品能力及上次快照",
+      "outputs": "能力对比、增量变化、业务启示",
+      "rule": "未实测标文档观察；不把公告当全量可用",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "ai-tech-radar",
+      "domain": "技术研究",
+      "stage": "L0",
+      "inputs": "研究问题、截止日、官方来源",
+      "outputs": "模型、论文、评测、框架、协议技术雷达",
+      "rule": "十赛道三层是原目录结构；本地按任务筛选，未给出的分类不臆造",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "opportunity-discovery",
+      "domain": "需求与机会",
+      "stage": "L2.5",
+      "inputs": "市场竞品、OKR缺口、复盘、构想之一及来源",
+      "outputs": "5–10候选、ICE依据、前三候选",
+      "rule": "先判断是否需要立项；评分不等于实测ROI",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "user-demand-research",
+      "domain": "需求与机会",
+      "stage": "L0.5",
+      "inputs": "二级数据、媒体、用户原声与样本限制",
+      "outputs": "诉求、人群、证据矩阵、能力待办",
+      "rule": "每项标来源与反证；数据诊断不能替代用户需求证据",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "kb-prior-art-search",
+      "domain": "需求与机会",
+      "stage": "L2.5",
+      "inputs": "候选问题、已授权知识库",
+      "outputs": "内部重复建设与可复用资产清单",
+      "rule": "无知识库访问明确未查重，不伪装零命中",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "requires_configured_adapter"
+    },
+    {
+      "id": "ai-scenario-exhaust",
+      "domain": "AI产品设计",
+      "stage": "L3",
+      "inputs": "业务方向、人群、任务",
+      "outputs": "14列场景表",
+      "rule": "区分真实诉求与构想；不得伪造用户原声",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "ai-story-mockup",
+      "domain": "AI产品设计",
+      "stage": "L3",
+      "inputs": "场景、用户任务、可用能力",
+      "outputs": "六屏故事及可交互HTML",
+      "rule": "标示模拟数据、失败与返回路径",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-write",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "已确认分流、上游材料、问题与边界",
+      "outputs": "PRD、BRD、方案或纪要",
+      "rule": "机会落地先分流；保留本人取舍、依赖与验收",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-iterate",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "旧版文档、反馈与来源",
+      "outputs": "章节级差异补丁",
+      "rule": "保留未受影响内容与修订原因",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-analyze",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "待评审文档、目标",
+      "outputs": "3–5个关键问题、证据与可执行修正",
+      "rule": "消息仅草稿；任务无发送授权时不发送",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-overlap-audit",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "文档当前版本",
+      "outputs": "重合清单、建议保留位置、差异",
+      "rule": "先展示删除建议；按用户已授权范围改动",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-to-mockup",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "PRD与界面约束",
+      "outputs": "HTML预览或设计工具输入",
+      "rule": "验证状态、关键行动、错误恢复；原型不当交付",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-doc-swimlane",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "系统角色、接口、时序",
+      "outputs": "Mermaid时序或泳道图",
+      "rule": "标同步异步、超时、重试、责任边界",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "pm-structure-diagram",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "方案模块、依赖",
+      "outputs": "模块结构总图",
+      "rule": "与正文一致；本地优先Mermaid，可按需导出",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "waimai-prd-brd-format",
+      "domain": "文档与评审",
+      "stage": "L5",
+      "inputs": "团队明确格式模板",
+      "outputs": "符合团队格式的文档",
+      "rule": "原团队模板未提供时使用本地通用模板并明确适配",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "cross-team-alignment",
+      "domain": "协作与提需",
+      "stage": "L6",
+      "inputs": "项目档案、OKR、真实参与方",
+      "outputs": "责任、优先级、截止日和对齐事项",
+      "rule": "不得编造负责人或替他人承诺排期",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "req-translate",
+      "domain": "协作与提需",
+      "stage": "L6",
+      "inputs": "已确认PRD章节",
+      "outputs": "前后端、算法、平台字段与接口需求",
+      "rule": "明确来源、类型、单位、空值、刷新、错误与验收",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "experiment-design",
+      "domain": "目标实验复盘",
+      "stage": "L4",
+      "inputs": "假设、OKR、预算、基线、实验单位",
+      "outputs": "分组、MDE、样本、窗口、护栏、归因计划",
+      "rule": "样本量假设显式；实际数据缺失则只交设计",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "prd-h2-alignment",
+      "domain": "目标实验复盘",
+      "stage": "L6",
+      "inputs": "PRD、项目档案、当期OKR",
+      "outputs": "KR贡献证据与叙述",
+      "rule": "预期贡献与已实现结果分开；不自动加能力分",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "doc-iteration-review",
+      "domain": "目标实验复盘",
+      "stage": "L9",
+      "inputs": "各版本、反馈与决策记录",
+      "outputs": "变更链、反馈来源、修改类型、待查事项",
+      "rule": "版本缺失不补写历史",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "playbook-distill",
+      "domain": "目标实验复盘",
+      "stage": "L9",
+      "inputs": "多个真实项目、结果与反例",
+      "outputs": "适用条件、实践、反模式",
+      "rule": "单案例标候选规律；反例回到机会判断",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "agent-reach",
+      "domain": "工具",
+      "stage": "L0",
+      "inputs": "明确资料问题和已授权来源",
+      "outputs": "可追溯资料与日期",
+      "rule": "使用当前可用连接器；缺源留缺口",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "requires_configured_adapter"
+    },
+    {
+      "id": "xingyun-deploy-watch",
+      "domain": "工具",
+      "stage": "L7",
+      "inputs": "部署标识与访问能力",
+      "outputs": "真实成功、失败、超时和日志回执",
+      "rule": "本地无部署访问；不因代码生成而宣称上线",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "requires_configured_adapter"
+    },
+    {
+      "id": "ai-ms-discover",
+      "domain": "工具",
+      "stage": "L3",
+      "inputs": "识别任务及已授权服务目录",
+      "outputs": "候选服务、schema、payload与限制",
+      "rule": "源目录提及19项服务但未提供明细，不能虚构服务",
+      "origin": "built_in",
+      "availability": "local_guided_recipe",
+      "external_execution": "requires_configured_adapter"
+    },
+    {
+      "id": "jd-waimai-data-analysis",
+      "domain": "数据增长闭环",
+      "stage": "L1",
+      "inputs": "取数目的、表结构、指标契约、权限",
+      "outputs": "只读SQL、行级结果与口径",
+      "rule": "先核对分区、去重键、关联粒度；没有连接只生成查询方案",
+      "origin": "peer",
+      "availability": "local_guided_recipe",
+      "external_execution": "requires_configured_adapter"
+    },
+    {
+      "id": "waimai-card-funnel-analytics",
+      "domain": "数据增长闭环",
+      "stage": "L1/L2",
+      "inputs": "权益生命周期与同口径数据",
+      "outputs": "开卡、渗透、续卡、使用漏斗及人群策略",
+      "rule": "分母分别定义；点击不替代购买与权益兑现",
+      "origin": "peer",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "growth-diagnose",
+      "domain": "数据增长闭环",
+      "stage": "L2",
+      "inputs": "已核对的来—转—回指标",
+      "outputs": "前三原因假设和优先级行动",
+      "rule": "相关性不当根因证明；转需求研究或实验假设",
+      "origin": "peer",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "scene-to-product-matrix",
+      "domain": "数据增长闭环",
+      "stage": "L3",
+      "inputs": "已审阅用户调研、场景与能力约束",
+      "outputs": "功能、成本、依赖与优先级矩阵",
+      "rule": "必须有用户研究；未验证ROI单列假设，不按它做已验证排序",
+      "origin": "peer",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    },
+    {
+      "id": "experiment-loop-closure",
+      "domain": "数据增长闭环",
+      "stage": "L4",
+      "inputs": "实验记录、分流决策或同口径结果",
+      "outputs": "Flow0发现、A分流、B回收、C校准",
+      "rule": "部署成功不是实验结果；复测与基线口径必须一致",
+      "origin": "peer",
+      "availability": "local_guided_recipe",
+      "external_execution": "not_automatic"
+    }
+  ]
+}
