@@ -65,3 +65,10 @@
 
 项目材料归档使用 [增量流程](../../../workflows/project-progress-to-capability.md)。本地 Skill 缓存须与所记录的 GitHub commit 一致；旧 CLI 的十一维输出保留为中间结果，不覆盖十二维评审合同。公开发布入口为 [Career OS](../../../README.md)，内部 HR 答卷只通过私有索引引用。
 
+## 2026-11-27 战略更新绑定
+
+公开策略沿用[strategy-directions](../../../project-evidence/strategy-directions.md)，在原文追加年度计划与Decision Registry脱敏摘录，不新建平行OS或公开私有配置副本。私有 `config/career_strategy.json` 的 `strategy_revision`、`annual_plan_2027` 与 `config/timeline.json` 的同名年度计划共享决策ID；历史修订保留旧值，阶段Gate优先于旧Top3。2027建议目标不回填历史成绩。
+
+本次定位到既有 `~/career-os/data/decisions/2026-W37-decisions-2026-09-08.json` 及其Markdown视图，新增决定追加到同一Registry，旧记录及日期保留。仅将该Registry及对应视图绑定为外部现存台账，不把旧目录恢复为第二运行根。准确路径写在私有 `data/projects/runtime_binding.json` 的 `registry_bindings`；其余旧目录只读。Learning Log及其中Judgment段可沿用已核验的历史引用；未定位独立Insight库时不新建、不声称写入。
+
+私有策略/时间线/矩阵和本地Skill缓存按目标文件更新，保留原事实及分数。公开提交只含脱敏战略与方法；私有Registry、个人数据、公司指标、凭据不stage或push。沿用每周一已有自动任务，本次不创建、不修改任务或调度配置。

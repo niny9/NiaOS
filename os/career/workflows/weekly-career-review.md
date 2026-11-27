@@ -14,3 +14,6 @@
 
 收到新的项目进展，先执行[项目进展到原子能力](project-progress-to-capability.md)，再将新增证据交给本周检。复用既有私有数据绑定、Log、Registry 和十二维框架，不另建定时任务。当前[八项目脱敏快照](../project-evidence/README.md)包含登录、月卡、健康饮食、AI健康承接、省钱、Push，以及新增的团队AI分析到执行和场景化页面；工作流及能力证据同批维护；实际事实库继续私有维护。
 
+## 2026-11-27阶段覆盖
+
+统一Skill先读取[现有战略与年度计划](../project-evidence/strategy-directions.md)，按确认/生效日期和执行日过滤Top3：年底转正优先、不新增研发或客户拓展；2027-01-01重启个人IP与Content OS全链路验证。保留Coach/Closure、12维、Resume Gate，行业专项仅为原矩阵视图。历史计划与评分保留，每周一自动任务不变。

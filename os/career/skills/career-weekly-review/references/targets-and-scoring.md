@@ -15,7 +15,7 @@
 | 技术观察 | DeepSeek、Moonshot AI / Kimi | 模型/评测/Agent 技术与产品信号；不默认满足上海岗位约束 |
 | 长期能力标杆 | OpenAI、Anthropic、Google DeepMind | 模型/研究产品、Agent API、数据飞轮；不直接替代下一跳上海公司池 |
 
-四个岗位簇沿用既有 ID：
+以下四个岗位簇保留历史 ID；自2027-01-01起按下方新优先级解释，不沿用旧P0主攻排序：
 
 | ID | 岗位簇 | 应证明的能力与资产 |
 |---|---|---|
@@ -95,3 +95,30 @@
 
 释放时间使用用户已有记录或明确标注的估计区间，不虚报节省小时。每项关联一个接收资源的 Top3、owner、复查日；无应停止事项可写“本周无新增，继续上周约束”并给依据。
 
+## AI Content & Growth 行业视图（2027-01-01起）
+
+方向来自用户2026-11-27决定，不是新增招聘事实；公司池完整保留，具体岗位按当前官方JD核验。AI内容/创作者产品、Creative Agent、内容理解与分发、内容增长、AI营销技术为主攻。新增ID保持稳定，旧ID不删除或挪作新含义。
+
+| ID | 主攻岗位簇 | 应证明的证据 |
+|---|---|---|
+| ai_content_creator | AI内容/创作者产品 | 内容生产体验、真实创作者需求、反馈与留存 |
+| creative_agent | Creative Agent | 多模态任务、工具编排、可控生成、验收与恢复 |
+| content_understanding_distribution | 内容理解与分发 | 内容语义/结构、渠道适配、分发和质量 |
+| content_growth | 内容增长 | 内容漏斗、增长实验、归因及单位经济性 |
+| ai_marketing_technology | AI营销技术 | 营销策略、创意、分发/投放、测量与优化 |
+
+`ai_search_shopping`降为过渡桥梁，保留现有消费AI/个性化增长证据；`model_eval`、`agent_harness`和`developer_platform_builder`保留技术标杆/相邻机会，不因看起来技术深而压过产业主线。Core Models / Research / Eval / Harness / FDE继续作技术标杆；有准确JD和匹配证据才评估岗位。上海、国际化、落户、Offer DD与MBA约束不变。
+
+在原Gap Matrix增加 `content_growth_specialty`，不覆盖 `ai_pm_12d` 或旧11维，不独立加总：
+
+| 专项 | 映射通用维度 | 最小证据 |
+|---|---|---|
+| 内容理解与用户/创作者需求 | C01/C02/C07 | 真实反馈、内容语义/结构、需求取舍 |
+| 营销与选题策略 | C01/C05/C11 | 人群、定位、价值主张、假设与实验 |
+| 多模态创作与验收 | C02/C03/C06 | 图文音视频任务、渠道rubric与人工校准 |
+| 分发与增长归因 | C05/C09/C11 | 渠道适配、漏斗、对照、观测窗、增量 |
+| Model-aware Harness | C02/C03/C06/C08 | Trace/Context/State/Recovery与受控模型对照 |
+| 失败归因与数据飞轮 | C03/C04/C12 | 失败分类、修复、回归、真实反馈 |
+| 小B商业化与复用 | C09/C10/C11 | 付费验收、复用边界、持续合作、贡献利润 |
+
+每项记录 evidence_refs、当前证据/unknown、目标岗位来源、gap、下一最小产物、due_at、阶段Gate。新增视图不自动继承分数；每周8–12h及40/30/20/10配比仅为2027建议，先看真实预算再选Top3。保护期内不允许高分研发/获客候选越过阶段Gate；Q1数量建议见[年度计划](../../../project-evidence/strategy-directions.md)。

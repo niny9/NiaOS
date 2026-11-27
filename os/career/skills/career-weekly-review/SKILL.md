@@ -15,6 +15,15 @@ description: 执行统一版 Career OS 职业周检：复用岗位雷达、Caree
 
 核心链路：真实项目证据 → 项目审计 → 能力缺口 → Resume Asset Gate → Top3 / Stop-Doing → 原有 Log / Registry。岗位需求改变优先级，只有个人证据能够改变已证明能力。
 
+## Strategy & Stage Gate（2026-11-27确认）
+
+先读取[既有战略与年度计划](../../project-evidence/strategy-directions.md)，再读取私有 career_strategy / timeline 的 `strategy_revision` 与 `annual_plan_2027`。决策 `ai_content_growth_strategy_20261127`：年底保护期即刻生效，2027-01-01启动 AI Content & Growth / Content OS / 个人IP执行。公开文档是脱敏视图，不替代私有事实台账。
+
+- 2026-12-31前：转正、既有主业交付、必要证据整理；不选新增研发、客户拓展、付费试点；旧Top3或旧timeline要求新原型/新Eval时，按新Gate延期并记录原因，不补做凑数。
+- 2027-01起：以Content OS完整链路为核心，Claude生产基线→AS-IS审计→真实Trace/Eval/Context/State/Recovery→任务与渠道模型对照；不全面重构NIA OS、不另建Marketing OS。
+- 每周先按执行日期解析阶段，再过滤候选，最后评分选Top3；历史补录按事件周期审计，下一步行动按实际执行日期Gate。全年数字为 `proposed_target`，Q1校准，未知实际值不能记0或完成。
+- 三项职业资产：主业Consumer Growth、Content OS端到端技术与增长、NEXIS付费及复用。保留独立项目ID与归因，职业价值另验自主选择、时间、决策权与机会。
+
 ## Inputs
 
 先按 [integration.md](references/integration.md) 解析唯一运行数据根目录及既有台账位置，再读取：
@@ -120,7 +129,7 @@ description: 执行统一版 Career OS 职业周检：复用岗位雷达、Caree
 
 评分公式、证据锚点、缺数处理及同分规则见 [targets-and-scoring.md](references/targets-and-scoring.md)。三种分数分别记录：项目 0–48、能力各 0–4、行动优先级 0–100；都不是 offer 匹配概率。
 
-先处理真实性污染、安全/隐私红线和即将到期依赖，再按需求、缺口、证据价值、紧迫性、可执行性、后续依赖选 **恰好 Top3**。每项写岗位/公司关联、能力 ID、行动、可交付产物、量化验收、owner、到期日、预计投入、依赖和停止条件。没有可靠候选时选择最小取证/修复动作，不能编工作或硬凑新产品。
+先应用 Strategy & Stage Gate；真实性、安全/隐私和主业真实截止依赖继续优先，但不能借此启动保护期内新研发/客户拓展。再按需求、缺口、证据价值、紧迫性、可执行性、后续依赖选 **恰好 Top3**。每项写岗位/公司关联、能力 ID、行动、可交付产物、量化验收、owner、到期日、预计投入、依赖和停止条件。没有可靠候选时选择最小取证/修复动作，不能编工作或硬凑新产品。
 
 每周做 Stop-Doing Gate：对重复 UI 重绘、泛资讯消费、无验证的学习、大而全无资源方案、平行 OS 框架、无增量的一次性活动逐项检查本周实际情况。输出 `stop / reduce / continue`、依据、释放时间、接收该时间的 Top3、恢复条件与复查日。建议停止的业务承诺仍需由实际 owner 决定，不能自动取消。
 
@@ -136,3 +145,10 @@ description: 执行统一版 Career OS 职业周检：复用岗位雷达、Caree
 
 完成条件：八项周输出齐全；12 维与活跃项目均有证据/缺项；Top3 可验收；Stop-Doing 指向资源取舍；原台账写入结果可追踪；市场或证据失败已如实披露。自动执行不能隐含投递、联系他人、辞职、签 Offer 或提交申请的授权。
 
+## 行业专项视图、Coach / Closure
+
+保留 `ai_pm_12d_v1` 及旧矩阵历史；在同一 Gap Matrix 增加 `content_growth_specialty`，映射见[评分引用](references/targets-and-scoring.md)，不创建第13维或另一总分。战略改变本身不升能力分，岗位优先不等于当前岗位已核验。
+
+Coach：先记录用户原判断、取舍、反证，再记录AI帮助、人工采纳/修正；输出可供用户判断的问题与证据，不替用户决定。Closure：上周每项Top3记录 `done / partial / blocked / deferred / stopped + 产物/验收/原因/下一步/owner/日期`；未闭环项先复核阶段、依赖与时间，不能原样滚动催做。
+
+每周用一个真实任务追踪谁用了结果、发生什么变化；同质量人工净耗时含准备、核验、返工、维护，模型成本单列；作品与复用、业务效果、职业收益分开判定。Content ID关联业务数据与trace_id；因果、相关与未知分别表述。完整字段见[项目审计](references/project-audit.md)。保留Resume Gate，计划、目标和代码/文档数量不能当已证明收益。

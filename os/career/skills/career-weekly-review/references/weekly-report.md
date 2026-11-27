@@ -60,3 +60,10 @@ project/claim ID、缺字段/冲突、原因、影响到的能力/简历、最�
 
 若目标不存在或无权限，将 pending mutation 留在此附录，标明目标逻辑名称、拟更新字段与所需绑定；它是本次运行的待写清单，不能当第二套事实总账。报告保存不等于 Registry 全部写入成功。
 
+## 阶段、行业视图与闭环补充（并入上述八段）
+
+报告头附 strategy_decision_id、confirmed_at、effective_from、执行日期对应stage_gate、建议预算与实际可用时间。第1段区分主攻内容/营销/增长、Shopping过渡、技术标杆；不把新主线描述为市场已验证。
+
+第2段附三项职业资产状态和一个真实任务的原判断/AI步骤/人工修正/采用者/变化/完整工时及模型成本；第3段附映射12维的content_growth_specialty；第4段分别评价作品复用、业务效果、自主选择/时间/决策权/职业机会。没有同质量基线则净节时待验证。
+
+第6段先写上周Closure状态与Coach判断记录，再给阶段Gate过滤后的恰好Top3。第7段明确年底不新增研发/客户拓展、2027不全面重构或另建Marketing OS；第8段记录Content ID关联技术Trace与业务数据的缺项。年度建议值、实际值和差距分列；未测实际为unknown，Q1校准记录引用同一Decision ID。原八段、Resume Gate及回写状态不变。
