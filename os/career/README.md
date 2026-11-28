@@ -24,3 +24,5 @@ HR转正答卷与表达偏好保存在私有Career OS。公开仓库不存答卷
 [既有战略与2027年度计划](project-evidence/strategy-directions.md#2026-11-27-确认的长期战略2027-01-01-生效)已加入 AI Content & Growth 主线、Model-aware Harness 技术纵深、三项职业资产及 Decision Registry 脱敏摘录。2026年底转正优先，不新增研发/客户拓展；2027-01-01重启个人IP，Content OS承担营销到反馈的完整链路。建议目标在Q1校准，不能作为成果。
 
 原12维能力矩阵、Coach/Closure、Resume Gate及上海/国际化/落户/Offer DD/MBA约束继续有效；行业专项视图映射原能力，不新建评分总账。每周一已有自动任务保持不变。
+
+[长期业务专长与转换情景](skills/career-weekly-review/references/career-path-and-transition.md)补全2027离职/竞业/入职、新岗90天和2028–2036路径。下一份上海大厂与约两年沉淀是用户偏好；落户仍需逐通道核验。个人现金与NEXIS经营独立，所有月份及经营/收入上行情景均附条件，旧目标保留历史。

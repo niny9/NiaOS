@@ -80,3 +80,9 @@
 复用既有`career-interview-lab`，沿用`outputs/career-interview-lab/interview_questions.json`、`interview_prep_{job_id}.md`、`company_research.json`与`data/interviews/interview_review_{interview_id}.json`。准备题可保存planned；无真实回答不得创建假完成记录。旧reviewer的模型分数/模板result不是招聘结果；实际运行前核对绑定与通知副作用，本次只更新规则与问题库。
 
 Market Registry中的`focused_training_research`是带单独日期/来源/覆盖限制的定向研究附录；不覆盖原市场截止日、不把旧岗位整体刷新为本次已核验。JD索引摘录与live详情状态分别记录。私人绩效、租约、履历及原始项目数据仅留私有；公开只留方法和建议目标。
+
+## 长期路径与转换情景绑定
+
+`career_path_transition_scenarios_20261128`写入原career_strategy/timeline并同步career_capital的north_star与Offer DD引用，原Decision Registry追加决策。保留历史、年度建议、分数及项目事实。半年度计划和长期计划按各自字段引用，不创建另一套职业/财富OS。
+
+私人薪酬、补偿、奖金、现金、租期和协议仅私有；年终奖与晋升为预期，未到账不计资金。部分关键数或竞业文本缺失则在同计划内列unknown/pending，不生成零数或通过结论。旧Offer DD里的单日必达与旧north_star须按最新场景修正并留历史，避免新文档与运行配置相互矛盾。

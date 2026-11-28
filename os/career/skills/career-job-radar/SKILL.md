@@ -22,3 +22,5 @@ description: 采集 Career OS 目标公司与岗位簇的有来源职位快照�
 读取[岗位—项目—面试计划](../career-weekly-review/references/role-project-interview-plan.md)。对每个候选附`eligibility_status`及缺项，将匹配年限的主投候选、条件候选、资深/负责人能力标杆分开；不能混入校招/实习充当社招机会。职责相似不等于经验条件已通过。
 
 官方搜索索引可作训练来源，但注明`official_search_snapshot`、抓取日、发布时间未知及动态详情核验限制；未确认实时HC不得标`live_verified`。本次定向样本不替代周检完整公司池扫描；把准确JD要求与现有project_id、C01–C12及训练题关联。投递前重新核实，不自动投递或联系他人。
+
+下一份按[长期路径](../career-weekly-review/references/career-path-and-transition.md)优先上海大厂的AI创作者产品/Creative Agent适配年限岗位；内容互动/增长为有迁移证据的相邻入口。原模型公司/实验室池保留观察，不自动满足大厂约束。采集地点/主体/经验条件与国际化职责，落户资格另按官方与单位核验；不能用创业公司职位或过期JD补齐可投数量。
