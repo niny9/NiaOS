@@ -118,3 +118,13 @@ Content ID 关联业务数据与技术 Trace：沿用既有内容 ID，关联渠
 市场证据截至2026-11-27：[Michael Page求职指南目录](https://www.michaelpage.com.cn/advice/latest-articles?page=1)将3–4月视作常见求职季；[人社部2026公共招聘安排](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/zcwj/art/2026/art_68c9a6421a5d4b6698a8cb2fe0ebc266.html)安排9月民营企业服务月、10月金秋招聘月。它们仅支持春秋存在招聘活动，不能推断2027上海AI内容/增长社招的岗位量、缺口或最佳月份。岗位窗口仍看官方准确JD、团队编制、候选人匹配和可协商到岗日，不能混用校招数据。已有岗位快照不是本次重新核验的可投清单。
 
 周检新增窗口复核：准备/面试/离职/入职分别记日期与状态；跟踪匹配岗位新增/关闭/不可访问、本人面试反馈、绩效锁定与权益条件、住房过渡是否可行。每月用新增证据更新建议，不把等待绩效或完成个人IP全年指标变成无限延期理由。决策ID：`transition_window_review_20261127`，类型：`user_report + recommendation_pending_conditions`；确认具体窗口后在原Decision Registry更正，不覆盖历史决定。
+
+### 2026-11-28：岗位、项目与面试准备合并倒排
+
+按[岗位—项目—面试训练计划](../skills/career-weekly-review/references/role-project-interview-plan.md)执行建议：2月底前可投，3–4月真实机会校准，5月底冻结第一版作品集，6月底争取具备主投能力，7–8月集中面试；离职与入职继续按原窗口复核。准备不等全年IP指标完成，数量不替代证据。
+
+工作台已明确为本地NIA OS／个人AI工作台，承载Content OS共用的Trace/Eval/Context/State/Recovery能力；主业、个人内容、NEXIS客户的事实与收益分别归属。NEXIS从一个客群和一个交付SKU验证采用、付费、复用和贡献利润，不因工具可运行就声称商业验证。
+
+新计划包含官方JD样本及核验限制、月度累计建议、训练题/复测、主投Gate与8–12h内的阶段预算。当前没有新增业务结果或训练成绩。旧内容规则每周最多1篇与8条/月建议有容量冲突，1月先测、月底决策、Q1校准，不在本次修改生产规则或悄悄改年度目标。
+
+Decision Registry脱敏摘录：`role_project_interview_plan_20261128`，状态`proposed_execution_plan`；用户确认范围，细化数字与准备门槛为建议。2026年底保护期不变；工作台范围已确认；如真实JD硬条件、时间预算、外部采用或面试反馈推翻假设，应在原Registry更新，并保留旧版。

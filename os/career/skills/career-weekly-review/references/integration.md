@@ -72,3 +72,11 @@
 本次定位到既有 `~/career-os/data/decisions/2026-W37-decisions-2026-09-08.json` 及其Markdown视图，新增决定追加到同一Registry，旧记录及日期保留。仅将该Registry及对应视图绑定为外部现存台账，不把旧目录恢复为第二运行根。准确路径写在私有 `data/projects/runtime_binding.json` 的 `registry_bindings`；其余旧目录只读。Learning Log及其中Judgment段可沿用已核验的历史引用；未定位独立Insight库时不新建、不声称写入。
 
 私有策略/时间线/矩阵和本地Skill缓存按目标文件更新，保留原事实及分数。公开提交只含脱敏战略与方法；私有Registry、个人数据、公司指标、凭据不stage或push。沿用每周一已有自动任务，本次不创建、不修改任务或调度配置。
+
+## 2026-11-28 项目与面试准备绑定
+
+执行规则见[一体准备计划](role-project-interview-plan.md)。同一计划ID `role_project_interview_plan_20261128` 写入原strategy、timeline及Decision Registry；策略保存计划，timeline保存同版月度Gate，Gap Matrix只增加引用/取证优先级，不改原能力分数。
+
+复用既有`career-interview-lab`，沿用`outputs/career-interview-lab/interview_questions.json`、`interview_prep_{job_id}.md`、`company_research.json`与`data/interviews/interview_review_{interview_id}.json`。准备题可保存planned；无真实回答不得创建假完成记录。旧reviewer的模型分数/模板result不是招聘结果；实际运行前核对绑定与通知副作用，本次只更新规则与问题库。
+
+Market Registry中的`focused_training_research`是带单独日期/来源/覆盖限制的定向研究附录；不覆盖原市场截止日、不把旧岗位整体刷新为本次已核验。JD索引摘录与live详情状态分别记录。私人绩效、租约、履历及原始项目数据仅留私有；公开只留方法和建议目标。

@@ -1,11 +1,12 @@
 # Career OS
 
-当前维护版：2026-11-27（战略确认；2027-01-01执行生效）。产品项目事实、职业能力证据和职业材料共享同一来源；公开仓库保存脱敏内容与执行规则，完整公司资料和个人答卷留在私有数据根。
+当前维护版：2026-11-28（11-27战略确认；新增岗位、项目与面试一体准备；2027-01-01执行生效）。产品项目事实、职业能力证据和职业材料共享同一来源；公开仓库保存脱敏内容与执行规则，完整公司资料和个人答卷留在私有数据根。
 
 | 使用场景 | 入口 |
 |---|---|
 | 查看当前项目、工作流与原子能力 | [八项目事实与能力](project-evidence/README.md) |
 | 收到新周报、PRD、图片或口述更正 | [即时归档流程](workflows/project-progress-to-capability.md) |
+| 倒排岗位、项目指标与面试训练 | [一体准备计划](skills/career-weekly-review/references/role-project-interview-plan.md) |
 | 每周职业主线复盘 | [统一周检 Skill](skills/career-weekly-review/SKILL.md) |
 | 找到唯一有效的本地数据与写回位置 | [集成与绑定规则](skills/career-weekly-review/references/integration.md) |
 | 查看本轮测试和已知限制 | [QA](project-evidence/QA.md) |

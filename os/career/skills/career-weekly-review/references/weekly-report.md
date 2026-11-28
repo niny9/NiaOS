@@ -69,3 +69,5 @@ project/claim ID、缺字段/冲突、原因、影响到的能力/简历、最�
 第6段先写上周Closure状态与Coach判断记录，再给阶段Gate过滤后的恰好Top3。第7段明确年底不新增研发/客户拓展、2027不全面重构或另建Marketing OS；第8段记录Content ID关联技术Trace与业务数据的缺项。年度建议值、实际值和差距分列；未测实际为unknown，Q1校准记录引用同一Decision ID。原八段、Resume Gate及回写状态不变。
 
 跳槽窗口附加字段：`preparation_ready_at / interview_window / offer_decision_at / notice_at / handover_end / housing_bridge_status / onboard_window / performance_lock_status / benefit_conditions / timeline_confidence`。详细租期、评级和权益仅私有。第6段Top3兼顾在职准备与真实机会，不把求职全压到Q3；候选窗口及未确定条件引用 `transition_window_review_20261127`，不把建议改写成已确认辞职安排。
+
+岗位—项目—训练进度并入第2/3/4/6段，使用[一体准备计划](role-project-interview-plan.md)：`plan_id / target_job_id / eligibility_status / project_id / evidence_refs / training_session_id / original_answer_ref / rubric_version / assessor_type / actual_outcome / next_retest_at / readiness_gate / weekly_hours_actual`。建议累计目标、实际值、差距与原因分列；unknown不是0。覆盖本地工作台、个人内容、主业与NEXIS的独立证据归属；训练分不抄进能力分，AI模拟不算招聘方认可。6月底准备Gate与离职/入职窗口分开；未达时给最小修复和重评日期，不机械延期全部计划。

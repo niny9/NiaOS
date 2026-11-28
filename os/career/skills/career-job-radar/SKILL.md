@@ -16,3 +16,9 @@ description: 采集 Career OS 目标公司与岗位簇的有来源职位快照�
 ## 2027主线筛选
 
 按用户2026-11-27确认、2027-01-01生效的策略，优先AI内容/创作者产品、Creative Agent、内容理解与分发、内容增长和AI营销技术；AI Shopping为过渡，Core Models/Research/Eval/Harness/FDE为技术标杆。旧岗位ID与历史快照保留，新增岗位簇见评分引用。保护期只读扫描不得转成新增客户拓展/研发Top3；不更改现有自动任务。上海、国际化、落户、Offer DD、MBA约束逐岗位核验。
+
+## 为项目与面试训练提供准确岗位
+
+读取[岗位—项目—面试计划](../career-weekly-review/references/role-project-interview-plan.md)。对每个候选附`eligibility_status`及缺项，将匹配年限的主投候选、条件候选、资深/负责人能力标杆分开；不能混入校招/实习充当社招机会。职责相似不等于经验条件已通过。
+
+官方搜索索引可作训练来源，但注明`official_search_snapshot`、抓取日、发布时间未知及动态详情核验限制；未确认实时HC不得标`live_verified`。本次定向样本不替代周检完整公司池扫描；把准确JD要求与现有project_id、C01–C12及训练题关联。投递前重新核实，不自动投递或联系他人。
