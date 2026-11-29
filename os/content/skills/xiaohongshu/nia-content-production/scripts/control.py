@@ -329,7 +329,7 @@ class EditPlanChecker:
 
 
 class ReleaseChecker:
-    """Validate release readiness including external reviews."""
+    """Validate review records; the CLI combines evidence and media gates."""
 
     def __init__(self, manifest: Dict, manifest_path: Path):
         self.manifest = manifest
@@ -663,6 +663,14 @@ def cmd_release_check(args):
                           release_result["status"] == "PASS")
 
         combined["overall_status"] = "PASS" if overall_pass else "FAIL"
+        # Review approval is only one component; expose one unambiguous
+        # publication decision after evidence/timeline checks are combined.
+        review_gate = release_result.pop("technical_gate_passed", False)
+        human_approved_review = release_result.pop("publishable", False)
+        release_result["review_gate_passed"] = review_gate
+        release_result["human_confirmation_valid"] = human_approved_review
+        combined["technical_gate_passed"] = overall_pass
+        combined["publishable"] = overall_pass and human_approved_review
 
         print(json.dumps(combined, indent=2, ensure_ascii=False))
         return 0 if overall_pass else 1

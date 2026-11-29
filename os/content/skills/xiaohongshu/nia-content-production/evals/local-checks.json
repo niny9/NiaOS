@@ -1,5 +1,6 @@
 {
   "regression_exit_code": 0,
+  "regression_tests": 12,
   "expected_blocked_release_exit_code": 1,
   "ffprobe_exit_code": 0
 }

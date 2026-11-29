@@ -23,7 +23,7 @@ def main():
             raise SystemExit("Source changed or exceeded limit; re-audit instead of silently updating.")
         pdf.write_bytes(content)
         for page in [2,7,9,18]:
-            subprocess.run(["pdftoppm","-f",str(page),"-l",str(page),"-scale-to","1800",
+            subprocess.run(["pdftoppm","-f",str(page),"-l",str(page),"-scale-to",("6000" if page==9 else "1800"),
                 "-png","-singlefile",str(pdf),str(dest/f"hfe-page-{page:02}")],check=True,timeout=60)
     print("Restored four authentic paper pages. Publication rights remain UNVERIFIED.")
 

@@ -6,9 +6,9 @@
       900
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/huashu/1440x900-1.png"
+    "html_sha256": "3a7b5dbd3027e51323e954cf2bcda455eb5dd4a635977d3b2483c2972d576665",
+    "screenshot": "renders/huashu/1440x900-1.png",
+    "images_loaded": true
   },
   {
     "engine": "huashu",
@@ -17,9 +17,9 @@
       900
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/huashu/1440x900-2.png"
+    "html_sha256": "3a7b5dbd3027e51323e954cf2bcda455eb5dd4a635977d3b2483c2972d576665",
+    "screenshot": "renders/huashu/1440x900-2.png",
+    "images_loaded": true
   },
   {
     "engine": "huashu",
@@ -28,9 +28,9 @@
       800
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/huashu/1280x800-1.png"
+    "html_sha256": "3a7b5dbd3027e51323e954cf2bcda455eb5dd4a635977d3b2483c2972d576665",
+    "screenshot": "renders/huashu/1280x800-1.png",
+    "images_loaded": true
   },
   {
     "engine": "huashu",
@@ -39,9 +39,9 @@
       800
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/huashu/1280x800-2.png"
+    "html_sha256": "3a7b5dbd3027e51323e954cf2bcda455eb5dd4a635977d3b2483c2972d576665",
+    "screenshot": "renders/huashu/1280x800-2.png",
+    "images_loaded": true
   },
   {
     "engine": "guizang",
@@ -50,9 +50,9 @@
       900
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/guizang/1440x900-1.png"
+    "html_sha256": "5c096421c5fb83eabc5ad4b8b3f241d7301899fb53abdacc57a42ab5fb5f8ac7",
+    "screenshot": "renders/guizang/1440x900-1.png",
+    "images_loaded": true
   },
   {
     "engine": "guizang",
@@ -61,9 +61,9 @@
       900
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/guizang/1440x900-2.png"
+    "html_sha256": "5c096421c5fb83eabc5ad4b8b3f241d7301899fb53abdacc57a42ab5fb5f8ac7",
+    "screenshot": "renders/guizang/1440x900-2.png",
+    "images_loaded": true
   },
   {
     "engine": "guizang",
@@ -72,9 +72,9 @@
       800
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/guizang/1280x800-1.png"
+    "html_sha256": "5c096421c5fb83eabc5ad4b8b3f241d7301899fb53abdacc57a42ab5fb5f8ac7",
+    "screenshot": "renders/guizang/1280x800-1.png",
+    "images_loaded": true
   },
   {
     "engine": "guizang",
@@ -83,9 +83,9 @@
       800
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/guizang/1280x800-2.png"
+    "html_sha256": "5c096421c5fb83eabc5ad4b8b3f241d7301899fb53abdacc57a42ab5fb5f8ac7",
+    "screenshot": "renders/guizang/1280x800-2.png",
+    "images_loaded": true
   },
   {
     "engine": "frontend",
@@ -94,9 +94,9 @@
       900
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/frontend/1440x900-1.png"
+    "html_sha256": "0eab8b5aac1df02bc717b3d7abefaa13ddee369045abe3971477a7e688db9160",
+    "screenshot": "renders/frontend/1440x900-1.png",
+    "images_loaded": true
   },
   {
     "engine": "frontend",
@@ -105,9 +105,9 @@
       900
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/frontend/1440x900-2.png"
+    "html_sha256": "0eab8b5aac1df02bc717b3d7abefaa13ddee369045abe3971477a7e688db9160",
+    "screenshot": "renders/frontend/1440x900-2.png",
+    "images_loaded": true
   },
   {
     "engine": "frontend",
@@ -116,9 +116,9 @@
       800
     ],
     "page": 1,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/frontend/1280x800-1.png"
+    "html_sha256": "0eab8b5aac1df02bc717b3d7abefaa13ddee369045abe3971477a7e688db9160",
+    "screenshot": "renders/frontend/1280x800-1.png",
+    "images_loaded": true
   },
   {
     "engine": "frontend",
@@ -127,8 +127,8 @@
       800
     ],
     "page": 2,
-    "images_loaded": true,
-    "document_fits": true,
-    "screenshot": "renders/frontend/1280x800-2.png"
+    "html_sha256": "0eab8b5aac1df02bc717b3d7abefaa13ddee369045abe3971477a7e688db9160",
+    "screenshot": "renders/frontend/1280x800-2.png",
+    "images_loaded": true
   }
 ]

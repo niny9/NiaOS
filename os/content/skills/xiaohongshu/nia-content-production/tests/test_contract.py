@@ -1,5 +1,5 @@
 """Synthetic behavior tests, not model experiments or editorial acceptance."""
-import copy, hashlib, importlib.util, math, tempfile, unittest
+import copy, hashlib, importlib.util, math, tempfile, unittest, json, subprocess, sys
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('control',Path(__file__).parents[1]/'scripts/control.py')
 control=importlib.util.module_from_spec(spec);spec.loader.exec_module(control)
@@ -72,5 +72,16 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(control.EditPlanChecker(m).check()['status'],'FAIL')
     def test_video_requires_editing_and_sync_reviews(self):
         self.manifest['scope']='video';self.assertFalse(self.reviews()['technical_gate_passed'])
+    def test_combined_evidence_failure_cannot_advertise_publishable(self):
+        self.manifest['human_confirmation']={'confirmed':True,'person':'synthetic-human','evidence':'review.txt'}
+        self.manifest['evidence'][0]['sha256']='0'*64
+        self.path.write_text(json.dumps(self.manifest))
+        result=subprocess.run([sys.executable,str(Path(control.__file__)),'release-check','--manifest',str(self.path)],capture_output=True,text=True)
+        data=json.loads(result.stdout)
+        self.assertEqual(result.returncode,1)
+        self.assertEqual(data['overall_status'],'FAIL')
+        self.assertFalse(data['technical_gate_passed'])
+        self.assertFalse(data['publishable'])
+        self.assertNotIn('publishable',data['reviews'])
 
 if __name__=='__main__':unittest.main()

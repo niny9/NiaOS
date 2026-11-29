@@ -5,13 +5,18 @@
       900
     ],
     "page": 1,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-1.png",
     "title": "一道认颜色的题，也要检查重复表现",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -19,13 +24,18 @@
       900
     ],
     "page": 2,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-2.png",
     "title": "92.4% 衡量的是十六个回答全部正确",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -33,13 +43,18 @@
       900
     ],
     "page": 3,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-3.png",
     "title": "先留下失败现场，才知道该改什么",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -47,13 +62,18 @@
       900
     ],
     "page": 4,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-4.png",
     "title": "“预订成功”，要有真正存在的订单",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -61,13 +81,18 @@
       900
     ],
     "page": 5,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-5.png",
     "title": "重试之前，先确认不会重复扣款",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -75,13 +100,18 @@
       900
     ],
     "page": 6,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1440x900-6.png",
     "title": "先改一个变量，再看任务是否真完成",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -96,13 +126,18 @@
       800
     ],
     "page": 1,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-1.png",
     "title": "一道认颜色的题，也要检查重复表现",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -110,13 +145,18 @@
       800
     ],
     "page": 2,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-2.png",
     "title": "92.4% 衡量的是十六个回答全部正确",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -124,13 +164,18 @@
       800
     ],
     "page": 3,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-3.png",
     "title": "先留下失败现场，才知道该改什么",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -138,13 +183,18 @@
       800
     ],
     "page": 4,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-4.png",
     "title": "“预订成功”，要有真正存在的订单",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -152,13 +202,18 @@
       800
     ],
     "page": 5,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-5.png",
     "title": "重试之前，先确认不会重复扣款",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
@@ -166,13 +221,18 @@
       800
     ],
     "page": 6,
-    "errors": [],
+    "html_sha256": "39948320993959b1a340ba72c28570de119c64ebe9bbaa7edf42098248319261",
     "artifact": "renders/final/1280x800-6.png",
     "title": "先改一个变量，再看任务是否真完成",
-    "activeCount": 1,
+    "stage": [
+      0,
+      0,
+      1280,
+      800
+    ],
+    "stage_fits": true,
     "images_loaded": true,
-    "document_fits": true,
-    "paragraphs": []
+    "source_navigation_overlap": false
   },
   {
     "viewport": [
