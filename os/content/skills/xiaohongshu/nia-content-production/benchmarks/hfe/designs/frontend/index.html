@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humanity's First Exam 实测启示 — 2026-11-24</title>
+<style>
+:root {
+  --color-bg: #0a0a0f;
+  --color-text: #e8e8ed;
+  --color-heading: #ffffff;
+  --color-accent: #4a9eff;
+  --color-dim: #6b6b78;
+  --color-caption: #9393a0;
+  --font-display: "PingFang SC", "Songti SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "PingFang SC", "Songti SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Consolas", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === VIEWPORT & STAGE === */
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0a0f 0%, #14141f 50%, #0a0a0f 100%);
+}
+
+.stage {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  transform-origin: center;
+}
+
+/* === SLIDE BASE === */
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.6s;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px;
+}
+
+.slide.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === SLIDE LAYOUTS === */
+.slide-header {
+  margin-bottom: 50px;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-heading);
+  letter-spacing: -0.02em;
+}
+
+.slide-body {
+  font-size: 32px;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-bottom: 50px;
+}
+
+.slide-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+}
+
+.source-image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.source-image-frame {
+  position: relative;
+  max-width: 100%;
+  max-height: calc(100% - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.source-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.source-caption {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-caption);
+  text-align: center;
+  max-width: 900px;
+}
+
+.source-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.source-link:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+/* === PAGE 1 HERO IMAGE CLIP === */
+#page1 .source-image-frame {
+  width: 1000px;
+  height: 420px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid rgba(74, 158, 255, 0.3);
+}
+
+#page1 .source-image {
+  width: 1273px;
+  height: 1800px;
+  object-fit: none;
+  object-position: center 15%;
+  transform: scale(0.85);
+}
+
+#page1 .source-label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 14px;
+  color: var(--color-accent);
+  background: rgba(10, 10, 15, 0.9);
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  z-index: 10;
+}
+
+/* === PAGE 2 GRID DIAGRAM === */
+.metric-container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex: 1;
+  min-height: 0;
+}
+
+.metric-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.metric-diagram {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric-cell {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, rgba(74, 158, 255, 0.15), rgba(74, 158, 255, 0.05));
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-dim);
+}
+
+.metric-label {
+  font-size: 20px;
+  color: var(--color-caption);
+  text-align: center;
+  font-style: italic;
+}
+
+.metric-right {
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.metric-table-frame {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 15px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-table-image {
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.metric-caption {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-caption);
+  text-align: center;
+}
+
+/* === FOOTER === */
+.slide-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 100px;
+  right: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  color: var(--color-dim);
+}
+
+.slide-branding {
+  opacity: 0.6;
+}
+
+.slide-pagination {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+/* === NAVIGATION CONTROLS === */
+.nav-button {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 100;
+  color: var(--color-text);
+  font-size: 24px;
+  user-select: none;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-button.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.nav-prev {
+  left: 30px;
+}
+
+.nav-next {
+  right: 30px;
+}
+
+/* === RECORDING CONTROLS === */
+.recording-controls {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 100;
+}
+
+.recording-controls.hidden {
+  display: none;
+}
+
+.rec-button {
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rec-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.rec-button.recording {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #ff6b6b;
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .nav-button,
+  .rec-button,
+  .source-link {
+    transition: none !important;
+  }
+}
+
+/* === RESPONSIVE STAGE SCALING === */
+@media (max-width: 1440px), (max-height: 900px) {
+  .stage {
+    transform: scale(var(--stage-scale));
+  }
+}
+</style>
+<style>/* Editorial repair after actual rendered review. */html,body{overflow:hidden!important} .slide{overflow:hidden!important} :focus-visible{outline:3px solid #BE999D;outline-offset:5px} .editor-answer{font:500 27px/1.5 "PingFang SC",sans-serif;margin-top:22px;color:inherit}#page1 .source-image-frame{width:900px;height:494px!important;margin-top:6px;overflow:hidden;border:0;border-radius:0;background:none;box-shadow:none} #page1 .source-image{position:absolute;width:261.94%!important;max-width:none!important;height:auto!important;left:-134.57%!important;top:-183.52%!important;transform:none!important;object-fit:initial!important} #page1 .subtitle{margin-bottom:14px} #page1 .image-label{display:none} .metric-grid{grid-template-rows:repeat(4,64px)!important;gap:12px!important} .metric-cell{aspect-ratio:auto!important;height:64px!important;font-size:23px!important;background:#1c2226!important;border-radius:0!important} .metric-container{margin-top:25px!important} .metric-table-image{max-height:290px!important;object-fit:contain} .source-image-frame,.metric-explanation,.metric-source{border-radius:0!important;box-shadow:none!important} .editor-answer{position:absolute;right:65px;top:340px;width:200px;font-size:28px;color:#dededc}</style><style>#page1 .source-image-frame{max-height:none!important;flex-shrink:0;width:820px!important;height:450px!important;margin-right:180px}#page1 .source-image{max-height:none!important}#page1 .source-label{display:none}.metric-diagram{grid-template-rows:repeat(4,64px);border-radius:0}</style></head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- SLIDE 1: Example Task -->
+    <section class="slide active" id="page1" data-slide="1">
+      <div class="slide-header">
+        <h1 class="slide-title">一道认颜色的题，也要检查重复表现</h1>
+      </div>
+      <p class="slide-body">按顺序说出每个词第三个字母的颜色</p>
+      <div class="slide-visual">
+        <div class="source-image-container">
+          <div class="source-image-frame">
+            <span class="source-label">HFE 论文测试图</span>
+            <img src="../../assets/hfe-page-02.png" alt="HFE 论文第 2 页测试图" class="source-image">
+          </div>
+          <p class="source-caption">
+            HFE 官方论文第 2 页。论文测试素材；多数多模态图像由模型生成。<br>
+            <a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" class="source-link" target="_blank" rel="noopener">查看完整论文 →</a>
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="slide-branding">Nia | AI Product Builder</span>
+        <span class="slide-pagination">1 / 2</span>
+      </div>
+    <div class="editor-answer">论文参考答案<br>绿；黄；白；蓝；蓝</div></section>
+
+    <!-- SLIDE 2: Metric Explanation -->
+    <section class="slide" id="page2" data-slide="2">
+      <div class="slide-header">
+        <h1 class="slide-title">92.4% 衡量的是十六个回答全部正确</h1>
+      </div>
+      <p class="slide-body">四个提示变体 × 每个抽四次；每个提示实际采集六次，再估计联合成功概率。不是单次调用成功率。</p>
+      <div class="metric-container">
+        <div class="metric-left">
+          <div class="metric-diagram">
+            <div class="metric-cell">1</div>
+            <div class="metric-cell">2</div>
+            <div class="metric-cell">3</div>
+            <div class="metric-cell">4</div>
+            <div class="metric-cell">5</div>
+            <div class="metric-cell">6</div>
+            <div class="metric-cell">7</div>
+            <div class="metric-cell">8</div>
+            <div class="metric-cell">9</div>
+            <div class="metric-cell">10</div>
+            <div class="metric-cell">11</div>
+            <div class="metric-cell">12</div>
+            <div class="metric-cell">13</div>
+            <div class="metric-cell">14</div>
+            <div class="metric-cell">15</div>
+            <div class="metric-cell">16</div>
+          </div>
+          <p class="metric-label">指标示意，不是本次实测</p>
+        </div>
+        <div class="metric-right">
+          <div class="metric-table-frame">
+            <img src="../../assets/hfe-page-09.png" alt="HFE Table 4" class="metric-table-image">
+          </div>
+          <p class="metric-caption">
+            HFE Table 4，第 9 页。GPT-6.2 Astra，family pass⁴，92.4% ±4.3 个百分点。单轮无工具评估。<br>
+            <a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" class="source-link" target="_blank" rel="noopener">查看完整论文 →</a>
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="slide-branding">Nia | AI Product Builder</span>
+        <span class="slide-pagination">2 / 2</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Navigation Controls -->
+<button class="nav-button nav-prev" id="prevBtn" aria-label="上一页">‹</button>
+<button class="nav-button nav-next" id="nextBtn" aria-label="下一页">›</button>
+
+<!-- Recording Controls -->
+<div class="recording-controls hidden" id="recordingControls">
+  <button class="rec-button" id="startRecBtn">开始录制</button>
+  <button class="rec-button" id="stopRecBtn" style="display:none;">停止录制</button>
+</div>
+
+<script>
+// === STAGE SCALING ===
+function scaleStage() {
+  const stage = document.getElementById('stage');
+  const scaleX = window.innerWidth / 1440;
+  const scaleY = window.innerHeight / 900;
+  const scale = Math.min(scaleX, scaleY);
+  document.documentElement.style.setProperty('--stage-scale', scale);
+}
+
+window.addEventListener('resize', scaleStage);
+window.addEventListener('load', scaleStage);
+scaleStage();
+
+// === SLIDE NAVIGATION ===
+let currentSlide = 1;
+const totalSlides = 2;
+
+function showSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  if (n < 1) n = 1;
+  if (n > totalSlides) n = totalSlides;
+
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[n - 1].classList.add('active');
+
+  currentSlide = n;
+  updateNavButtons();
+  updateURL();
+}
+
+function updateNavButtons() {
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  prevBtn.classList.toggle('disabled', currentSlide === 1);
+  nextBtn.classList.toggle('disabled', currentSlide === totalSlides);
+}
+
+function updateURL() {
+  const url = new URL(window.location);
+  url.searchParams.set('slide', currentSlide);
+  window.history.replaceState({}, '', url);
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+  if (currentSlide > 1) showSlide(currentSlide - 1);
+}
+
+// === KEYBOARD NAVIGATION ===
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    nextSlide();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevSlide();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    showSlide(1);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    showSlide(totalSlides);
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    toggleRecordingControls();
+  }
+});
+
+// === BUTTON NAVIGATION ===
+document.getElementById('prevBtn').addEventListener('click', prevSlide);
+document.getElementById('nextBtn').addEventListener('click', nextSlide);
+
+// === RECORDING CONTROLS ===
+let mediaRecorder = null;
+let recordedChunks = [];
+
+function toggleRecordingControls() {
+  const controls = document.getElementById('recordingControls');
+  controls.classList.toggle('hidden');
+}
+
+document.getElementById('startRecBtn').addEventListener('click', async () => {
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { mediaSource: 'screen' },
+      audio: true
+    });
+
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    recordedChunks = [];
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `presentation-${Date.now()}.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    mediaRecorder.start();
+    document.getElementById('startRecBtn').style.display = 'none';
+    document.getElementById('stopRecBtn').style.display = 'block';
+    document.getElementById('stopRecBtn').classList.add('recording');
+  } catch (err) {
+    console.error('录制失败:', err);
+    alert('无法开始录制。请确保授予了屏幕共享权限。');
+  }
+});
+
+document.getElementById('stopRecBtn').addEventListener('click', () => {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+    document.getElementById('startRecBtn').style.display = 'block';
+    document.getElementById('stopRecBtn').style.display = 'none';
+    document.getElementById('stopRecBtn').classList.remove('recording');
+  }
+});
+
+// === INITIALIZE ===
+const urlParams = new URLSearchParams(window.location.search);
+const initialSlide = parseInt(urlParams.get('slide')) || 1;
+showSlide(initialSlide);
+</script>
+
+</body>
+</html>

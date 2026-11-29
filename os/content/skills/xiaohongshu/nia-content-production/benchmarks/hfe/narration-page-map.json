@@ -1,0 +1,66 @@
+{
+  "paragraphs": 7,
+  "pages": [
+    {
+      "page": 1,
+      "script_paragraphs": [
+        1,
+        2
+      ],
+      "core_question": "基础任务为什么也要重复检查",
+      "evidence": [
+        "hfe-page-02"
+      ]
+    },
+    {
+      "page": 2,
+      "script_paragraphs": [
+        3
+      ],
+      "core_question": "92.4% 究竟衡量什么",
+      "evidence": [
+        "hfe-page-07",
+        "hfe-page-09"
+      ]
+    },
+    {
+      "page": 3,
+      "script_paragraphs": [
+        4
+      ],
+      "core_question": "先查哪类输入或指令问题",
+      "evidence": [
+        "HFE §3.3"
+      ],
+      "type": "editorial_synthesis"
+    },
+    {
+      "page": 4,
+      "script_paragraphs": [
+        5
+      ],
+      "core_question": "回复成功如何用真实状态核验",
+      "evidence": [
+        "tau-bench final-state evaluation"
+      ],
+      "type": "constructed_booking_example"
+    },
+    {
+      "page": 5,
+      "script_paragraphs": [
+        6
+      ],
+      "core_question": "验证和重试有什么边界",
+      "type": "editorial_proposal"
+    },
+    {
+      "page": 6,
+      "script_paragraphs": [
+        7
+      ],
+      "core_question": "如何在同一案例选择改动",
+      "type": "editorial_proposal"
+    }
+  ],
+  "timing": "UNVERIFIED until actual readthrough; not fabricated SRT"
+}

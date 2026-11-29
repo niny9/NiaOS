@@ -1,0 +1,468 @@
+[
+  {
+    "name": "huashu-design",
+    "path": "/Users/niny/.codex/skills/external/huashu-design",
+    "source": "https://github.com/alchaincyf/huashu-design",
+    "commit": "59065698ad63f87ea1532c126c87f488d4f93fd6",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/huashu-design/LICENSE",
+        "sha256": "6d6a2a9caf2e6d2b76974050427053b2892d8aa4c33fd168ce63a537fcee9d96",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/huashu-design/SKILL.md",
+        "sha256": "b7cbdeccff28c339673457bcab7cc5a8961b45cef65f1dda32e3f8b27b370bde"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Same HFE two-page content, actual instruction-loaded generation with claude-fable-5-2",
+    "actual_output": "benchmarks/hfe/designs/huashu/index.html",
+    "limitations": [
+      "Only minimal rendering/output verified. First output needed editorial/CSS correction. No automatic aesthetic or publishing approval."
+    ]
+  },
+  {
+    "name": "frontend-slides",
+    "path": "/Users/niny/.codex/skills/external/frontend-slides",
+    "source": "https://github.com/zarazhangrui/frontend-slides",
+    "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/frontend-slides/LICENSE",
+        "sha256": "62928eb197fe4662d1efc3af0735b3ba5df3c0308badd9a2baf2b619009f5366",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/frontend-slides/SKILL.md",
+        "sha256": "832994fe1dfcce2aa7ceca9a1b7b708eca94becef242713999855f4e946cf4d5"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/frontend-slides/plugins/frontend-slides/skills/frontend-slides/SKILL.md",
+        "sha256": "832994fe1dfcce2aa7ceca9a1b7b708eca94becef242713999855f4e946cf4d5"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Same HFE two-page content, actual instruction-loaded generation with claude-fable-5-2",
+    "actual_output": "benchmarks/hfe/designs/frontend/index.html",
+    "limitations": [
+      "Only minimal rendering/output verified. First output needed editorial/CSS correction. No automatic aesthetic or publishing approval."
+    ]
+  },
+  {
+    "name": "guizang-ppt-skill",
+    "path": "/Users/niny/.codex/skills/external/guizang-ppt-skill",
+    "source": "https://github.com/op7418/guizang-ppt-skill",
+    "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/guizang-ppt-skill/LICENSE",
+        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "first_line": [
+          "                    GNU AFFERO GENERAL PUBLIC LICENSE",
+          "                       Version 3, 19 November 2007"
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/guizang-ppt-skill/SKILL.md",
+        "sha256": "1c2c70d153c401be00ef4a1cd1b1cea31169c943450c4ba0e1ac504041c7f9bd"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Same HFE two-page content, actual instruction-loaded generation with claude-fable-5-2",
+    "actual_output": "benchmarks/hfe/designs/guizang/index.html",
+    "limitations": [
+      "Only minimal rendering/output verified. First output needed editorial/CSS correction. No automatic aesthetic or publishing approval."
+    ]
+  },
+  {
+    "name": "taste-skill",
+    "path": "/Users/niny/.codex/skills/external/taste-skill",
+    "source": "https://github.com/Leonxlnx/taste-skill",
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/taste-skill/LICENSE",
+        "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/taste-skill/skills/taste-skill/SKILL.md",
+        "sha256": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": false,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "INVOKED",
+    "minimum_case": "Main-session scoped static and actual screenshot review",
+    "actual_output": "evals/visual-review.md",
+    "limitations": [
+      "Gateway resend of new artifacts was denied; no fable independent review call executed. Marketing website gate not applied to research deck."
+    ]
+  },
+  {
+    "name": "answer-me-with-html",
+    "path": "/Users/niny/.codex/skills/external/answer-me-with-html",
+    "source": "https://github.com/QingYunA/answer-me-with-html",
+    "commit": "4ad397361bcb59b0791b84783ed99ef91d4b2f07",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/answer-me-with-html/LICENSE",
+        "sha256": "752a1a34b40ae8e64e86f546ec699a691aff573179e1f96997e82757b2ee5d3f",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/answer-me-with-html/skills/answer-me-with-html/SKILL.md",
+        "sha256": "db90d3957fe19aebfc7a3ff86a52366a52d10a39e070f6d774bc57ff5767dd4a"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Actual bundled CLI render of constructed three-panel metrics explanation",
+    "actual_output": "evals/answer-html-probe.html",
+    "limitations": []
+  },
+  {
+    "name": "humanizer-zh",
+    "path": "/Users/niny/.codex/skills/external/humanizer-zh",
+    "source": "https://github.com/op7418/Humanizer-zh",
+    "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/humanizer-zh/LICENSE",
+        "sha256": "aa00e74769e1b9d8e7fa7094dbfcca9b129a0ded6dce1cf4da050b99146d2fa7",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/humanizer-zh/SKILL.md",
+        "sha256": "95627fd4437d886f98032ccc62d79136e6310f1fc04e354bb86431795ff206df"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Separate synthetic fact-locked sample per skill",
+    "actual_output": "evals/writing-probes.md",
+    "limitations": []
+  },
+  {
+    "name": "shuorenhua",
+    "path": "/Users/niny/.codex/skills/external/shuorenhua",
+    "source": "https://github.com/MrGeDiao/shuorenhua",
+    "commit": "709acdd71ea841186b6bcd75f8f40849474ea4ba",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/shuorenhua/LICENSE",
+        "sha256": "d26eebf6104e9770ca097771022767da18fc07ca73a542469d2748b2e3186878",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/shuorenhua/skills/shuorenhua/SKILL.md",
+        "sha256": "77ee3abea23a5ad4a376c38b8ee6137462c3d855e77be41c10f5539313f73615"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": false,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "INVOKED",
+    "minimum_case": "Separate synthetic fact-locked sample per skill",
+    "actual_output": "evals/writing-probes.md",
+    "limitations": [
+      "FAIL: preserved false per-call interpretation and causal overclaim; do not use as autonomous factual reviewer."
+    ]
+  },
+  {
+    "name": "humanizer",
+    "path": "/Users/niny/.codex/skills/external/humanizer",
+    "source": "https://github.com/blader/humanizer",
+    "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/humanizer/LICENSE",
+        "sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/humanizer/SKILL.md",
+        "sha256": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Separate synthetic fact-locked sample per skill",
+    "actual_output": "evals/writing-probes.md",
+    "limitations": []
+  },
+  {
+    "name": "stop-slop",
+    "path": "/Users/niny/.codex/skills/external/stop-slop",
+    "source": "https://github.com/hardikpandya/stop-slop",
+    "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/stop-slop/LICENSE",
+        "sha256": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/stop-slop/SKILL.md",
+        "sha256": "7432a1d9ebdd42b27666da8458af252edf549f723fb14bcd4791425103930310"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": true,
+    "output_verified": true,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "OUTPUT_VERIFIED",
+    "minimum_case": "Separate synthetic fact-locked sample per skill",
+    "actual_output": "evals/writing-probes.md",
+    "limitations": []
+  },
+  {
+    "name": "browser-use",
+    "path": "/Users/niny/.codex/skills/external/browser-use",
+    "source": "https://github.com/browser-use/browser-use",
+    "commit": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+    "modified": false,
+    "licenses": [
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/LICENSE",
+        "sha256": "135c57671b0ee957669b05a0ca00cc06f645496d351e2e732832c6e276da9a5e",
+        "first_line": [
+          "MIT License",
+          ""
+        ]
+      }
+    ],
+    "skill_files": [
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/browser_use/skills/browser-use/SKILL.md",
+        "sha256": "0087c5b863996ce6bc32f1cfde89b3ac8da265d2f7df4ee1be47a2aa6404345e"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/remote-browser/SKILL.md",
+        "sha256": "54960b356c6837ed53f23f96f20758874ec035a18cfd11e93ba71b96e78b4d37"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/open-source/SKILL.md",
+        "sha256": "201f48628d985869b423d4f3daadb26377958b2d9b861172d08d17be5cce50ec"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/qa/SKILL.md",
+        "sha256": "31a81b5c629ec9c70c1522a67676fe16e2436421db9da5032e48a3816fc56bac"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/cloud/SKILL.md",
+        "sha256": "8da3210700000d83b44a244f85e6e5da59e4da9d1cd425545b8730fa3fb11748"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/x402/SKILL.md",
+        "sha256": "d9b24297e3d60376d2115bb40a3b1d776fa704beccd9d54b8e3a6d9a39abe470"
+      },
+      {
+        "path": "/Users/niny/.codex/skills/external/browser-use/skills/browser-use/SKILL.md",
+        "sha256": "0087c5b863996ce6bc32f1cfde89b3ac8da265d2f7df4ee1be47a2aa6404345e"
+      }
+    ],
+    "installed": true,
+    "discoverable_in_current_session": true,
+    "invoked": false,
+    "output_verified": false,
+    "environment": "Instruction-loaded skill; optional scripts audited separately before execution",
+    "installation_state": "DISCOVERABLE",
+    "minimum_case": null,
+    "actual_output": null,
+    "limitations": [
+      "Source clone and Skill discovery only; executable/API minimum case not verified. Playwright and agent-browser are the tested alternatives."
+    ]
+  },
+  {
+    "name": "anthropic/frontend-design",
+    "source": "https://github.com/anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "license": "Apache-2.0 (skill LICENSE.txt)",
+    "path": "/Users/niny/.codex/skills/external/anthropic/frontend-design",
+    "discovery_link": "/Users/niny/.codex/skills/frontend-design",
+    "installation_state": "DISCOVERABLE",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "New installation, available to skill discovery on next turn; not used as one of three benchmark generators."
+    ]
+  },
+  {
+    "name": "agent-browser",
+    "source": "https://github.com/vercel-labs/agent-browser",
+    "version": "0.45.0",
+    "license": "Apache-2.0",
+    "path": "/Users/niny/.local/share/nia-content-tools/node_modules/agent-browser",
+    "installation_state": "OUTPUT_VERIFIED",
+    "invoked": true,
+    "output_verified": true,
+    "minimum_case": "Isolated named session open official PDF page and screenshot",
+    "actual_output": "evals/private/agent-browser-proof.png",
+    "limitations": [
+      "Installed with lifecycle scripts disabled; platform binary and screenshot actually tested."
+    ]
+  },
+  {
+    "name": "Playwright",
+    "version": "1.45.0",
+    "license": "Apache-2.0",
+    "installation_state": "OUTPUT_VERIFIED",
+    "invoked": true,
+    "output_verified": true,
+    "minimum_case": "Actual isolated Chromium screenshot and full browser checks",
+    "actual_output": "benchmarks/hfe/final-browser-qa.json",
+    "limitations": [
+      "Launch needs process permission beyond workspace sandbox; browser metadata alone was insufficient."
+    ]
+  },
+  {
+    "name": "FFmpeg / FFprobe",
+    "version": "8.1",
+    "license": "See installed build -L; redistribution not attempted",
+    "path": "/opt/homebrew/bin",
+    "installation_state": "OUTPUT_VERIFIED",
+    "invoked": true,
+    "output_verified": true,
+    "limitations": [
+      "Version verified; media encoding output recorded separately after rendering."
+    ],
+    "actual_output": "benchmarks/hfe/media/insert.mp4",
+    "minimum_case": "Actual H264 1080x1920 30fps 8.000s silent insert encode, FFprobe and decoded keyframes"
+  },
+  {
+    "name": "faster-whisper",
+    "version": "1.2.1",
+    "path": "/Users/niny/.nia/content-os/asr-venv",
+    "installation_state": "INSTALLED",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "No original spoken footage supplied, no actual transcription claimed."
+    ]
+  },
+  {
+    "name": "ChatCut",
+    "installation_state": "DISCOVERABLE",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "Tool interface available; no user project/media supplied, no editing/export API operation claimed."
+    ]
+  },
+  {
+    "name": "CapCut/Jianying / HyperFrames",
+    "installation_state": "UNVERIFIED",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "Prior integration source exists; this task did not establish license and end-to-end editor execution."
+    ]
+  },
+  {
+    "name": "Bright Data CLI",
+    "source": "https://github.com/brightdata/cli",
+    "commit": "8d2a5e4d5ba19b73449d92c3fccfe447a7af6661",
+    "license": "MIT (repository metadata)",
+    "installation_state": "UNVERIFIED",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "Optional source verified; API permissions and CLI installation not established."
+    ]
+  },
+  {
+    "name": "taste-skill-classics / awesome-design-md",
+    "installation_state": "UNVERIFIED",
+    "invoked": false,
+    "output_verified": false,
+    "limitations": [
+      "Official repository metadata and commit verified. GitHub tree inspection returned 403 rate limit; named subskill/reference files not independently established."
+    ]
+  }
+]

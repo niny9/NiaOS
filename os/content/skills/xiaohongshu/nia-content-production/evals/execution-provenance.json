@@ -1,0 +1,83 @@
+[
+  {
+    "job": "visual-guizang",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "87f4304fb1c8279b305c7168939cbbb46a1d3a7079bb8d08104f80ed542c3cc4",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "engineering",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "c18538b7de991a151e9e0fbffdbd72a683265b34f4e69d55ce2fad21ad147430",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "content-final",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "cf9309667a1c7f7e69a98c9e561d23cef112e8809fec4944049c2c1e9dfef561",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "visual-frontend",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "0c2353fc25822c6fffa9d41660910bcba65c1b438c1beb998daa21a3c24f1595",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "writing-probes",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "f48b6779f05a059c7c3ce18501230bf1234ed4ec34e521770b9d3a3cfc90255a",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "engineering-fix",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "f7fc8a50c189d7c46719c3e2e28cebc5d4ac99375c4c33fa3b843d26ac1c1016",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "runtime-final",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "f555f75a6f4451c93bb6f55b3098137045d95d0ec8902d7a562ec631da7fe79d",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "visual-huashu",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "7259ecc016692707b01b9475be622dd4359eaac5d65cc7aa597ff2b28f76fd76",
+    "status": "actual_response_received"
+  },
+  {
+    "job": "research",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "6546c1b7ad90232286ccc2e4991501e0f2bd482757ca52779c4c2e4161b8a6b3",
+    "status": "actual_response_received"
+  }
+]

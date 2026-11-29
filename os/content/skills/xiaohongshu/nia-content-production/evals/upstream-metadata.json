@@ -1,0 +1,71 @@
+[
+  {
+    "repository": "https://github.com/anthropics/skills",
+    "full_name": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "default_branch": "main",
+    "license": null,
+    "subpath": "skills/frontend-design",
+    "status": "source_metadata_verified"
+  },
+  {
+    "repository": "https://github.com/Leonxlnx/taste-skill-classics",
+    "full_name": "Leonxlnx/taste-skill-classics",
+    "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+    "default_branch": "main",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "subpath": "",
+    "status": "source_metadata_verified"
+  },
+  {
+    "repository": "https://github.com/VoltAgent/awesome-design-md",
+    "full_name": "VoltAgent/awesome-design-md",
+    "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+    "default_branch": "main",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "subpath": "",
+    "status": "source_metadata_verified"
+  },
+  {
+    "repository": "https://github.com/vercel-labs/agent-browser",
+    "full_name": "vercel-labs/agent-browser",
+    "commit": "3f43a2affd9944298104b7bb39d5f241aef85e91",
+    "default_branch": "main",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "subpath": "",
+    "status": "source_metadata_verified"
+  },
+  {
+    "repository": "https://github.com/brightdata/cli",
+    "full_name": "brightdata/cli",
+    "commit": "8d2a5e4d5ba19b73449d92c3fccfe447a7af6661",
+    "default_branch": "main",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "subpath": "",
+    "status": "source_metadata_verified"
+  }
+]

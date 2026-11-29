@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+benchmarks/hfe/assets/
+benchmarks/hfe/renders/
+benchmarks/hfe/renders-before/
+benchmarks/hfe/media/
+evals/private/
+evals/*.receipt.json
+evals/execution-ledger.json
+evals/model-smoke.json
+evals/*.png
+.nia-content-managed.json
+evals/git-sync.json
+evals/install-verification.json
+benchmarks/hfe/designs/*/initial.html
+benchmarks/hfe/learning-case.md

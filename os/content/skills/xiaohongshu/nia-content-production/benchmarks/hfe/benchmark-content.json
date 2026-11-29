@@ -1,0 +1,18 @@
+[
+  {
+    "page_id": "example",
+    "headline": "看起来简单，也要验证它是否稳定",
+    "body": "按顺序说出每个词第三个字母的颜色",
+    "image": "assets/hfe-page-02.png",
+    "caption": "HFE 官方论文第 2 页。论文测试素材；多数多模态图像由模型生成。",
+    "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+  },
+  {
+    "page_id": "metric",
+    "headline": "92.4% 衡量的是十六个回答全部正确",
+    "body": "四个提示变体 × 每个抽四次；每个提示实际采集六次，再估计联合成功概率。不是单次调用成功率。",
+    "image": "assets/hfe-page-09.png",
+    "caption": "HFE Table 4，第 9 页。GPT-6.2 Astra，family pass^4，92.4% ±4.3 个百分点。单轮无工具评估。",
+    "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "evidence": {
+    "status": "FAIL",
+    "detail": "evidence[0] license unknown blocks publication; evidence[1] license unknown blocks publication; evidence[2] license unknown blocks publication; evidence[3] license unknown blocks publication"
+  },
+  "reviews": {
+    "status": "FAIL",
+    "technical_gate_passed": false,
+    "publishable": false,
+    "blocking_checks": [
+      "research",
+      "narrative",
+      "visual",
+      "voice",
+      "authenticity",
+      "rights"
+    ],
+    "errors": [
+      "research: UNVERIFIED",
+      "narrative: UNVERIFIED",
+      "visual: UNVERIFIED",
+      "voice: UNVERIFIED",
+      "authenticity: UNVERIFIED",
+      "rights: UNVERIFIED"
+    ],
+    "detail": "research: UNVERIFIED; narrative: UNVERIFIED; visual: UNVERIFIED; voice: UNVERIFIED; authenticity: UNVERIFIED; rights: UNVERIFIED",
+    "note": "Cannot verify reviewer identity; self-report limitation documented"
+  },
+  "overall_status": "FAIL"
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tau",
+    "url": "https://arxiv.org/html/2406.12045v1",
+    "resolved_url": "https://arxiv.org/html/2406.12045v1",
+    "characters": 139651,
+    "status": "fetched",
+    "artifact": "tau.txt"
+  },
+  {
+    "id": "agent-evals",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "resolved_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "characters": 40675,
+    "status": "fetched",
+    "artifact": "agent-evals.txt"
+  },
+  {
+    "id": "harness",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "resolved_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "characters": 13817,
+    "status": "fetched",
+    "artifact": "harness.txt"
+  },
+  {
+    "id": "context",
+    "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "resolved_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "characters": 21814,
+    "status": "fetched",
+    "artifact": "context.txt"
+  },
+  {
+    "id": "agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "resolved_url": "https://www.anthropic.com/research/building-effective-agents",
+    "characters": 19024,
+    "status": "fetched",
+    "artifact": "agents.txt"
+  },
+  {
+    "id": "gsm",
+    "url": "https://arxiv.org/html/2410.05229v1",
+    "resolved_url": "https://arxiv.org/html/2410.05229v1",
+    "characters": 66837,
+    "status": "fetched",
+    "artifact": "gsm.txt"
+  },
+  {
+    "id": "tau2",
+    "url": "https://arxiv.org/html/2506.07982v1",
+    "resolved_url": "https://arxiv.org/html/2506.07982v1",
+    "characters": 130282,
+    "status": "fetched",
+    "artifact": "tau2.txt"
+  },
+  {
+    "id": "human-eval",
+    "url": "https://arxiv.org/html/2107.03374",
+    "resolved_url": "https://arxiv.org/html/2107.03374",
+    "characters": 166694,
+    "status": "fetched",
+    "artifact": "human-eval.txt"
+  },
+  {
+    "id": "test-time",
+    "url": "https://arxiv.org/html/2408.03314v1",
+    "resolved_url": "https://arxiv.org/html/2408.03314v1",
+    "characters": 89917,
+    "status": "fetched",
+    "artifact": "test-time.txt"
+  },
+  {
+    "id": "time-horizons",
+    "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "resolved_url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "characters": 14660,
+    "status": "fetched",
+    "artifact": "time-horizons.txt"
+  }
+]

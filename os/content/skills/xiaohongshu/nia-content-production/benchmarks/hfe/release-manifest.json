@@ -1,0 +1,91 @@
+{
+  "scope": "article",
+  "generator": "vibecc/claude-fable-5-2-with-editorial-corrections",
+  "evidence": [
+    {
+      "id": "hfe-page-09",
+      "path": "assets/hfe-page-09.png",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "publication_date": "2026-11-24",
+      "retrieved_date": "2026-11-29",
+      "type": "Evidence",
+      "provenance": "screenshot",
+      "license": "unknown",
+      "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
+      "sha256": "8fcc1d694ebc057180afd917d5dee4ad6ad2e5d813ac8d456c2fe37480b1ad6b",
+      "supports": "Authentic page pixels of official paper; not independent model run or real-world photography."
+    },
+    {
+      "id": "hfe-page-18",
+      "path": "assets/hfe-page-18.png",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "publication_date": "2026-11-24",
+      "retrieved_date": "2026-11-29",
+      "type": "Evidence",
+      "provenance": "screenshot",
+      "license": "unknown",
+      "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
+      "sha256": "b9686724049dc5372028850e88ce7354dfef7f885502b0390fb7853c47c4666b",
+      "supports": "Authentic page pixels of official paper; not independent model run or real-world photography."
+    },
+    {
+      "id": "hfe-page-02",
+      "path": "assets/hfe-page-02.png",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "publication_date": "2026-11-24",
+      "retrieved_date": "2026-11-29",
+      "type": "Evidence",
+      "provenance": "screenshot",
+      "license": "unknown",
+      "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
+      "sha256": "06f5b87ba2704309f5a85a8eaedb4edc233c616ada72aa202d94f414d5d1d21d",
+      "supports": "Authentic page pixels of official paper; not independent model run or real-world photography."
+    },
+    {
+      "id": "hfe-page-07",
+      "path": "assets/hfe-page-07.png",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "publication_date": "2026-11-24",
+      "retrieved_date": "2026-11-29",
+      "type": "Evidence",
+      "provenance": "screenshot",
+      "license": "unknown",
+      "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
+      "sha256": "5e68b15e6de9229cad633cfe923ff32235391bebf9829bfd998ade8aadbe4fe8",
+      "supports": "Authentic page pixels of official paper; not independent model run or real-world photography."
+    }
+  ],
+  "reviews": {
+    "research": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    },
+    "narrative": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    },
+    "visual": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    },
+    "voice": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    },
+    "authenticity": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    },
+    "rights": {
+      "status": "UNVERIFIED",
+      "reviewer": "pending",
+      "evidence": "editorial-changes.md"
+    }
+  },
+  "human_confirmation": null
+}

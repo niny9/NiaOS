@@ -1,0 +1,38 @@
+---
+name: nia-content-production
+description: 接续 Nia AI 内容的选题、研究、完整口播、真实素材、视觉和剪辑；也负责 Content OS 工程维护。按当前材料进入相应阶段，统一调用历史选题、HTML 和视频能力。
+metadata:
+  status: migration-work-in-progress
+---
+
+# NIA Content Production
+
+唯一主入口；工程迁移中，不是正式发布版本。用户当前要求 → 真实性与素材许可 → 内容主线 → DESIGN.md / VOICE.md → 主设计引擎 → 辅助 Skill。
+
+## 接续当前任务
+
+已有选题、讲稿或工程就接着做，不重新造题或强制完整生产。维护系统不创建虚构内容记录。输入分流可运行 `python3 <本目录>/scripts/control.py route --input-kind topic --series explain`；输入类型还包括 script/html/raw_video/mixed/reference_video/final_video，系列为 surf/explain/build。该命令只定位阶段和真实 Skill 路径，不代表已经制作产物。
+
+现有选题记录仍走 `python3 ~/NiaOS/os/content/content-inbox.py`；开发环境 `python3 scripts/content/inbox.py --terminal-env`。先 list/show 找到已有记录，未存在才 capture。production 返回本版本目录，从第一个 ready 阶段读取 TASK.md 和原版 Skill；真实产物验收后才 verify-production。已有文字不重复 run。当前任务指定模型时显式传 `--model claude-fable-5-2`，不改变用户全局或历史阶段默认配置。
+
+工程维护的本地文件与验证报告可直接保存在本目录，无需先通过内容收件箱。
+
+## 模块选择与先后
+
+- 选题继承已安装 `nia-xhs-topic-gate` 的六层 Gate、原 100 分体系、四支柱和每周最多一篇／每月一个主 Case。账号定位不变，不擅自增加配额。
+- 研究读 [modules/research.md](modules/research.md)，保存原始证据及反例；不得把官方报告、程序构造样例或假设写成本人模型实测。
+- 写作读 [VOICE.md](VOICE.md)、[modules/editorial.md](modules/editorial.md)、[adapters/writing.md](adapters/writing.md)：研究 → 判断 → 完整口播 → 叙事审查 → 拆页。事实先锁定，写作引擎一次选一个，不让四家机械串行改写。
+- 视觉读 [DESIGN.md](DESIGN.md)、[adapters/design.md](adapters/design.md)。用户明确要求 HTML 默认 1440×900 横屏；三个系列不强制 HTML。当前 HFE 同一两页真实候选在 benchmarks/hfe/designs，逐页截图在 renders；按实际看图反馈返修，选择主方向后再扩成正式作品。
+- HTML 阶段保留 `nia-xhs-interactive-html`（`nia-xhs-html` 为兼容简称）的交互、证据与浏览器验收能力；显式多引擎 Benchmark 时以当前用户要求为准。外部默认配色、图片生成、网页尺寸不覆盖用户规则。
+- 视频读 [modules/media.md](modules/media.md)、[adapters/editing.md](adapters/editing.md)，接续 `content-os-video-edit` / `nia-video-editing-os`。ChatCut 先读真实项目及素材；没有权限或真人素材只交真实可做的物料和拍摄 Brief，不能宣称有正式成片。
+- 学习读 [modules/learning.md](modules/learning.md)。比较作品复用、业务变化、个人职业收益，人工净耗时计入核验返工维护，记录实际模型成本；没有基线标待验证。
+
+## 真实验证
+
+`python3 <本目录>/scripts/control.py dependency-inventory` 只报告本地可发现性；完整来源、Commit、许可证、调用及实际输出见 evals/dependency-registry.json。安装 ≠ 调用 ≠ 输出核验。
+
+`evidence-check --manifest 文件` 验本地相对路径、SHA256、来源、许可和解码；`edit-plan-check --manifest 文件` 验实际素材范围与时间轴；`release-check --manifest 文件` 合并技术检查和外部研究／叙事／视觉／文字／真实性／许可审查，视频额外需剪辑与音画检查。必需项 FAIL、UNVERIFIED 或缺失都会阻断。CLI 不鉴定审核人身份、不证明审美、不代替真人试读，也不发布内容。
+
+回归：`python3 -m unittest discover -s <本目录>/tests -v`。测试使用明确合成 fixture，不是模型实测。
+
+对外作品不得出现 NiaOS、NIA Content OS、雇主内部资料或非公开项目。GitHub 是公开仓库；私有提示输入、原片、运行数据库与授权未核定的图片不提交。保留历史 Skill 原文件，兼容状态见 references/legacy-migration.md。使用与限制见 README.md，当前验收见 evals/acceptance.md。

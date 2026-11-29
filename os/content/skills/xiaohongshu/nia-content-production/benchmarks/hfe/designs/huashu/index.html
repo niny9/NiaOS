@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>稳定性验证预览 | Nia AI Product Builder</title>
+<!-- Engine: huashu-design | Role: Technical research presentation with authentic evidence imagery -->
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Songti SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  overflow: hidden;
+  font-synthesis: none;
+  line-break: strict;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+  background: #0a0a0a;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+}
+
+/* Page 1: Research example */
+#page1 {
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px;
+}
+
+#page1 .meta {
+  font-size: 17px;
+  color: #808080;
+  letter-spacing: 0.03em;
+  margin-bottom: 60px;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page1 h1 {
+  font-size: 68px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 50px;
+  max-width: 1100px;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: -0.01em;
+}
+
+#page1 .content-wrapper {
+  display: flex;
+  gap: 60px;
+  flex: 1;
+  align-items: flex-start;
+}
+
+#page1 .figure-container {
+  position: relative;
+  width: 520px;
+  flex-shrink: 0;
+}
+
+#page1 .figure-label {
+  font-size: 28px;
+  color: #b8b8b8;
+  margin-bottom: 24px;
+  font-family: "PingFang SC", sans-serif;
+  line-height: 1.4;
+}
+
+#page1 .image-frame {
+  position: relative;
+  width: 520px;
+  height: 420px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+#page1 .source-image {
+  position: absolute;
+  width: 367px;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
+#page1 .caption {
+  margin-top: 20px;
+  font-size: 17px;
+  color: #808080;
+  line-height: 1.6;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page1 .caption a {
+  color: #808080;
+  text-decoration: underline;
+  text-decoration-color: #404040;
+}
+
+#page1 .body-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 640px;
+}
+
+#page1 .body-text p {
+  font-size: 32px;
+  line-height: 1.5;
+  color: #d0d0d0;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-weight: 300;
+}
+
+/* Page 2: Metric explanation */
+#page2 {
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px;
+}
+
+#page2 .meta {
+  font-size: 17px;
+  color: #808080;
+  letter-spacing: 0.03em;
+  margin-bottom: 60px;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page2 h1 {
+  font-size: 68px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 24px;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: -0.01em;
+}
+
+#page2 .body-intro {
+  font-size: 28px;
+  line-height: 1.5;
+  color: #b8b8b8;
+  margin-bottom: 50px;
+  max-width: 1100px;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page2 .evidence-section {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+#page2 .diagram-container {
+  flex: 1;
+  max-width: 580px;
+}
+
+#page2 .diagram-label {
+  font-size: 24px;
+  color: #808080;
+  margin-bottom: 28px;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page2 .diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#page2 .grid-cell {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+  border: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #606060;
+  font-family: "PingFang SC", monospace;
+}
+
+#page2 .disclaimer {
+  font-size: 20px;
+  color: #808080;
+  font-family: "PingFang SC", sans-serif;
+  line-height: 1.5;
+}
+
+#page2 .source-container {
+  width: 460px;
+  flex-shrink: 0;
+}
+
+#page2 .source-label {
+  font-size: 24px;
+  color: #b8b8b8;
+  margin-bottom: 24px;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page2 .source-frame {
+  position: relative;
+  width: 460px;
+  height: 420px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+#page2 .table-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#page2 .source-caption {
+  margin-top: 20px;
+  font-size: 17px;
+  color: #808080;
+  line-height: 1.6;
+  font-family: "PingFang SC", sans-serif;
+}
+
+#page2 .source-caption a {
+  color: #808080;
+  text-decoration: underline;
+  text-decoration-color: #404040;
+}
+
+/* Navigation */
+#nav-controls {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-btn {
+  width: 48px;
+  height: 48px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #808080;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #3a3a3a;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+#page-indicator {
+  font-size: 17px;
+  color: #808080;
+  font-family: "PingFang SC", monospace;
+  min-width: 60px;
+  text-align: center;
+}
+
+#recording-hint {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+  font-size: 17px;
+  color: #404040;
+  font-family: "PingFang SC", monospace;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#recording-hint.visible {
+  opacity: 1;
+}
+
+.branding {
+  position: fixed;
+  bottom: 40px;
+  right: 100px;
+  font-size: 17px;
+  color: #404040;
+  font-family: "PingFang SC", sans-serif;
+  letter-spacing: 0.02em;
+}
+</style>
+<style>/* Editorial repair after actual rendered review. */html,body{overflow:hidden!important} .slide{overflow:hidden!important} :focus-visible{outline:3px solid #BE999D;outline-offset:5px} .editor-answer{font:500 27px/1.5 "PingFang SC",sans-serif;margin-top:22px;color:inherit}#page1 .meta,#page2 .meta{margin-bottom:26px;color:#aaa} #page1 h1,#page2 h1{font-size:60px;margin-bottom:32px} #page1 .figure-container{width:760px} #page1 .image-frame{width:760px;height:418px;border:0;background:none} #page1 .source-image{width:261.94%;height:auto;left:-134.57%;top:-183.52%;transform:none;object-fit:initial} #page1 .content-wrapper{gap:50px} #page1 .body-text{padding-top:70px} #page1 .body-text p{font-size:36px;color:#eee} #page1 .caption{color:#aaa} #page2 .body-intro{font-size:28px;line-height:1.5;margin-bottom:25px} #page2 .evidence-section{gap:55px} #page2 .diagram-grid{grid-template-rows:repeat(4,65px);gap:10px} #page2 .grid-cell{aspect-ratio:auto;background:#1d211e;color:#bcc6b6;font-size:22px} #page2 .diagram-label{font-size:20px;margin-bottom:18px} #page2 .source-frame{height:330px;width:510px} #page2 .source-container{width:510px} #page2 .source-caption{color:#aaa} #page2 .table-image{object-fit:contain}</style></head>
+<body>
+
+<div id="stage">
+  <section id="page1" class="slide active">
+    <div class="meta">研究示例 · 2026-11-24</div>
+    <h1>一道认颜色的题，也要检查重复表现</h1>
+    <div class="content-wrapper">
+      <div class="figure-container">
+        <div class="figure-label">论文测试素材示例</div>
+        <div class="image-frame">
+          <img src="../../assets/hfe-page-02.png" alt="HFE 论文第2页测试图" class="source-image">
+        </div>
+        <div class="caption">
+          HFE 官方论文第 2 页。论文测试素材；多数多模态图像由模型生成。<br>
+          <a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener">来源文档</a>
+        </div>
+      </div>
+      <div class="body-text">
+        <p>按顺序说出每个词第三个字母的颜色</p><div class="editor-answer">论文参考答案<br>绿；黄；白；蓝；蓝</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page2" class="slide">
+    <div class="meta">指标说明 · 2026-11-24</div>
+    <h1>92.4% 衡量的是十六个回答全部正确</h1>
+    <div class="body-intro">
+      四个提示变体 × 每个抽四次；每个提示实际采集六次，再估计联合成功概率。不是单次调用成功率。
+    </div>
+    <div class="evidence-section">
+      <div class="diagram-container">
+        <div class="diagram-label">采样结构示意（指标示意，不是本次实测）</div>
+        <div class="diagram-grid">
+          <div class="grid-cell">P₁-1</div>
+          <div class="grid-cell">P₁-2</div>
+          <div class="grid-cell">P₁-3</div>
+          <div class="grid-cell">P₁-4</div>
+          <div class="grid-cell">P₂-1</div>
+          <div class="grid-cell">P₂-2</div>
+          <div class="grid-cell">P₂-3</div>
+          <div class="grid-cell">P₂-4</div>
+          <div class="grid-cell">P₃-1</div>
+          <div class="grid-cell">P₃-2</div>
+          <div class="grid-cell">P₃-3</div>
+          <div class="grid-cell">P₃-4</div>
+          <div class="grid-cell">P₄-1</div>
+          <div class="grid-cell">P₄-2</div>
+          <div class="grid-cell">P₄-3</div>
+          <div class="grid-cell">P₄-4</div>
+        </div>
+        <div class="disclaimer">
+          P = 提示变体，每格代表一次采样<br>
+          估计 16 个全对的概率作为通过指标
+        </div>
+      </div>
+      <div class="source-container">
+        <div class="source-label">论文实测数据</div>
+        <div class="source-frame">
+          <img src="../../assets/hfe-page-09.png" alt="HFE Table 4" class="table-image">
+        </div>
+        <div class="source-caption">
+          HFE Table 4，第 9 页。GPT-6.2 Astra，family pass⁴，92.4% ±4.3 个百分点。单轮无工具评估。<br>
+          <a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noopener">来源文档</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="nav-controls">
+  <button class="nav-btn" id="btn-prev" aria-label="上一页">←</button>
+  <div id="page-indicator">1 / 2</div>
+  <button class="nav-btn" id="btn-next" aria-label="下一页">→</button>
+</div>
+
+<div id="recording-hint">按 R 切换录制控件</div>
+
+<div class="branding">Nia | AI Product Builder</div>
+
+<script>
+const stage = document.getElementById('stage');
+const slides = document.querySelectorAll('.slide');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const indicator = document.getElementById('page-indicator');
+const recordingHint = document.getElementById('recording-hint');
+
+let currentIndex = parseInt(localStorage.getItem('hfe_preview_slide') || '0', 10);
+if (currentIndex >= slides.length) currentIndex = 0;
+
+function scaleStage() {
+  const scaleX = window.innerWidth / 1440;
+  const scaleY = window.innerHeight / 900;
+  const scale = Math.min(scaleX, scaleY);
+  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+}
+
+function showSlide(index) {
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+  });
+  currentIndex = index;
+  localStorage.setItem('hfe_preview_slide', index);
+  indicator.textContent = `${index + 1} / ${slides.length}`;
+  btnPrev.disabled = index === 0;
+  btnNext.disabled = index === slides.length - 1;
+}
+
+function navigate(delta) {
+  const newIndex = currentIndex + delta;
+  if (newIndex >= 0 && newIndex < slides.length) {
+    showSlide(newIndex);
+  }
+}
+
+btnPrev.addEventListener('click', () => navigate(-1));
+btnNext.addEventListener('click', () => navigate(1));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') navigate(-1);
+  else if (e.key === 'ArrowRight') navigate(1);
+  else if (e.key === 'Home') showSlide(0);
+  else if (e.key === 'End') showSlide(slides.length - 1);
+  else if (e.key === 'r' || e.key === 'R') {
+    const controls = document.getElementById('nav-controls');
+    controls.style.display = controls.style.display === 'none' ? 'flex' : 'none';
+    recordingHint.classList.add('visible');
+    setTimeout(() => recordingHint.classList.remove('visible'), 2000);
+  }
+});
+
+window.addEventListener('resize', scaleStage);
+scaleStage();
+showSlide(currentIndex);
+</script>
+
+</body>
+</html>
