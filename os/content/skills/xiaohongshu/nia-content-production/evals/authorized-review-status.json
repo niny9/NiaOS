@@ -1,0 +1,8 @@
+{
+  "status": "UNVERIFIED",
+  "user_authorized": true,
+  "attempts": 2,
+  "gateway_status_on_retry": 403,
+  "result_received": false,
+  "note": "No model review or human author approval inferred; successful generation calls tracked separately."
+}

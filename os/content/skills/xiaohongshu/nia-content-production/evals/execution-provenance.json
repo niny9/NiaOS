@@ -79,5 +79,55 @@
     ],
     "prompt_sha256": "6546c1b7ad90232286ccc2e4991501e0f2bd482757ca52779c4c2e4161b8a6b3",
     "status": "actual_response_received"
+  },
+  {
+    "job": "pink-editorial",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "cc3c97253050e418ab4d6408d254e175fc5d593f6b0cf765370a3305121ace4a",
+    "status": "actual_response_received_with_editorial_and_technical_corrections"
+  },
+  {
+    "job": "series-routing",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "7fc7162b1f351c3bfba06c492f4efe89216070a0c8f35a0a810357e42cdb00cf",
+    "status": "actual_response_received_with_editorial_and_technical_corrections"
+  },
+  {
+    "job": "pink-html",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "f9937a7bc8524c7aeb698cd07e78c593ddfc77abe5f251a3c91ac6cecf23e9ed",
+    "status": "actual_response_received_with_editorial_and_technical_corrections"
+  },
+  {
+    "job": "aesthetic-html",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "prompt_sha256": "bb0fefbce4c15fe2a3c94402a09faf06dc87de785561447e1d327652088f7de9",
+    "status": "actual_response_received_with_editorial_and_technical_corrections"
+  },
+  {
+    "job": "authorized-review",
+    "requested_model": "claude-fable-5-2",
+    "status": "FAILED; no review result received",
+    "http_status": null,
+    "prompt_sha256": "3ca740d1c4cb36eca1175126bd1bd826bbcfb5ef414beecea12b8795008ba45f"
+  },
+  {
+    "job": "authorized-review-retry",
+    "requested_model": "claude-fable-5-2",
+    "status": "FAILED; no review result received",
+    "http_status": 403,
+    "prompt_sha256": "3ca740d1c4cb36eca1175126bd1bd826bbcfb5ef414beecea12b8795008ba45f"
   }
 ]

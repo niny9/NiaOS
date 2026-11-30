@@ -1,0 +1,247 @@
+{
+  "series_profiles": {
+    "surf": {
+      "name": "AI冲浪速报",
+      "duration_range": "30-60s",
+      "production_profile": {
+        "narration": "真人口播",
+        "visual_primary": [
+          "官方新闻图",
+          "产品截图",
+          "动态字幕"
+        ],
+        "html_policy": "默认不使用",
+        "shooting_style": "短插片",
+        "evidence_tier": "官方消息与产品原图",
+        "visual_style": "冷白灰黑快讯板式，冷粉新闻标记，短句与真实官方图"
+      },
+      "shared_stages": [
+        "intake",
+        "topic-gate",
+        "source-verification",
+        "author-judgment",
+        "complete-script",
+        "media-inventory",
+        "series-production",
+        "independent-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ],
+      "media_policy": {
+        "required": [
+          "at_least_one_relevant_official_source_visual"
+        ],
+        "optional": [
+          "brief_html_insert",
+          "real_person_narration",
+          "relevant_context_photo"
+        ],
+        "prohibited": [
+          "fabricated_personal_experience",
+          "generated_evidence_substitute",
+          "unverified_model_experiment"
+        ],
+        "explicit_html_allowed": true,
+        "default_full_html": false
+      },
+      "evidence_requirements": {
+        "source_attribution": "必须",
+        "fact_inference_example_separation": "必须",
+        "technical_claims": "核心结论用一手来源；无实验不写亲测",
+        "personal_experience": "仅使用本人提供或可核定的经历",
+        "news_date_and_version": "必须核发布时间、事件时间和当前版本"
+      },
+      "stage_sequence": [
+        "intake",
+        "topic-gate",
+        "news-verification",
+        "author-judgment",
+        "complete-script",
+        "news-shot-plan",
+        "media-inventory",
+        "news-edit",
+        "subtitle-sync",
+        "independent-video-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
+    },
+    "explain": {
+      "name": "文科生拆AI",
+      "duration_range": "90-180s或复杂4-6min",
+      "production_profile": {
+        "narration": "真人口播",
+        "visual_primary": [
+          "论文原图",
+          "产品截图",
+          "实验录屏",
+          "机制动画",
+          "数据可视化"
+        ],
+        "html_policy": "需要时使用横版HTML",
+        "shooting_style": "复杂证据批注",
+        "evidence_tier": "原始证据、解释图与推断分层",
+        "visual_style": "冷白研究工作页，冷粉证据批注，中性字体与可读原图"
+      },
+      "shared_stages": [
+        "intake",
+        "topic-gate",
+        "source-verification",
+        "author-judgment",
+        "complete-script",
+        "media-inventory",
+        "series-production",
+        "independent-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ],
+      "media_policy": {
+        "required": [
+          "readable_primary_evidence_for_core_claims"
+        ],
+        "optional": [
+          "actual_experiment_if_claiming_test",
+          "horizontal_html",
+          "mechanism_animation",
+          "data_viz"
+        ],
+        "prohibited": [
+          "fabricated_personal_experience",
+          "generated_evidence_substitute",
+          "unverified_model_experiment"
+        ],
+        "explicit_html_allowed": true,
+        "default_full_html": false
+      },
+      "evidence_requirements": {
+        "source_attribution": "必须",
+        "fact_inference_example_separation": "必须",
+        "technical_claims": "核心结论用一手来源；无实验不写亲测",
+        "personal_experience": "仅使用本人提供或可核定的经历"
+      },
+      "stage_sequence": [
+        "intake",
+        "topic-gate",
+        "research",
+        "author-judgment",
+        "complete-script",
+        "explainer-shot-plan",
+        "media-inventory",
+        "evidence-annotation",
+        "mechanism-visuals-when-needed",
+        "explainer-edit",
+        "independent-video-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
+    },
+    "build": {
+      "name": "Build in Public",
+      "duration_range": "120-240s",
+      "production_profile": {
+        "narration": "本人真实口播",
+        "visual_primary": [
+          "真实项目",
+          "录屏",
+          "工作场景",
+          "产品演示"
+        ],
+        "html_policy": "默认不转讲解PPT",
+        "shooting_style": "纪实成片",
+        "evidence_tier": "本人项目的真实过程与结果",
+        "visual_style": "真实项目纪实，冷白字幕与同款冷粉细节，实际录屏优先"
+      },
+      "shared_stages": [
+        "intake",
+        "topic-gate",
+        "source-verification",
+        "author-judgment",
+        "complete-script",
+        "media-inventory",
+        "series-production",
+        "independent-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ],
+      "media_policy": {
+        "required": [
+          "real_project_artifact_or_recording"
+        ],
+        "optional": [
+          "real_footage",
+          "workspace_photo",
+          "html_overlay_for_actual_demo"
+        ],
+        "prohibited": [
+          "fabricated_personal_experience",
+          "generated_evidence_substitute",
+          "unverified_model_experiment"
+        ],
+        "explicit_html_allowed": true,
+        "default_full_html": false
+      },
+      "evidence_requirements": {
+        "source_attribution": "必须",
+        "fact_inference_example_separation": "必须",
+        "technical_claims": "核心结论用一手来源；无实验不写亲测",
+        "personal_experience": "仅使用本人提供或可核定的经历",
+        "project_proof": "原始判断、实际产物、采纳或修正、谁使用和变化；缺项标未知"
+      },
+      "stage_sequence": [
+        "intake",
+        "topic-gate",
+        "project-evidence",
+        "author-judgment",
+        "complete-script",
+        "demo-shot-plan",
+        "media-inventory",
+        "real-demo-capture",
+        "documentary-edit",
+        "independent-video-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
+    }
+  },
+  "brand_identity": {
+    "palette": {
+      "base": [
+        "#F7F7F7",
+        "#FAFAFA",
+        "#D9DCE0"
+      ],
+      "structure": [
+        "#111111",
+        "#222222"
+      ],
+      "accent": "#E7CCD9",
+      "usage": "冷粉仅局部按钮、高亮、批注、细节线；同屏粉紫选一",
+      "source": "用户提供《Nia 审美》，2026-11-30"
+    },
+    "signature": "N. / Nia 排版字标；不伪造本人手写或肖像",
+    "typography": "中性无衬线，字重中等偏细；少数字标可稍俏皮",
+    "attribution": "统一来源标注",
+    "variation": "三个栏目表达变化",
+    "layout": "单列/双列稳定网格，留白，1–2主角，每画面最多一处轻微解构"
+  },
+  "routing_logic": {
+    "topic": {
+      "surf": "news-verification",
+      "explain": "research",
+      "build": "project-evidence"
+    },
+    "script": {
+      "surf": "news-shot-plan",
+      "explain": "explainer-shot-plan",
+      "build": "demo-shot-plan"
+    },
+    "html": {
+      "all": "visual-capture",
+      "note": "explicit HTML已接受，不强制转换"
+    },
+    "final_video": {
+      "all": "independent-video-qa"
+    }
+  },
+  "status": "routing-and-style-configured; three-series-full-video-production-unverified"
+}

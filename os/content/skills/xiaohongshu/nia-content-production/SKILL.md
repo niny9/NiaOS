@@ -19,6 +19,8 @@ metadata:
 
 ## 模块选择与先后
 
+2026-11-30 品牌修订：以用户《Nia 审美》为依据，冷白灰黑主色、中性无衬线、局部灰冷粉，读取 DESIGN.md 和 references/series-workflow.md。三栏共用品牌与真实性流程，按 references/series-profiles.json 分别制作；不用三套互不相关的主题，也不把所有栏目制成讲解 HTML。最新用户要求覆盖历史默认色。
+
 - 选题继承已安装 `nia-xhs-topic-gate` 的六层 Gate、原 100 分体系、四支柱和每周最多一篇／每月一个主 Case。账号定位不变，不擅自增加配额。
 - 研究读 [modules/research.md](modules/research.md)，保存原始证据及反例；不得把官方报告、程序构造样例或假设写成本人模型实测。
 - 写作读 [VOICE.md](VOICE.md)、[modules/editorial.md](modules/editorial.md)、[adapters/writing.md](adapters/writing.md)：研究 → 判断 → 完整口播 → 叙事审查 → 拆页。事实先锁定，写作引擎一次选一个，不让四家机械串行改写。

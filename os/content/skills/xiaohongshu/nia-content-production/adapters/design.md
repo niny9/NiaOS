@@ -82,7 +82,7 @@ def discover_design_skill(skill_name: str) -> Optional[Dict[str, str]]:
 
     return None
 
-def route_design_engine(topic: str, series: str, complexity: str, available_engines: list) -> str:
+def route_design_engine(topic: str, series: str, complexity: str, available_engines: list, explicit_html: bool = False) -> str:
     """
     Route to appropriate design engine.
 
@@ -95,11 +95,11 @@ def route_design_engine(topic: str, series: str, complexity: str, available_engi
     """
 
     # 速报: Usually no HTML
-    if series == "速报":
+    if series == "速报" and not explicit_html:
         return None
 
     # Build: Usually show real product, not explanatory HTML
-    if series == "Build":
+    if series == "Build" and not explicit_html:
         return None
 
     # 拆AI: Choose based on complexity and available engines

@@ -1,0 +1,20 @@
+{
+  "html_sha256": "5f1f01417593f665e69ac943f3445ae0fee7d4fa98c1aa04c087b87aa2a57e77",
+  "checks": [
+    "initial hash preserved",
+    "keyboard / history navigation",
+    "all seven finite-pool demonstration states agree with independent combinatorics",
+    "slider keys do not turn pages",
+    "research dialog blocks background navigation and returns focus",
+    "paper answer reveal",
+    "original-image zoom / escape / focus return",
+    "constructed validator detects changed date criterion",
+    "recording mode preserves provenance and Escape restores controls",
+    "mobile shows all eight pages with readable body / no horizontal overflow",
+    "resize restores desktop visibility and inert state",
+    "no JavaScript errors; images load with external network blocked"
+  ],
+  "status": "PASS",
+  "scope": "technical interactions only; not aesthetic or author approval",
+  "tokens_sha256": "8449e348cb5a053deb9b090248234f723960e2b7e36440d111937472e77985fa"
+}

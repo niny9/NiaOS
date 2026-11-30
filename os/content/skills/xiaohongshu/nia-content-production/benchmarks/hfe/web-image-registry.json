@@ -1,0 +1,40 @@
+[
+  {
+    "id": "station",
+    "filename": "station-departure.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Central_Station_Departure_Board.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Central_Station_Departure_Board.jpg",
+    "author": "JustARandomEditor123",
+    "date": "2024-12-01",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "role": "Context",
+    "meaning": "真实车站信息显示场景；不证明任何AI任务结果",
+    "dimensions": [
+      4032,
+      3024
+    ],
+    "path": "assets/station-departure.jpg",
+    "sha256": "2378afe2f548fce73669c3f6e14212aae39153af617df723f7d57e269b0da078",
+    "modifications": "None to file; CSS fit/crop only where noted"
+  },
+  {
+    "id": "tickets",
+    "filename": "ticket-machines.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Ticket_machines_at_Roma_Termini.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ticket_machines_at_Roma_Termini.jpg",
+    "author": "Wikibob",
+    "date": "2005-10-30",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Ticket_machines_at_Roma_Termini.jpg#Licensing",
+    "role": "Context",
+    "meaning": "真实售票机照片；不证明Nia亲历或模型实测",
+    "dimensions": [
+      1280,
+      960
+    ],
+    "path": "assets/ticket-machines.jpg",
+    "sha256": "a01637401054c85ce6ea370b4d35a149845214f161a90a25b4644ae1f4ba02e4",
+    "modifications": "None to file; CSS fit/crop only where noted"
+  }
+]

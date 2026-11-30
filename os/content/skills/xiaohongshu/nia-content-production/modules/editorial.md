@@ -155,7 +155,7 @@ Script structure:
 - Why audience cares (5-10 seconds)
 - My judgment (10-15 seconds)
 
-Total 30-60s. No full HTML. Visual: narration + official images + screenshots.
+Total 30-60s. Full HTML is not the default; explicit user requests and short inserts remain allowed. Visual: narration + official images + screenshots.
 
 ### 拆AI (Technical Deep-Dive)
 

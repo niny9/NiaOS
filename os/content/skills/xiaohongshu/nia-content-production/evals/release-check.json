@@ -1,7 +1,7 @@
 {
   "evidence": {
     "status": "FAIL",
-    "detail": "evidence[0] license unknown blocks publication; evidence[1] license unknown blocks publication; evidence[2] license unknown blocks publication; evidence[3] license unknown blocks publication"
+    "detail": "evidence[0] license unknown blocks publication; evidence[1] license unknown blocks publication; evidence[2] license unknown blocks publication; evidence[3] license unknown blocks publication; evidence[4] license unknown blocks publication; evidence[5] invalid provenance: photograph; evidence[6] invalid provenance: photograph"
   },
   "reviews": {
     "status": "FAIL",

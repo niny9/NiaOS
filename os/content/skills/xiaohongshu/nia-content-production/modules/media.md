@@ -25,7 +25,7 @@ Prohibit making all series PPT-style explanations. Production method matches con
 - Brief data inserts
 - Lightweight animation when necessary
 
-**No full HTML**. Cannot become news recap or multiple unrelated hot topics.
+**Full HTML is not the default**; explicit requests and short HTML inserts remain allowed. Cannot become news recap or multiple unrelated hot topics.
 
 ### 2. 文科生拆AI (Technical Deep-Dive)
 
@@ -146,7 +146,7 @@ def route_media(series: str, content_type: str, available_assets: dict) -> str:
 2. Collect official images/screenshots
 3. Add dynamic subtitles
 4. Brief data visualization if needed
-5. No HTML production
+5. Use HTML only when the user requests it or a specific insert needs it
 
 **Output**: 30-60s vertical video, narration + images + subtitles
 

@@ -53,6 +53,45 @@
       "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
       "sha256": "5e68b15e6de9229cad633cfe923ff32235391bebf9829bfd998ade8aadbe4fe8",
       "supports": "Authentic page pixels of official paper; not independent model run or real-world photography."
+    },
+    {
+      "id": "hfe-page-15",
+      "path": "assets/hfe-page-15.png",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "publication_date": "2026-11-24",
+      "retrieved_date": "2026-11-29",
+      "type": "Evidence",
+      "provenance": "screenshot",
+      "license": "unknown",
+      "copyright_notice": "©2026 Google. All rights reserved. No publication license inferred from download. Kaggle public subset license does not license this PDF.",
+      "sha256": "204561dbdfcabde244df63c27188b6e8a42302a134602b75fab1f07947566d2c",
+      "supports": "Official error attribution evidence; 73% denominator is wrong answers, not all production tasks"
+    },
+    {
+      "id": "station",
+      "path": "assets/station-departure.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Central_Station_Departure_Board.jpg",
+      "type": "Context",
+      "provenance": "photograph",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "JustARandomEditor123",
+      "date": "2024-12-01",
+      "sha256": "2378afe2f548fce73669c3f6e14212aae39153af617df723f7d57e269b0da078",
+      "supports": "真实车站信息显示场景；不证明任何AI任务结果"
+    },
+    {
+      "id": "tickets",
+      "path": "assets/ticket-machines.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ticket_machines_at_Roma_Termini.jpg",
+      "type": "Context",
+      "provenance": "photograph",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Ticket_machines_at_Roma_Termini.jpg#Licensing",
+      "author": "Wikibob",
+      "date": "2005-10-30",
+      "sha256": "a01637401054c85ce6ea370b4d35a149845214f161a90a25b4644ae1f4ba02e4",
+      "supports": "真实售票机照片；不证明Nia亲历或模型实测"
     }
   ],
   "reviews": {
@@ -87,5 +126,6 @@
       "evidence": "editorial-changes.md"
     }
   },
-  "human_confirmation": null
+  "human_confirmation": null,
+  "draft_revision": "2026-11-30 Nia aesthetic reference"
 }

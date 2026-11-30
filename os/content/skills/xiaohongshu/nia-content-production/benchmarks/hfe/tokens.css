@@ -1,0 +1,12 @@
+/* Hallmark · genre: editorial · theme: NIA user reference · tone: cool, controlled, nerd · anchor: cool neutral / grey pink. User reference overrides serif, accent-area and asymmetry defaults. */
+:root {
+ --surface-primary:#F7F7F7; --surface-secondary:#FAFAFA; --surface-soft:#ECEEF0;
+ --structure-primary:#222222; --structure-secondary:#D9DCE0; --text-primary:#111111; --text-secondary:#555960;
+ --accent-primary:#E7CCD9; --focus:#222222; --backdrop:rgb(17 17 17 / .8);
+ --font-display:"Helvetica Neue","PingFang SC",Arial,sans-serif; --font-body:"PingFang SC","Helvetica Neue",Arial,sans-serif; --font-data:"SFMono-Regular",Consolas,monospace;
+ --text-display:72px; --text-title:54px; --text-body:28px; --text-support:23px; --text-source:18px;
+ --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:40px; --space-xl:64px; --space-page:88px;
+ --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.7,0,.84,0); --ease-in-out:cubic-bezier(.65,0,.35,1); --dur-short:120ms;
+ --rule:1px solid var(--structure-secondary); --radius:3px;
+}
+@media(max-width:700px){:root{--text-display:42px;--text-title:32px;--text-body:19px;--text-support:19px;--text-source:16px;--space-page:24px;--space-xl:32px}}

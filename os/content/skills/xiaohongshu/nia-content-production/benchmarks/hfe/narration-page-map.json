@@ -1,66 +1,94 @@
 {
-  "paragraphs": 7,
+  "paragraphs": 8,
   "pages": [
     {
       "page": 1,
       "script_paragraphs": [
-        1,
-        2
+        1
       ],
-      "core_question": "基础任务为什么也要重复检查",
+      "core_question": "为什么会做与做完要分开",
       "evidence": [
-        "hfe-page-02"
-      ]
+        "station-departure"
+      ],
+      "type": "context_and_editorial"
     },
     {
       "page": 2,
       "script_paragraphs": [
-        3
+        2
       ],
-      "core_question": "92.4% 究竟衡量什么",
+      "core_question": "这道基础题实际要求哪几步",
       "evidence": [
-        "hfe-page-07",
-        "hfe-page-09"
-      ]
+        "hfe-page-02"
+      ],
+      "type": "official_example"
     },
     {
       "page": 3,
       "script_paragraphs": [
-        4
+        3
       ],
-      "core_question": "先查哪类输入或指令问题",
+      "core_question": "重复与变体怎样进入评估",
       "evidence": [
-        "HFE §3.3"
+        "hfe-page-07"
       ],
-      "type": "editorial_synthesis"
+      "type": "metric_and_constructed_demo"
     },
     {
       "page": 4,
       "script_paragraphs": [
-        5
+        4
       ],
-      "core_question": "回复成功如何用真实状态核验",
+      "core_question": "97.8%与92.4%各回答什么",
       "evidence": [
-        "tau-bench final-state evaluation"
+        "hfe-page-09"
       ],
-      "type": "constructed_booking_example"
+      "type": "official_metrics"
     },
     {
       "page": 5,
       "script_paragraphs": [
-        6
+        5
       ],
-      "core_question": "验证和重试有什么边界",
-      "type": "editorial_proposal"
+      "core_question": "73%的分母与推论边界",
+      "evidence": [
+        "hfe-page-15"
+      ],
+      "type": "official_error_attribution"
     },
     {
       "page": 6,
       "script_paragraphs": [
+        6
+      ],
+      "core_question": "从单轮模型到有工具系统检查什么",
+      "evidence": [
+        "ticket-machines"
+      ],
+      "type": "primary_source_comparison"
+    },
+    {
+      "page": 7,
+      "script_paragraphs": [
         7
       ],
-      "core_question": "如何在同一案例选择改动",
+      "core_question": "验证器漏检与重试副作用",
+      "evidence": [
+        "tau-bench/Anthropic-evals"
+      ],
       "type": "editorial_proposal"
+    },
+    {
+      "page": 8,
+      "script_paragraphs": [
+        8
+      ],
+      "core_question": "用什么证据决定下一步改动",
+      "evidence": [
+        "Anthropic-evals"
+      ],
+      "type": "proposed_comparison_not_run"
     }
   ],
-  "timing": "UNVERIFIED until actual readthrough; not fabricated SRT"
+  "timing": "UNVERIFIED，尚未真人试读；不生成虚假时间码"
 }

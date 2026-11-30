@@ -542,24 +542,73 @@ class DependencyInventory:
 
 
 def cmd_route(args):
-    """Route content to production pipeline."""
+    """Route content to production pipeline with series-specific profiles."""
+    import json
+    from pathlib import Path
+
+    # Load series profiles
+    profiles_path = Path(__file__).resolve().parents[1] / "references" / "series-profiles.json"
+
+    try:
+        with open(profiles_path, 'r', encoding='utf-8') as f:
+            config = json.load(f)
+    except FileNotFoundError:
+        print(json.dumps({
+            "error": "series-profiles.json not found",
+            "expected_path": str(profiles_path)
+        }, indent=2, ensure_ascii=False))
+        return 1
+
+    profiles = config["series_profiles"]
+    routing = config["routing_logic"]
+
+    # Validate series
+    if args.series not in profiles:
+        print(json.dumps({
+            "error": "Invalid series",
+            "provided": args.series,
+            "available": list(profiles.keys())
+        }, indent=2, ensure_ascii=False))
+        return 1
+
+    profile = profiles[args.series]
+
+    # Determine next operation based on input kind and series
+    if args.input_kind == "topic":
+        next_op = routing["topic"][args.series]
+    elif args.input_kind == "script":
+        next_op = routing["script"][args.series]
+    elif args.input_kind == "html":
+        next_op = routing["html"]["all"]
+    elif args.input_kind == "raw_video":
+        next_op = "transcription"
+    elif args.input_kind == "mixed":
+        next_op = "media-inventory"
+    elif args.input_kind == "reference_video":
+        next_op = "shot-analysis"
+    elif args.input_kind == "final_video":
+        next_op = routing["final_video"]["all"]
+    else:
+        print(json.dumps({
+            "error": "Invalid input_kind",
+            "provided": args.input_kind
+        }, indent=2, ensure_ascii=False))
+        return 1
+
+    # Determine required skills based on input and series
     inventory = DependencyInventory()
+    required_skills = []
 
-    series_map = {"surf": "速报", "explain": "拆AI", "build": "Build"}
-    series_cn = series_map.get(args.series, args.series)
+    if args.input_kind == "topic":
+        required_skills.append("nia-xhs-topic-gate")
+    elif args.input_kind == "script":
+        required_skills.append("content-os-video-edit")
+    elif args.input_kind == "html":
+        required_skills.append("nia-xhs-interactive-html")
+    elif args.input_kind in ["raw_video", "reference_video"]:
+        required_skills.append("content-os-video-edit")
 
-    routing = {
-        "topic": ("research", ["nia-xhs-topic-gate"]),
-        "script": ("shooting-plan", ["content-os-video-edit"]),
-        "html": ("visual-capture", ["nia-xhs-interactive-html"]),
-        "raw_video": ("transcription", ["content-os-video-edit"]),
-        "mixed": ("media-inventory", []),
-        "reference_video": ("shot-analysis", ["content-os-video-edit"]),
-        "final_video": ("independent-video-qa", []),
-    }
-
-    next_op, required_skills = routing[args.input_kind]
-
+    # Check dependencies
     supporting = []
     missing = []
 
@@ -570,13 +619,33 @@ def cmd_route(args):
         else:
             missing.append(skill)
 
+    # Build result
     result = {
         "input_kind": args.input_kind,
-        "series": series_cn,
+        "series": profile["name"],
+        "series_code": args.series,
         "next_operation": next_op,
+        "production_profile": profile["production_profile"],
+        "shared_stages": profile["shared_stages"],
+        "stage_sequence": profile["stage_sequence"],
+        "prior_gate_status": "not inferred from input kind; verify existing evidence",
+        "media_policy": profile["media_policy"],
+        "evidence_requirements": profile["evidence_requirements"],
         "supporting_skills": supporting,
         "missing_dependencies": missing
     }
+
+    sequence = profile["stage_sequence"]
+    if args.input_kind in ("topic", "script", "final_video"):
+        anchor = "topic-gate" if args.input_kind == "topic" else next_op
+        result["remaining_stages"] = sequence[sequence.index(anchor):]
+    else:
+        edit_stage = {"surf": "news-edit", "explain": "explainer-edit", "build": "documentary-edit"}[args.series]
+        result["remaining_stages"] = [next_op] + sequence[sequence.index(edit_stage):]
+    result["brand_identity"] = config["brand_identity"]
+    result["production_status"] = config["status"]
+    if args.input_kind == "html":
+        result["html_note"] = routing["html"]["note"]
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
