@@ -25,7 +25,7 @@ metadata:
 - 研究读 [modules/research.md](modules/research.md)，保存原始证据及反例；不得把官方报告、程序构造样例或假设写成本人模型实测。
 - 写作读 [VOICE.md](VOICE.md)、[modules/editorial.md](modules/editorial.md)、[adapters/writing.md](adapters/writing.md)：研究 → 判断 → 完整口播 → 叙事审查 → 拆页。事实先锁定，写作引擎一次选一个，不让四家机械串行改写。
 - 视觉读 [DESIGN.md](DESIGN.md)、[adapters/design.md](adapters/design.md)。用户明确要求 HTML 默认 1440×900 横屏；三个系列不强制 HTML。当前 HFE 同一两页真实候选在 benchmarks/hfe/designs，逐页截图在 renders；按实际看图反馈返修，选择主方向后再扩成正式作品。
-- HTML 阶段保留 `nia-xhs-interactive-html`（`nia-xhs-html` 为兼容简称）的交互、证据与浏览器验收能力；显式多引擎 Benchmark 时以当前用户要求为准。外部默认配色、图片生成、网页尺寸不覆盖用户规则。
+- HTML 阶段保留 `nia-xhs-interactive-html`（`nia-xhs-html` 为兼容简称）的交互、证据与浏览器验收能力；先读取 `route.html_presentation`，再按栏目选择不同宏结构、画面比例和交互，不能把同一套页面换标题或配色后复用。显式多引擎 Benchmark 时以当前用户要求为准。外部默认配色、图片生成、网页尺寸不覆盖用户规则。
 - 视频读 [modules/media.md](modules/media.md)、[adapters/editing.md](adapters/editing.md)，接续 `content-os-video-edit` / `nia-video-editing-os`。ChatCut 先读真实项目及素材；没有权限或真人素材只交真实可做的物料和拍摄 Brief，不能宣称有正式成片。
 - 学习读 [modules/learning.md](modules/learning.md)。比较作品复用、业务变化、个人职业收益，人工净耗时计入核验返工维护，记录实际模型成本；没有基线标待验证。
 

@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "browser": "Playwright Chromium",
+  "pages": {
+    "surf": {
+      "title": "高分之后，还要问它做了几次｜Nia",
+      "reference_viewport": [
+        1080,
+        1920
+      ],
+      "screenshot": "./renders/surf-bulletin-1080x1920.png",
+      "image_load": [
+        {
+          "src": "assets/station-departure.jpg",
+          "loaded": true,
+          "width": 1800
+        }
+      ],
+      "interaction_checks": [
+        "both figures visible; default family metric explains its denominator and interval",
+        "metric tabs switch with pointer and arrow keys without hiding either value",
+        "left-arrow restores pass@1 and roving tab focus"
+      ],
+      "responsive": [
+        {
+          "width": 320,
+          "height": 700,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 414,
+          "height": 896,
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        }
+      ],
+      "console_errors": []
+    },
+    "build": {
+      "title": "把评测口径做成可拖动的例子｜Nia",
+      "reference_viewport": [
+        1440,
+        900
+      ],
+      "screenshot": "./renders/build-record-1440x900.png",
+      "image_load": [
+        {
+          "src": "assets/hfe-page3-live.png",
+          "loaded": true,
+          "width": 1440
+        }
+      ],
+      "interaction_checks": [
+        "repair tab reveals the actual recorded desktop/mobile issues",
+        "verification tab states browser QA boundary"
+      ],
+      "responsive": [
+        {
+          "width": 320,
+          "height": 700,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 414,
+          "height": 896,
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "horizontalOverflow": false,
+          "wrappedClickableLabels": [],
+          "headingOverflow": false,
+          "bodyFont": "\"PingFang SC\", \"Source Han Sans SC\", \"Noto Sans CJK SC\", sans-serif"
+        }
+      ],
+      "console_errors": []
+    }
+  },
+  "shared_checks": {
+    "responsive_viewports": [
+      {
+        "page": "surf",
+        "viewport": [
+          320,
+          700
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          375,
+          812
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          414,
+          896
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          768,
+          1024
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          1280,
+          800
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "surf",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          320,
+          700
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          375,
+          812
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          414,
+          896
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          768,
+          1024
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          1280,
+          800
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "PASS"
+      },
+      {
+        "page": "build",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "status": "PASS"
+      }
+    ],
+    "console_errors": []
+  }
+}

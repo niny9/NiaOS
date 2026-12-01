@@ -64,7 +64,15 @@
         "independent-video-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_presentation": {
+        "format": "竖屏单页新闻简报",
+        "canvas": "1080×1920竖屏表达；桌面浏览器内按比例预览，窄屏自然排成单列",
+        "structure": "发布日期与来源 → 一句新闻变化 → 关键数字与读法 → Nia 判断 → 适用边界",
+        "interaction": "一个轻交互切换数字口径；不使用翻页导航或长篇章节目录",
+        "media": "官方发布源与真实许可的场景照片；数据图由本页自绘，示例与证据分开标注",
+        "default": "仅用户明确要求 HTML 或需要短插页时使用，不替代 30–60 秒口播"
+      }
     },
     "explain": {
       "name": "文科生拆AI",
@@ -133,7 +141,15 @@
         "independent-video-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_presentation": {
+        "format": "横版证据讲解序列",
+        "canvas": "1440×900桌面主画布；每屏一个问题，移动端重排为可读长文",
+        "structure": "问题 → 原始证据 → 机制或统计口径 → 反例 → 边界 → 可复用判断",
+        "interaction": "翻页、证据放大、机制推演或条件对照；只保留服务理解的交互",
+        "media": "原始论文/官方产品证据保留原色并标注来源；构造样例明确标示",
+        "default": "材料确实需要图解、对照或交互时使用；不以页数填充"
+      }
     },
     "build": {
       "name": "Build in Public",
@@ -200,7 +216,15 @@
         "independent-video-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_presentation": {
+        "format": "真实产物优先的项目档案",
+        "canvas": "1440×900桌面工作记录；可向下阅读，移动端按时间顺序堆叠",
+        "structure": "真实产物演示 → 原始判断 → 具体改动与返工 → 验收证据 → 使用结果或未知",
+        "interaction": "优先嵌入/链接真实产物；过程节点定位到证据；不复用解释型翻页稿",
+        "media": "实际浏览器录屏、真实文件与验收记录；不伪造终端/代码窗口/项目成果",
+        "default": "用户明确要求 HTML 或档案页确实能让过程更好复查时使用；保留使用者和业务影响缺口"
+      }
     }
   },
   "brand_identity": {
@@ -237,7 +261,8 @@
     },
     "html": {
       "all": "visual-capture",
-      "note": "explicit HTML已接受，不强制转换"
+      "note": "visual-capture阶段共用；宏结构、画幅、内容模块与交互按栏目使用html_presentation，禁止只换标题或配色复用同一版式。explicit HTML已接受，不强制转成HTML。",
+      "profiles": "series_profiles.<series>.html_presentation"
     },
     "final_video": {
       "all": "independent-video-qa"

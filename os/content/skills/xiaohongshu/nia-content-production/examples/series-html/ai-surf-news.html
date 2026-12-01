@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 冲浪速报：用一分钟看懂 HFE 的两种通过口径。">
+  <title>高分之后，还要问它做了几次｜Nia</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Hallmark · pre-emit critique: philosophy 5 · hierarchy 5 · execution 4 · specificity 5 · restraint 5 · variety 5
+     * Macrostructure: vertical News Bulletin · compact source masthead + single-claim story + metric switch
+     * Theme: custom NIA palette · paper #F7F7F7 · accent #E7CCD9 · display/body PingFang SC
+     * Context: explicit · purpose: fast mobile news insert · controls: metric definition tabs
+     * Slop: pass (42–57) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (34,49–57)
+     */
+    :root { color-scheme: light; }
+    html, body { overflow-x: clip; }
+    body { min-width: 320px; }
+    a { color: var(--color-ink); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 0.14em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+
+    .bulletin { display: flex; flex-direction: column; gap: 1.5rem; width: min(100%, 67.5rem); min-height: 100svh; margin-inline: auto; padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 6vw, 4rem); }
+    .masthead { display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--color-ink); padding-bottom: 0.9rem; font-size: var(--text-small); }
+    .mark { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.08em; }
+    .masthead__name { color: var(--color-ink-soft); }
+    .masthead__date { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--color-muted); white-space: nowrap; }
+
+    .lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: start; padding-block: 0; }
+    .release { display: inline-flex; align-items: center; gap: 0.65rem; margin: 0 0 1.1rem; font-size: var(--text-small); color: var(--color-muted); }
+    .release::before { content: ""; width: 0.65rem; height: 0.65rem; background: var(--color-accent); border: 1px solid var(--color-ink); }
+    h1 { max-width: 10ch; margin: 0; font-family: var(--font-display); font-size: var(--text-title); line-height: 1.12; font-weight: 650; letter-spacing: -0.045em; overflow-wrap: anywhere; min-width: 0; }
+    .dek { max-width: 28ch; margin: 1.2rem 0 0; color: var(--color-ink-soft); font-size: var(--text-lede); line-height: 1.48; }
+    .context-photo { width: min(100%, 57.5rem); margin: 0 auto; }
+    .context-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: var(--line-soft); }
+    .context-photo figcaption { display: grid; gap: 0.22rem; margin-top: 0.65rem; color: var(--color-muted); font-size: var(--text-caption); line-height: 1.45; }
+    .context-photo figcaption a { justify-self: start; white-space: nowrap; }
+
+    .metrics { width: min(100%, 57.5rem); margin-inline: auto; border-top: var(--line-strong); border-bottom: var(--line-strong); padding-block: 1.4rem 1.6rem; }
+    .metrics h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem); line-height: 1.3; font-weight: 600; }
+    .metric-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: var(--line-soft); }
+    .metric-item { min-width: 0; padding: 0.8rem 1.3rem 1rem 0.7rem; border-left: 4px solid transparent; }
+    .metric-item + .metric-item { border-left: var(--line-soft); padding-left: 1.3rem; }
+    .metric-item.is-active { border-left: 4px solid var(--color-accent); }
+    .metric-item + .metric-item.is-active { border-left: 4px solid var(--color-accent); }
+    .metric-value { margin: 0; font-size: clamp(2.6rem, 7vw, 5.8rem); line-height: 1; font-weight: 600; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .metric-label { margin: 0.5rem 0 0; font-size: var(--text-caption); line-height: 1.45; color: var(--color-muted); }
+    .metric-tabs { display: flex; gap: clamp(1rem, 4vw, 3rem); border-bottom: var(--line-soft); }
+    .metric-tab { position: relative; appearance: none; border: 0; border-radius: 0; background: transparent; color: var(--color-muted); padding: 0.65rem 0 0.8rem; font: 600 var(--text-body)/1.2 var(--font-body); white-space: nowrap; cursor: pointer; }
+    .metric-tab[aria-selected="true"] { color: var(--color-ink); }
+    .metric-tab[aria-selected="true"]::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 4px; background: var(--color-accent); border-bottom: 1px solid var(--color-ink); }
+    .metric-readout { padding-top: 1rem; }
+    .metric-copy { max-width: 42ch; margin: 0; font-size: var(--text-body); line-height: 1.55; }
+    .metric-copy strong { font-weight: 650; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 0.32em; text-underline-offset: -0.1em; }
+
+    .reading-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; width: min(100%, 57.5rem); margin-inline: auto; padding-block: 0.5rem 1rem; }
+    .reading-note__mark { margin: 0; color: var(--color-muted); font-size: var(--text-small); white-space: nowrap; }
+    .reading-note p { max-width: 45ch; margin: 0; font-size: var(--text-body); line-height: 1.55; }
+    .sources { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; width: min(100%, 57.5rem); margin: auto auto 0; border-top: var(--line-soft); padding-top: 1.1rem; font-size: var(--text-small); }
+    .sources p { flex-basis: 100%; margin: 0; color: var(--color-muted); font-size: var(--text-caption); line-height: 1.45; }
+    .sources a { white-space: nowrap; }
+
+    @media (min-width: 800px) {
+      .bulletin { min-height: 1920px; }
+    }
+    @media (max-width: 700px) {
+      .bulletin { width: 100%; min-height: 100svh; padding: 1rem; gap: 1.25rem; }
+      .masthead { gap: 0.55rem; font-size: 1rem; }
+      .masthead__date { font-size: 0.95rem; }
+      .lead { gap: 1.25rem; }
+      h1 { max-width: 12ch; font-size: clamp(2.5rem, 11vw, 3.5rem); }
+      .dek { max-width: 30ch; font-size: 1.25rem; }
+      .context-photo { max-width: 100%; }
+      .metric-item { padding-right: 0.6rem; }
+      .metric-item + .metric-item { padding-left: 0.8rem; }
+      .metric-value { font-size: clamp(2.6rem, 12vw, 3.5rem); }
+      .metric-label { font-size: 1rem; }
+      .metric-copy { font-size: 1.2rem; }
+      .reading-note { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+      .reading-note p { font-size: 1.2rem; }
+    }
+    @media (max-width: 360px) {
+      .bulletin { width: min(100% - 1.5rem, 38rem); }
+      .masthead { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55rem; row-gap: 0.25rem; }
+      .masthead__date { grid-column: 2; justify-self: end; margin-left: 0; }
+      .metric-tabs { gap: 0.8rem; }
+      .metric-tab { font-size: 1.0625rem; }
+      .metric-item { padding-left: 0.45rem; padding-right: 0.35rem; }
+      .metric-item + .metric-item { padding-left: 0.55rem; }
+      .metric-value { font-size: 2.55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="bulletin">
+    <header class="masthead">
+      <span class="mark" aria-label="Nia">N.</span>
+      <span class="masthead__name">Nia | AI Product Builder</span>
+      <time class="masthead__date" datetime="2026-11-24">2026.11.24</time>
+    </header>
+
+    <section class="lead" aria-labelledby="headline">
+      <div>
+        <p class="release">Google DeepMind 发布 HFE</p>
+        <h1 id="headline">答对一次，够稳吗？</h1>
+        <p class="dek">这份新评测把“答对过”与“换个说法仍答对”分开统计。</p>
+      </div>
+      <figure class="context-photo">
+        <img src="assets/station-departure.jpg" alt="真实车站的出发信息屏，作为现实任务情境照片">
+        <figcaption>
+          <span>真实车站信息屏，仅作现实任务的情境照片；HFE 不测车站任务，这也不是 HFE 题图或 AI 实测。</span>
+          <span>JustARandomEditor123 · 2024-12-01 · CC BY-SA 4.0</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Central_Station_Departure_Board.jpg" target="_blank" rel="noreferrer">来源与许可</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="metrics" aria-labelledby="metrics-heading">
+      <h2 id="metrics-heading">GPT-6.2 Astra · xhigh · Table 4</h2>
+      <div class="metric-pair" aria-label="HFE 报告的两种指标">
+        <div class="metric-item is-active" data-metric-card="single">
+          <p class="metric-value">97.8%</p>
+          <p class="metric-label">pass@1 · 95%置信区间 ±1.5 个百分点</p>
+        </div>
+        <div class="metric-item is-active" data-metric-card="family">
+          <p class="metric-value">92.4%</p>
+          <p class="metric-label">family pass⁴ · 95%置信区间 ±4.3 个百分点</p>
+        </div>
+      </div>
+      <div class="metric-tabs" role="tablist" aria-label="切换指标读法">
+        <button class="metric-tab" type="button" role="tab" id="tab-single" aria-selected="false" aria-controls="metric-panel" tabindex="-1" data-metric="single">单次答对</button>
+        <button class="metric-tab" type="button" role="tab" id="tab-family" aria-selected="true" aria-controls="metric-panel" tabindex="0" data-metric="family">题族全对</button>
+      </div>
+      <div class="metric-readout" id="metric-panel" role="tabpanel" aria-labelledby="tab-family" tabindex="0">
+        <p class="metric-copy" id="metric-copy" aria-live="polite">family pass⁴ 估计<strong>136 个题族中，四个提示变体各抽四次、共 16 个回答全部正确</strong>的联合比例；它不是单次调用成功率，也不能直接与 pass@1 相减。</p>
+      </div>
+      <noscript><p class="metric-copy">family pass⁴ 估计每个题族的四个提示变体各抽四次，共 16 个回答全部正确的联合比例。两个指标口径不同。</p></noscript>
+    </section>
+
+    <aside class="reading-note">
+      <p class="reading-note__mark">Nia 的读法</p>
+      <p>我读模型榜单，先看它把什么算作通过，再看分数。HFE 是经过设计的基础能力评测，不能把题族分数直接当成日常调用成功率。</p>
+    </aside>
+
+    <footer class="sources">
+      <p>HFE 于 2026 年 11 月 24 日发布：544 个基础文本与图像提示，覆盖 20 项基础能力。速报引用研究结论；没有进行个人模型实验。</p>
+      <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" target="_blank" rel="noreferrer">Google DeepMind 公告</a>
+      <a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf" target="_blank" rel="noreferrer">HFE 技术报告</a>
+    </footer>
+  </main>
+  <script>
+    const metricTabs = [...document.querySelectorAll('.metric-tab')];
+    const metricCopy = document.getElementById('metric-copy');
+    const metricPanel = document.getElementById('metric-panel');
+    const metricCards = [...document.querySelectorAll('[data-metric-card]')];
+    const metricData = {
+      single: {
+        copy: 'pass@1 问的是<strong>单次抽样回答</strong>是否正确；它不要求四个变体都稳定。',
+        labelledBy: 'tab-single'
+      },
+      family: {
+        copy: 'family pass⁴ 估计<strong>136 个题族中，四个提示变体各抽四次、共 16 个回答全部正确</strong>的联合比例；它不是单次调用成功率，也不能直接与 pass@1 相减。',
+        labelledBy: 'tab-family'
+      }
+    };
+    function selectMetric(tab, focus = false) {
+      const key = tab.dataset.metric;
+      const data = metricData[key];
+      metricTabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      metricCards.forEach((card) => card.classList.toggle('is-active', card.dataset.metricCard === key));
+      metricCopy.innerHTML = data.copy;
+      metricPanel.setAttribute('aria-labelledby', data.labelledBy);
+      if (focus) tab.focus();
+    }
+    metricTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectMetric(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? metricTabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + metricTabs.length) % metricTabs.length;
+        selectMetric(metricTabs[nextIndex], true);
+      });
+    });
+  </script>
+</body>
+</html>

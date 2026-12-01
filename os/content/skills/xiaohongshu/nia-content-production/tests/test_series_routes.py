@@ -38,6 +38,15 @@ class SeriesRoutes(unittest.TestCase):
             self.assertTrue(r['media_policy']['explicit_html_allowed'])
             self.assertNotIn('full_html', r['media_policy']['prohibited'])
 
+    def test_html_presentation_is_specific_to_each_series(self):
+        routes = [self.route(s, 'html') for s in ('surf', 'explain', 'build')]
+        presentations = [r['html_presentation'] for r in routes]
+        self.assertEqual(len({p['format'] for p in presentations}), 3)
+        self.assertEqual(len({p['structure'] for p in presentations}), 3)
+        self.assertEqual(routes[0]['html_presentation']['format'], '竖屏单页新闻简报')
+        self.assertEqual(routes[1]['html_presentation']['format'], '横版证据讲解序列')
+        self.assertEqual(routes[2]['html_presentation']['format'], '真实产物优先的项目档案')
+
     def test_script_and_final_video_continue_without_restarting_research(self):
         plans = [self.route(s, 'script')['next_operation'] for s in ('surf', 'explain', 'build')]
         self.assertEqual(len(set(plans)), 3)

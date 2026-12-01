@@ -646,6 +646,7 @@ def cmd_route(args):
     result["production_status"] = config["status"]
     if args.input_kind == "html":
         result["html_note"] = routing["html"]["note"]
+        result["html_presentation"] = profile["html_presentation"]
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0

@@ -27,6 +27,8 @@ NiaOS/
 与 `nia-xhs-interactive-html`（原称 `nia-xhs-html`）的协同见
 [接入工作流](os/content/workflows/nia-xhs-content-gate.md)。
 
+当前已接入可运行的 Content OS 迁移版，含主入口、三栏制作分支与栏目专属 HTML 形态；实现范围和未完成边界见 [NIA Content OS 实现说明](os/content/README.md)。
+
 ## Product OS - 产品与副业监控
 
 [NEXIS 统一进度监控](os/product/README.md)将周月目标、任务证据、周会、权益结算和失败恢复放在同一个入口，保留六个既有触发时间。源码、配置示例和22项本地测试位于 [nexis-ops](os/product/skills/nexis-ops/SKILL.md)。
@@ -89,7 +91,7 @@ python3 ~/.agents/skills/investment-workflow/runner.py full \
   - 量化回测层: 100%
   - 自动化层: 待完善（Rockflow MCP、Telegram Bot）
 
-- **Content OS**: 规划中
+- **Content OS**: 可运行迁移版；正式稳定版、三栏完整真人视频和发布效果仍待验收。
 - **Product OS**: 已接入 NEXIS 统一进度监控；真实调度与经营效果继续验收
 
 ## 开发理念
