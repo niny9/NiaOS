@@ -55,3 +55,6 @@ python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py 
 
 
 2026-12-02补齐：[独立封面Skill](skills/xiaohongshu/nia-xhs-cover/SKILL.md)已接入主入口；封面可编辑HTML/PNG/缩略图和三栏正文渲染器已运行验证。发布画面按[媒介配置](skills/xiaohongshu/nia-content-production/references/series-html-profiles.json)选择图文1080×1440、视频插片1080×1920、显式档案1440×900。三栏示例输入在[publication-specs.json](skills/xiaohongshu/nia-content-production/examples/personal-agent/publication-specs.json)，不含私照。11项行为回归通过；实际本地导出15张图文和1张视频插片，但私人封面结果不上传此仓库。内容发布和增长效果仍未验证。
+
+
+页面逻辑返修（2026-12-02）：新图文先按[每页阅读任务](skills/xiaohongshu/nia-content-production/references/page-logic.md)组织具体主题、同一任务、证据和选择，再选页面组件；不再默认用标题加通用列表填页。Personal Agent新版[逐页逻辑](skills/xiaohongshu/nia-content-production/examples/personal-agent/page-outline.md)与[可运行文字样例](skills/xiaohongshu/nia-content-production/examples/personal-agent/story-spec.json)已加入。无新事件/本人过程时，不强行生成速报和Build发布页。

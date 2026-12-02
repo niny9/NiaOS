@@ -11,3 +11,8 @@
 +私照及私密输入默认仅本地保存。source_url可证明引用来源，不能证明已获得截图再分发权。无图时优先真实文字/对照结构，不画假界面。需要人物改造交imagegen；原生HTML排版只引用原始图片，不改写人物像素。
 +
 正文manifest的contains_embedded_local_images标出是否嵌入本地图像；即使HTML可离线加载，也不代表可公开分发。原图路径应来自用户明确选择的素材，外部JSON应先核对路径。图文与视频画幅从medium和最终canvas_height读取，不根据栏目猜测。
+
+
+## 内容驱动的页面组件
+
+新信息图文优先使用layout，而非统一title/text/items骨架。先读page-logic.md；顶层story包括audience/thesis/promise/evidence_basis，每页page_contract包括question/takeaway/new_information，再提供该layout所需具体内容。支持hero、evidence-map、task-flow、decision、contrast、action-sheet，按主题职责选用，不要求每篇都用六种。所有正文必须可静态阅读。完整可运行的无私照示例见examples/personal-agent/story-spec.json；省略的照片不自动伪造，证据可使用标明出处的官方短摘录。

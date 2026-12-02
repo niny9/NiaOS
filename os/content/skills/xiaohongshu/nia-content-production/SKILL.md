@@ -23,6 +23,10 @@ metadata:
 
 已有 HTML 或成片继续现有阶段，发现缺少契约时标记待核实，不无条件重新开题。张数和时长是起始规格；以承诺与真实材料调整。速报不要求露脸。
 
+## 页面逻辑先于模板
+
+新的图文或拆页返修先读 [页面逻辑](references/page-logic.md)。用既有材料固定受众、主判断和承诺，每页明确回答什么、提供什么新信息，再选择证据地图/任务流程/条件建议/交付对照等结构。通用注意事项不得挤掉主题事实和同一任务的具体例子。选题不适合某栏时不硬凑对应页数。新版Personal Agent输入见 [story-spec.json](examples/personal-agent/story-spec.json)。
+
 ## 模块选择与先后
 
 2026-11-30 品牌修订：以用户《Nia 审美》为依据，冷白灰黑主色、中性无衬线、局部灰冷粉，读取 DESIGN.md 和 references/series-workflow.md。三栏共用品牌与真实性流程，按 references/series-profiles.json 分别制作；不用三套互不相关的主题，也不把所有栏目制成讲解 HTML。最新用户要求覆盖历史默认色。

@@ -1,0 +1,236 @@
+{
+  "series": "explain",
+  "phase": "template",
+  "story": {
+    "audience": "想开始使用个人代理、需要产品选择依据的非技术用户",
+    "thesis": "以想交接的任务和控制点选试用起点，再用明确交付验证。",
+    "promise": "给出三产品的公开定位差异、同一聚餐任务的选择路线和可复制任务单。",
+    "evidence_basis": "官方公开资料；任务与交付为明确标注的示意；无个人实测。"
+  },
+  "pages": [
+    {
+      "layout": "hero",
+      "title": "同叫 Agent，\n替你做的事不同",
+      "answer": "Cue、Lindy、Comet，先看你要把哪一段工作交出去。",
+      "products": [
+        {
+          "name": "Cue",
+          "focus": "让代理独立联系"
+        },
+        {
+          "name": "Lindy",
+          "focus": "连接已有工作工具"
+        },
+        {
+          "name": "Comet",
+          "focus": "在浏览器里协作"
+        }
+      ],
+      "bottomline": "用一场聚餐，看懂三条试用路线。",
+      "note": "官网资料分析，无本人产品实测。",
+      "bridge": "先看产品工作方式，再选试用起点。",
+      "sources": [],
+      "page_contract": {
+        "question": "读者为什么打开",
+        "takeaway": "先用聚餐理解三类代理",
+        "new_information": "从泛泛功能比较转向工作交接"
+      },
+      "evidence_label": "公开资料分析"
+    },
+    {
+      "layout": "evidence-map",
+      "title": "入口不同，\n交接的工作也不同",
+      "answer": "官网展示的工作方式，可以帮你缩小试用范围。",
+      "panels": [
+        {
+          "name": "Cue",
+          "entry": "个人代理应用",
+          "role": "代理有自己的电话、邮箱等身份",
+          "insight": "先核验：外部联系与授权方式。",
+          "source": {
+            "label": "Cue 官网 · 12月2日核验",
+            "url": "https://cue.im/"
+          },
+          "quote": "Your personal agents, on Cue."
+        },
+        {
+          "name": "Lindy",
+          "entry": "连接现有业务工具",
+          "role": "官方展示邮件与周期性工作",
+          "insight": "先核验：现有工具能否接入。",
+          "source": {
+            "label": "Lindy 官网 · 12月2日核验",
+            "url": "https://www.lindy.ai/"
+          },
+          "quote": "Hire Lindy, get it done."
+        },
+        {
+          "name": "Comet",
+          "entry": "浏览器",
+          "role": "官方展示信息比较与邮件起草",
+          "insight": "先核验：公开描述与实际入口是否一致。",
+          "quote": "The browser that works for you",
+          "source": {
+            "label": "Comet 官网 · 12月2日核验",
+            "url": "https://www.perplexity.ai/comet"
+          }
+        }
+      ],
+      "note": "官网定位并非能力上限；Comet为官方文字摘录。",
+      "bridge": "把产品放进同一件事，选择才更具体。",
+      "sources": [
+        {
+          "label": "Cue 官网 · 12月2日核验",
+          "url": "https://cue.im/"
+        },
+        {
+          "label": "Lindy 官网 · 12月2日核验",
+          "url": "https://www.lindy.ai/"
+        },
+        {
+          "label": "Comet 官网 · 12月2日核验",
+          "url": "https://www.perplexity.ai/comet"
+        }
+      ],
+      "page_contract": {
+        "question": "三个产品究竟差在哪",
+        "takeaway": "官网定位能支持的差异",
+        "new_information": "由观点转到真实来源"
+      },
+      "evidence_label": "公开资料分析"
+    },
+    {
+      "layout": "task-flow",
+      "title": "“约一场饭”\n究竟包含几件事？",
+      "answer": "先说清楚交付物，再决定从哪一步交接。",
+      "request": "情境：周五三人聚餐。请找3个候选、推荐1个，并起草邀请。",
+      "steps": [
+        {
+          "action": "收集信息",
+          "deliverable": "营业时间、位置、菜单与来源链接",
+          "owner": "可以先让助手整理"
+        },
+        {
+          "action": "比较并推荐",
+          "deliverable": "按预算和地点约束，说明选这家的原因",
+          "owner": "由你判断是否接受"
+        },
+        {
+          "action": "起草联系",
+          "deliverable": "给朋友或餐厅的邀请/询问草稿",
+          "owner": "先起草，不直接发送"
+        }
+      ],
+      "stop": "止于草稿：不发送、不预订、不写入日历。",
+      "note": "任务拆分示意，未运行三款产品。",
+      "bridge": "你想保留哪一步，就沿哪条路线去试。",
+      "sources": [],
+      "page_contract": {
+        "question": "同一任务怎样拆",
+        "takeaway": "交付内容和人要保留的控制",
+        "new_information": "由产品名转到具体工作"
+      },
+      "evidence_label": "任务情境示意"
+    },
+    {
+      "layout": "decision",
+      "title": "按你想交出的工作，\n选一个试用起点",
+      "answer": "三条路线对应不同的协作诉求。",
+      "branches": [
+        {
+          "condition": "想自己看网页，\n让助手帮忙比较与起草",
+          "product": "Comet",
+          "reason": "浏览器入口适合先观察页面内协作。",
+          "check": "核验：结果能否回到原始网页？"
+        },
+        {
+          "condition": "想把反复发生的\n邮件与工具工作交接出去",
+          "product": "Lindy",
+          "reason": "先检查你的工具能否接入、流程如何暂停。",
+          "check": "核验：外部动作在哪一步等你确认？"
+        },
+        {
+          "condition": "想让代理用独立身份\n替你联系、跟进协调",
+          "product": "Cue",
+          "reason": "先检查代理身份、可用渠道和授权边界。",
+          "check": "核验：你能否看清联系对象与执行状态？"
+        }
+      ],
+      "note": "基于公开定位的起点建议，能力可交叉；试用前核实账号资格。",
+      "bridge": "最后，对照请求检查交付。",
+      "sources": [
+        {
+          "label": "Cue 官网 · 12月2日核验",
+          "url": "https://cue.im/"
+        },
+        {
+          "label": "Lindy 官网 · 12月2日核验",
+          "url": "https://www.lindy.ai/"
+        },
+        {
+          "label": "Comet 官网 · 12月2日核验",
+          "url": "https://www.perplexity.ai/comet"
+        }
+      ],
+      "page_contract": {
+        "question": "我该先看哪款",
+        "takeaway": "按协作诉求给非排他起点",
+        "new_information": "将任务映射到选择"
+      },
+      "evidence_label": "公开资料分析"
+    },
+    {
+      "layout": "contrast",
+      "title": "给了餐厅资料，\n这件事就算做完了吗？",
+      "answer": "对照原请求检查，不能只看回答有多整齐。",
+      "request": "本次明确要求：3个候选＋推荐理由＋邀请草稿，停在发送前。",
+      "before": {
+        "label": "还差一步的交付",
+        "lines": [
+          "只有3家餐厅的名称和简介。",
+          "没有解释哪家满足约束。",
+          "没有邀请草稿，你仍要从头写。"
+        ]
+      },
+      "after": {
+        "label": "满足本次请求的交付",
+        "lines": [
+          "3个带来源的候选，缺失信息标未知。",
+          "推荐1家，说明理由与待核实项。",
+          "附邀请草稿，并明确“尚未发送”。"
+        ]
+      },
+      "verdict": "本次要的是候选、推荐和草稿。核对这三项，并确认它停在发送前。",
+      "note": "纸面交付示意；没有真实餐厅评分、价格或联系状态。",
+      "bridge": "把交付物和停止点一起写进任务，第一次试用才有尺子。",
+      "sources": [],
+      "page_contract": {
+        "question": "怎样判断结果合格",
+        "takeaway": "原请求与交付状态的对照",
+        "new_information": "避免将整理等同全部完成"
+      },
+      "evidence_label": "任务情境示意"
+    },
+    {
+      "layout": "action-sheet",
+      "title": "第一次试用，\n把这段任务交出去",
+      "answer": "先按上一页选一个起点，用同一个小任务验证。",
+      "prompt": "帮我准备周五19点、3个人的聚餐。地区：[填区域]，人均预算：[填金额]。请查3个候选，附营业时间、菜单与来源链接；推荐1个并说明理由；起草一段邀请文字。找不到的信息写“待核实”。只给方案和草稿，不联系、不预订、不写入日历；需要额外授权时先问我。",
+      "checks": [
+        "来源能回查吗？",
+        "推荐是否符合约束？",
+        "是否确实停在授权边界？"
+      ],
+      "question": "如果是你，会先交出“查信息”，还是“替你联系”这一步？",
+      "note": "这是一份试用任务，不承诺三款都能完成。产品操作尚待实际验证。",
+      "bridge": "",
+      "sources": [],
+      "page_contract": {
+        "question": "我现在怎样开始",
+        "takeaway": "一份填两处即可使用的任务单",
+        "new_information": "把理解转成可执行行动"
+      },
+      "evidence_label": "可复制任务单"
+    }
+  ]
+}

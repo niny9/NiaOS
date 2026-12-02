@@ -99,6 +99,12 @@
         },
         "layout": "新闻对象与变化优先；无需真人",
         "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      },
+      "page_logic": {
+        "policy": "references/page-logic.md",
+        "require_topic_specific_example": true,
+        "selection": "变化-证据-具体影响-行动；无事件不激活",
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
       }
     },
     "explain": {
@@ -205,6 +211,12 @@
         },
         "layout": "真人问题式侧栏；证据或排版字标可替代肖像",
         "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      },
+      "page_logic": {
+        "policy": "references/page-logic.md",
+        "require_topic_specific_example": true,
+        "selection": "产品事实或机制-同一任务-条件建议-反例-可用工具；页数按承诺",
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
       }
     },
     "build": {
@@ -309,6 +321,12 @@
         },
         "layout": "原始照片上部与项目阶段下部",
         "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      },
+      "page_logic": {
+        "policy": "references/page-logic.md",
+        "require_topic_specific_example": true,
+        "selection": "本人原判断-实际行动-修正-观察；缺过程不伪造结果",
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
       }
     }
   },

@@ -5,6 +5,7 @@ import html
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+import publication_layouts as layouts
 
 NAMES={'surf':'AI 冲浪速报','explain':'文科生拆 AI','build':'Build in Public'}
 PHASE={'template':'版式样张','planned':'计划','in_progress':'进行中','result':'结果'}
@@ -16,6 +17,10 @@ def validate(data):
     if not isinstance(data,dict) or data.get('series') not in NAMES or data.get('phase') not in PHASE:raise ValueError('series/phase invalid')
     pages=data.get('pages')
     if not isinstance(pages,list) or not pages:raise ValueError('pages must be nonempty array')
+    if any(p.get('layout') for p in pages if isinstance(p,dict)):
+        story=data.get('story')
+        if not isinstance(story,dict) or any(not isinstance(story.get(k),str) or not story[k].strip() for k in ('audience','thesis','promise','evidence_basis')):
+            raise ValueError('a content-led story contract is required before layout')
     for i,p in enumerate(pages):
         if not isinstance(p,dict) or not isinstance(p.get('title'),str) or not p['title'].strip():raise ValueError('page needs title')
         if len(p['title'])>50 or p['title'].count('\n')>2:raise ValueError('title too long')
@@ -31,6 +36,7 @@ def validate(data):
             if not isinstance(item,dict) or not isinstance(item.get('label'),str) or not isinstance(item.get('url'),str):raise ValueError('sources require label and URL')
             u=urlsplit(item['url'])
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('invalid source URL')
+        if p.get('layout'):layouts.validate_layout(p)
         if p.get('source_url'):
             u=urlsplit(p['source_url'])
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or any(c.isspace() for c in p['source_url']):raise ValueError('source requires credential-free HTTP(S) URL')
@@ -52,6 +58,8 @@ else{document.querySelectorAll('.wrapper').forEach(w=>{const p=w.firstElementChi
 '''
 
 def page_html(p,index,series,phase,input_dir):
+    if p.get('layout'):
+        return layouts.render_layout(p,index,series,phase,input_dir)
     title='<h1>'+e(p['title']).replace('\n','<br>')+'</h1>'
     content=''
     if p.get('image'):
@@ -77,9 +85,9 @@ def main():
     if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
     height=1920 if args.medium=='video' else 1440
     pages=''.join(page_html(p,i+1,data['series'],data['phase'],src.parent) for i,p in enumerate(data['pages']))
-    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+STYLE.replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
+    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
     out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
-    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') for p in data['pages']),'local_only_photo':any(p.get('image') for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_supplied_originals','public_release':'unverified'}
+    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_supplied_originals','public_release':'unverified'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
 
 if __name__=='__main__':main()

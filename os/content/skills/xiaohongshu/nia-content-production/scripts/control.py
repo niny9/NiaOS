@@ -638,6 +638,7 @@ def cmd_route(args):
         "publication_medium": medium,
         "html_presentation": ({"format": "栏目专属封面", "canvas": profile["cover_profile"]["canvas"], "structure": profile["cover_profile"]["layout"], "role": "cover"} if args.input_kind == "cover" else html_profiles[args.series]["archive" if getattr(args, "html_role", "publication") == "archive" else medium]),
         "cover_profile": profile["cover_profile"],
+        "page_logic": profile.get("page_logic"),
         "series": profile["name"],
         "series_code": args.series,
         "next_operation": next_op,
