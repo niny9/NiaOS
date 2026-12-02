@@ -82,7 +82,7 @@ No AI-generated images as evidence substitutes. Distinguish generated creative e
 
 ## HTML Standards (When Requested)
 
-- Canvas: 1440×900 horizontal
+- Canvas: 图文1080×1440；视频插片1080×1920；1440×900仅用于显式档案/研究演示。以route.html_presentation为准。
 - Keyboard navigation, edge click, recording mode
 - 12-column grid reference
 - 88px horizontal margins
@@ -113,12 +113,8 @@ No design reference images as HTML render proof.
 
 ## Three Series, Different Production
 
-1. **AI 冲浪速报** (30-60s): Real person narration, official news images, product screenshots, dynamic subtitles. Full HTML is not the default; explicit user requests and short inserts remain allowed.
+图文与视频按发布媒介分别编排。三栏共用品牌，变化在内容任务、证据和宏结构；配置唯一来源为references/series-html-profiles.json。速报是变化和官方证据优先的新闻画面；拆解是问题、对照表与验收工具；Build是本人判断与真实过程日志，计划/进行中/结果显式区分。
 
-2. **文科生拆AI** (90-180s, complex 4-6min): Real person narration, original paper figures, product screenshots, experiment recordings, dynamic mechanism diagrams, editorial data viz, horizontal HTML when needed.
+起始规格：速报4张不露脸图文；拆解可6张图文或90–150秒真人视频；Build可5张过程图文或60–120秒真人纪实。图文数量包含封面。视频HTML仅为竖屏插片，不代替真人和真实录屏。档案网页显式请求才生成，不混作默认发布物。
 
-3. **Build in Public** (120-240s): Real footage, workspace photography, dev recordings, product demo, documentary editing, personal voiceover. Prefer actual product recording; use explanatory HTML overlays when requested or needed.
-
-Prohibit making all series PPT-style explanations.
-
-三个栏目共享接续、选题 Gate、来源核验、作者判断、完整脚本、素材管理、独立 QA、本人确认和反馈。`route` 按栏目输出不同制作路径，已有 HTML / 原片 / 成片从现阶段继续。配置与路由验证通过不代表三个栏目的完整视频都已制作验收。
+封面使用nia-xhs-cover并实际浏览器导出与缩略图检查。正文使用scripts/render_publication.py，关键内容静态可见。程序与浏览器验收不证明发布效果，也不替代真人审美确认。

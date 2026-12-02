@@ -11,7 +11,7 @@ metadata:
 
 ## 接续当前任务
 
-已有选题、讲稿或工程就接着做，不重新造题或强制完整生产。维护系统不创建虚构内容记录。输入分流可运行 `python3 <本目录>/scripts/control.py route --input-kind topic --series explain`；输入类型还包括 script/html/raw_video/mixed/reference_video/final_video，系列为 surf/explain/build。该命令只定位阶段和真实 Skill 路径，不代表已经制作产物。
+已有选题、讲稿或工程就接着做，不重新造题或强制完整生产。维护系统不创建虚构内容记录。输入分流可运行 `python3 <本目录>/scripts/control.py route --input-kind topic --series explain`；输入类型还包括 script/html/raw_video/mixed/reference_video/final_video/cover，系列为 surf/explain/build。该命令只定位阶段和真实 Skill 路径，不代表已经制作产物。
 
 现有选题记录仍走 `python3 ~/NiaOS/os/content/content-inbox.py`；开发环境 `python3 scripts/content/inbox.py --terminal-env`。先 list/show 找到已有记录，未存在才 capture。production 返回本版本目录，从第一个 ready 阶段读取 TASK.md 和原版 Skill；真实产物验收后才 verify-production。已有文字不重复 run。当前任务指定模型时显式传 `--model claude-fable-5-2`，不改变用户全局或历史阶段默认配置。
 
@@ -30,7 +30,9 @@ metadata:
 - 选题继承已安装 `nia-xhs-topic-gate` 的六层 Gate、原 100 分体系、四支柱和每周最多一篇／每月一个主 Case。账号定位不变，不擅自增加配额。
 - 研究读 [modules/research.md](modules/research.md)，保存原始证据及反例；不得把官方报告、程序构造样例或假设写成本人模型实测。
 - 写作读 [VOICE.md](VOICE.md)、[modules/editorial.md](modules/editorial.md)、[adapters/writing.md](adapters/writing.md)：研究 → 判断 → 完整口播 → 叙事审查 → 拆页。事实先锁定，写作引擎一次选一个，不让四家机械串行改写。
-- 视觉读 [DESIGN.md](DESIGN.md)、[adapters/design.md](adapters/design.md)。用户明确要求 HTML 默认 1440×900 横屏；三个系列不强制 HTML。当前 HFE 同一两页真实候选在 benchmarks/hfe/designs，逐页截图在 renders；按实际看图反馈返修，选择主方向后再扩成正式作品。
+- 视觉读 [DESIGN.md](DESIGN.md)、[adapters/design.md](adapters/design.md)。小红书图文按1080×1440制作，视频插片按1080×1920制作；仅显式档案/研究演示使用1440×900。三个系列不强制完整HTML。当前 HFE 同一两页真实候选在 benchmarks/hfe/designs，逐页截图在 renders；按实际看图反馈返修，选择主方向后再扩成正式作品。
+- 封面自动接续 `nia-xhs-cover`：从已有内容契约继承栏目、标题、媒介和证据状态，生成可编辑HTML、1080×1440 PNG与270×360缩略图；不要让用户再记入口名。可运行 `route --input-kind cover --series explain`。真人素材保留本地。
+- 图文正文可运行 `scripts/render_publication.py --input 内容JSON --output 输出目录`；格式见 [发布画面输入](references/publication-input.md)。封面算作总张数第1张，不另加一张。
 - HTML 阶段保留 `nia-xhs-interactive-html`（`nia-xhs-html` 为兼容简称）的交互、证据与浏览器验收能力；先读取 `route.html_presentation`，再按栏目选择不同宏结构、画面比例和交互，不能把同一套页面换标题或配色后复用。显式多引擎 Benchmark 时以当前用户要求为准。外部默认配色、图片生成、网页尺寸不覆盖用户规则。
 - 视频读 [modules/media.md](modules/media.md)、[adapters/editing.md](adapters/editing.md)，接续 `content-os-video-edit` / `nia-video-editing-os`。ChatCut 先读真实项目及素材；没有权限或真人素材只交真实可做的物料和拍摄 Brief，不能宣称有正式成片。
 - 学习读 [modules/learning.md](modules/learning.md)。比较作品复用、业务变化、个人职业收益，人工净耗时计入核验返工维护，记录实际模型成本；没有基线标待验证。

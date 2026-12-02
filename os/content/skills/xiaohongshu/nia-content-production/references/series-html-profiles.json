@@ -1,0 +1,145 @@
+{
+  "profiles": {
+    "surf": {
+      "image": {
+        "format": "新闻图文画面",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "structure": "第1张封面：新事件变化/日期/来源；第2张官方证据与能力变化；第3张影响范围与应用；第4张边界与行动，起始4张，静态图文，完整可见无需点击",
+        "interaction": "静态内容完整可见；浏览器预览不成为小红书交互功能",
+        "media": "小红书图文",
+        "default": true,
+        "initial_pages": 4,
+        "publication_surface": true,
+        "role": "快速速报新事件",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "video": {
+        "format": "快讯视频插片",
+        "canvas": {
+          "width": 1080,
+          "height": 1920
+        },
+        "structure": "竖屏视频插片，默认1段展示0-1关键变化，export模式隐藏控件，论断在录制路径显式展示",
+        "interaction": "录制交互展示",
+        "media": "小红书视频",
+        "default": false,
+        "initial_pages": 1,
+        "publication_surface": true,
+        "role": "素材驱动快讯视频片段",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "archive": {
+        "format": "来源快讯档案",
+        "canvas": {
+          "width": 1440,
+          "height": 900
+        },
+        "structure": "桌面单页来源快讯存档",
+        "interaction": "桌面可读",
+        "media": "档案演示",
+        "default": false,
+        "initial_pages": 1,
+        "publication_surface": false,
+        "role": "显式请求时提供源文档",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      }
+    },
+    "explain": {
+      "image": {
+        "format": "选择与机制图文",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "structure": "问题真人封面+对照或产品定位+机制或入口授权+证据批注或人工确认+反例或重复成本+可保存验收表，起始6张，公开资料分析不编造排名",
+        "interaction": "静态内容完整可见；浏览器预览不成为小红书交互功能",
+        "media": "小红书图文",
+        "default": false,
+        "initial_pages": 6,
+        "publication_surface": true,
+        "role": "深度拆解机制与验收",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "video": {
+        "format": "机制讲解视频插片",
+        "canvas": {
+          "width": 1080,
+          "height": 1920
+        },
+        "structure": "竖屏视频插片，起始3段问题+机制或对照+验收工具，export模式隐藏控件，关键论断在录制路径显式展示",
+        "interaction": "录制交互展示",
+        "media": "小红书视频",
+        "default": true,
+        "initial_pages": 3,
+        "publication_surface": true,
+        "role": "机制拆解视频片段",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "archive": {
+        "format": "横版证据讲解档案",
+        "canvas": {
+          "width": 1440,
+          "height": 900
+        },
+        "structure": "桌面翻页证据讲解档案",
+        "interaction": "桌面翻页可读",
+        "media": "档案演示",
+        "default": false,
+        "initial_pages": null,
+        "publication_surface": false,
+        "role": "显式请求时提供证据文档",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      }
+    },
+    "build": {
+      "image": {
+        "format": "项目过程图文",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "structure": "封面+任务选择与验收标准+人工基线方法+候选验证+下一步记录，起始5张，真实过程与原始判断，计划篇显示计划不伪造结果",
+        "interaction": "静态内容完整可见；浏览器预览不成为小红书交互功能",
+        "media": "小红书图文",
+        "default": false,
+        "initial_pages": 5,
+        "publication_surface": true,
+        "role": "构建过程与判断记录",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "video": {
+        "format": "真实过程视频插片",
+        "canvas": {
+          "width": 1080,
+          "height": 1920
+        },
+        "structure": "竖屏视频插片，最多2段真实前后对比与验收，计划篇只能任务卡标准卡，export模式隐藏控件，只有实测才展示结果",
+        "interaction": "录制交互展示",
+        "media": "小红书视频",
+        "default": true,
+        "initial_pages": 2,
+        "publication_surface": true,
+        "role": "真实过程验证片段",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      },
+      "archive": {
+        "format": "项目记录档案",
+        "canvas": {
+          "width": 1440,
+          "height": 900
+        },
+        "structure": "桌面过程档案完整记录",
+        "interaction": "桌面翻页可读",
+        "media": "档案演示",
+        "default": false,
+        "initial_pages": null,
+        "publication_surface": false,
+        "role": "显式请求时提供过程文档",
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+      }
+    }
+  }
+}

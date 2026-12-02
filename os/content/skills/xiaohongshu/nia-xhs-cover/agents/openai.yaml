@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nia 小红书封面"
+  short_description: "为 Nia 三个小红书栏目生成可编辑封面、图片和手机缩略图"
+  default_prompt: "使用 $nia-xhs-cover 接续当前内容契约，为本期栏目制作封面并导出手机预览。"

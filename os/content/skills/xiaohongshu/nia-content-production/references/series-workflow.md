@@ -13,3 +13,8 @@
 `route --input-kind topic --series explain --medium image` 选图文制作，`--medium video` 选视频；auto只取栏目默认，不代表算法判断此题最佳。新选题先由编辑按定位与证据定主栏目和媒介，route只执行已选路线。`publication_plan`含发布规格，`editorial_preflight`列制作前必填项；目前由编辑执行检查，非自动语义审核器。
 
 已有HTML继续visual-capture；成片继续视频QA。缺少既有内容契约时标待核实，避免为维护系统重新开题。例子见 [Personal Agent规格](../examples/personal-agent/personal-agent-case.md)。当前完成规则、媒介路由、两张本地封面试稿；没有账号真实效果数据或个人Agent实测结果。
+
+
+## 封面与正文实现（2026-12-02）
+
+封面入口`nia-xhs-cover`，支持三种不同构图、可编辑HTML、1080×1440导出和270×360预览。主入口会自动接续，不要求用户记名字。正文由render_publication.py按栏目生成图文或视频插片；输入与导出见publication-input.md。`route --html-role archive`才使用1440×900档案。旧样稿保留历史身份，不再作为新发布任务的默认规格。

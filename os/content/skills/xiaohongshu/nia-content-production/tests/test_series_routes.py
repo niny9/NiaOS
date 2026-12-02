@@ -43,9 +43,9 @@ class SeriesRoutes(unittest.TestCase):
         presentations = [r['html_presentation'] for r in routes]
         self.assertEqual(len({p['format'] for p in presentations}), 3)
         self.assertEqual(len({p['structure'] for p in presentations}), 3)
-        self.assertEqual(routes[0]['html_presentation']['format'], '竖屏单页新闻简报')
-        self.assertEqual(routes[1]['html_presentation']['format'], '横版证据讲解序列')
-        self.assertEqual(routes[2]['html_presentation']['format'], '真实产物优先的项目档案')
+        self.assertEqual(routes[0]['html_presentation']['canvas'], {'width':1080,'height':1440})
+        self.assertEqual(routes[1]['html_presentation']['canvas'], {'width':1080,'height':1920})
+        self.assertEqual(routes[2]['html_presentation']['canvas'], {'width':1080,'height':1920})
 
     def test_image_copy_routes_to_page_plan_and_image_export(self):
         for series in ('surf', 'explain', 'build'):

@@ -1,0 +1,229 @@
+{
+  "surf": {
+    "cover": {
+      "series": "surf",
+      "phase": "template",
+      "title": [
+        "个人 Agent",
+        "新变化怎么看？"
+      ],
+      "subtitle": "变化 / 影响 / 核验",
+      "evidence_caption": "新闻版式样张，尚未选定发布事件",
+      "source_url": "https://cue.im/"
+    },
+    "publication": {
+      "series": "surf",
+      "phase": "template",
+      "pages": [
+        {
+          "title": "先看官方说了什么",
+          "text": "新事件未核验时，只留作版式样张。正式制作时，这里放公告日期、官方原图和明确发生的变化。",
+          "items": [
+            "公告原文与发布时间",
+            "你的账号是否已经可用",
+            "展示与真实效果分开记录"
+          ],
+          "source_url": "https://cue.im/",
+          "source_label": "示例来源：Cue 官方主页；不是新发布事件"
+        },
+        {
+          "title": "变化跟谁有关？",
+          "text": "从一个具体任务解释影响：你想把资料整理、邮件跟进，还是浏览器操作交出去？",
+          "items": [
+            "谁正在做这件事",
+            "原来的流程卡在哪里",
+            "新能力究竟接管哪一步"
+          ]
+        },
+        {
+          "title": "先核验，再决定试不试",
+          "text": "是否开放给你的地区和账号？需要什么授权？能否检查、暂停和取回结果？",
+          "items": [
+            "当前没有核实的新事件",
+            "本组仅为新闻版式验证",
+            "不作为今日快讯发布"
+          ]
+        }
+      ]
+    }
+  },
+  "explain": {
+    "cover": {
+      "series": "explain",
+      "phase": "template",
+      "title": [
+        "个人 Agent",
+        "到底怎么选？"
+      ],
+      "subtitle": "先看任务，\n再看产品",
+      "image_position": "50% 40%"
+    },
+    "publication": {
+      "series": "explain",
+      "phase": "template",
+      "pages": [
+        {
+          "title": "名字相近，任务不同",
+          "text": "先看官网把产品放在哪种任务里。以下是公开定位，不是可靠性排名。",
+          "rows": [
+            [
+              "Cue",
+              "独立身份的个人代理"
+            ],
+            [
+              "Lindy",
+              "连接工具的 AI 员工"
+            ],
+            [
+              "Comet",
+              "浏览器内个人助理"
+            ]
+          ],
+          "source_url": "https://cue.im/",
+          "source_label": "Cue / Lindy / Comet 官网，来源清单随附",
+          "sources": [
+            {
+              "label": "Cue 官方主页",
+              "url": "https://cue.im/"
+            },
+            {
+              "label": "Lindy 官方主页",
+              "url": "https://www.lindy.ai/"
+            },
+            {
+              "label": "Comet 官方主页",
+              "url": "https://www.perplexity.ai/comet"
+            }
+          ]
+        },
+        {
+          "title": "先列授权，再试工具",
+          "text": "把输入与行动分开：能读资料，不代表应该自动发邮件或付款。",
+          "items": [
+            "输入：允许读取什么？",
+            "行动：哪一步要你确认？",
+            "退出：能否撤销授权、取回结果？"
+          ],
+          "source_url": "https://www.manus.im/blog/manus-google-multi-account",
+          "source_label": "参考：Manus 多账户功能说明；不是各产品共同承诺"
+        },
+        {
+          "title": "它做完，你检查多久？",
+          "text": "自动执行之后，人工核验与返工仍是任务的一部分。先写验收标准，再决定交给它多少。",
+          "rows": [
+            [
+              "检查内容",
+              "记录什么"
+            ],
+            [
+              "来源能否回溯",
+              "错误与修正次数"
+            ],
+            [
+              "行动是否正确",
+              "暂停与接管位置"
+            ]
+          ],
+          "source_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "source_label": "参考：Anthropic Agent 评估方法"
+        },
+        {
+          "title": "成本不止运行时间",
+          "text": "分开记录人工投入、等待延迟和费用。不能只用“生成得快”代表省时间。",
+          "items": [
+            "人工：准备＋监督＋核验＋返工＋维护",
+            "等待：端到端运行延迟",
+            "费用：API、订阅与额外服务"
+          ],
+          "source_url": "https://www.anthropic.com/research/building-effective-agents",
+          "source_label": "参考：Anthropic Agent 设计的成本与复杂度权衡"
+        },
+        {
+          "title": "保存这张任务验收表",
+          "text": "下一次试用前，先把这些写下来。跑完再补观察，不预填胜负。",
+          "rows": [
+            [
+              "任务与输入",
+              "交付物与成功标准"
+            ],
+            [
+              "允许的授权",
+              "必须确认的行动"
+            ],
+            [
+              "人工时间与费用",
+              "错误、接管与结果导出"
+            ]
+          ],
+          "items": [
+            "同一输入、同一验收标准",
+            "当前为公开资料分析，无个人实测排名"
+          ]
+        }
+      ]
+    }
+  },
+  "build": {
+    "cover": {
+      "series": "build",
+      "phase": "planned",
+      "title": [
+        "这周，",
+        "交给 Agent？"
+      ],
+      "subtitle": "资料整理 / 开工记录",
+      "image_position": "50% 40%"
+    },
+    "publication": {
+      "series": "build",
+      "phase": "planned",
+      "pages": [
+        {
+          "title": "先选一个小任务",
+          "text": "拟议任务：整理同一组公开文章。先输出标题、链接和可回溯的要点，再考虑接入个人资料。",
+          "items": [
+            "原始判断：想先验证整理任务",
+            "当前状态：计划，尚未操作",
+            "保留人工决定：是否值得继续"
+          ]
+        },
+        {
+          "title": "先写清楚“做完”",
+          "text": "运行前固定标准：标题和链接准确；作者或日期缺失就标未知；每条要点能回到原文。",
+          "items": [
+            "不增造来源或结论",
+            "标出找不到的字段",
+            "记录所有人工修正"
+          ]
+        },
+        {
+          "title": "人工基线也要计时",
+          "text": "先人工完成同一任务，准备、执行、核验、返工和维护都计入人工投入。耗时目前未知。",
+          "rows": [
+            [
+              "阶段",
+              "人工用时"
+            ],
+            [
+              "人工完成与核验",
+              "待采集"
+            ],
+            [
+              "Agent监督与返工",
+              "待采集"
+            ]
+          ]
+        },
+        {
+          "title": "下一篇，用记录回答",
+          "text": "真正运行后，再公开原始产物、接管点和取舍。没有结果之前，先把尺子定下来。",
+          "items": [
+            "记录候选版本与可用权限",
+            "保留输入、输出与费用",
+            "谁使用、有什么变化：目前未知"
+          ]
+        }
+      ]
+    }
+  }
+}

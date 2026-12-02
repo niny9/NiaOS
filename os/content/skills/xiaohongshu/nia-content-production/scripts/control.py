@@ -518,7 +518,7 @@ class DependencyInventory:
     def report(self) -> List[Dict[str, str]]:
         """Generate dependency inventory."""
         skills = [
-            "nia-xhs-topic-gate", "nia-xhs-interactive-html",
+            "nia-xhs-topic-gate", "nia-xhs-interactive-html", "nia-xhs-cover",
             "content-os-video-edit", "huashu-design",
             "frontend-slides", "guizang-ppt-skill",
             "taste-skill", "humanizer-zh", "shuorenhua", "humanizer", "stop-slop", "answer-me-with-html", "frontend-design",
@@ -559,6 +559,8 @@ def cmd_route(args):
         }, indent=2, ensure_ascii=False))
         return 1
 
+    html_profiles_path = profiles_path.with_name("series-html-profiles.json")
+    html_profiles = json.loads(html_profiles_path.read_text(encoding="utf-8"))["profiles"]
     profiles = config["series_profiles"]
     routing = config["routing_logic"]
 
@@ -581,7 +583,9 @@ def cmd_route(args):
         profile["stage_sequence"] = profile["image_stage_sequence"]
 
     # Determine next operation based on input kind and series
-    if args.input_kind == "topic":
+    if args.input_kind == "cover":
+        next_op = "cover-layout"
+    elif args.input_kind == "topic":
         next_op = routing["topic"][args.series]
     elif args.input_kind == "script":
         next_op = ({"surf": "news-page-plan", "explain": "explainer-page-plan", "build": "build-page-plan"}[args.series] if medium == "image" else routing["script"][args.series])
@@ -606,7 +610,9 @@ def cmd_route(args):
     inventory = DependencyInventory()
     required_skills = []
 
-    if args.input_kind == "topic":
+    if args.input_kind == "cover":
+        required_skills.append("nia-xhs-cover")
+    elif args.input_kind == "topic":
         required_skills.append("nia-xhs-topic-gate")
     elif args.input_kind == "script":
         required_skills.append("nia-xhs-interactive-html" if medium == "image" else "content-os-video-edit")
@@ -630,6 +636,8 @@ def cmd_route(args):
     result = {
         "input_kind": args.input_kind,
         "publication_medium": medium,
+        "html_presentation": ({"format": "栏目专属封面", "canvas": profile["cover_profile"]["canvas"], "structure": profile["cover_profile"]["layout"], "role": "cover"} if args.input_kind == "cover" else html_profiles[args.series]["archive" if getattr(args, "html_role", "publication") == "archive" else medium]),
+        "cover_profile": profile["cover_profile"],
         "series": profile["name"],
         "series_code": args.series,
         "next_operation": next_op,
@@ -646,7 +654,9 @@ def cmd_route(args):
     }
 
     sequence = profile["stage_sequence"]
-    if args.input_kind in ("topic", "script", "final_video"):
+    if args.input_kind == "cover":
+        result["remaining_stages"] = ["cover-layout", "cover-export", "independent-cover-qa", "author-confirmation"]
+    elif args.input_kind in ("topic", "script", "final_video"):
         anchor = "topic-gate" if args.input_kind == "topic" else next_op
         result["remaining_stages"] = sequence[sequence.index(anchor):]
     else:
@@ -658,7 +668,7 @@ def cmd_route(args):
     result["production_status"] = config["status"]
     if args.input_kind == "html":
         result["html_note"] = routing["html"]["note"]
-        result["html_presentation"] = profile["html_presentation"]
+        result["html_role"] = getattr(args, "html_role", "publication")
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -766,9 +776,10 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     route_parser = subparsers.add_parser("route")
+    route_parser.add_argument("--html-role", choices=["publication", "archive"], default="publication")
     route_parser.add_argument("--medium", choices=["auto", "image", "video"], default="auto", help="Publishing medium; editorial choice must precede new HTML")
     route_parser.add_argument("--input-kind", required=True,
-        choices=["topic", "script", "html", "raw_video", "mixed", "reference_video", "final_video"])
+        choices=["topic", "script", "html", "cover", "raw_video", "mixed", "reference_video", "final_video"])
     route_parser.add_argument("--series", required=True, choices=["surf", "explain", "build"])
 
     dep_parser = subparsers.add_parser("dependency-inventory")

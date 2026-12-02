@@ -1,0 +1,85 @@
+"""Fable-generated publication renderer, corrected after executable review."""
+import argparse
+import base64
+import html
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+NAMES={'surf':'AI 冲浪速报','explain':'文科生拆 AI','build':'Build in Public'}
+PHASE={'template':'版式样张','planned':'计划','in_progress':'进行中','result':'结果'}
+MIME={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif'}
+
+def e(x):return html.escape(x,quote=True)
+
+def validate(data):
+    if not isinstance(data,dict) or data.get('series') not in NAMES or data.get('phase') not in PHASE:raise ValueError('series/phase invalid')
+    pages=data.get('pages')
+    if not isinstance(pages,list) or not pages:raise ValueError('pages must be nonempty array')
+    for i,p in enumerate(pages):
+        if not isinstance(p,dict) or not isinstance(p.get('title'),str) or not p['title'].strip():raise ValueError('page needs title')
+        if len(p['title'])>50 or p['title'].count('\n')>2:raise ValueError('title too long')
+        for k in ('text','image','image_alt','source_url','source_label'):
+            if k in p and not isinstance(p[k],str):raise ValueError(k+' must be string')
+        if len(p.get('text',''))>240:raise ValueError('body too long; split page')
+        items=p.get('items',[]);rows=p.get('rows',[])
+        if not isinstance(items,list) or len(items)>6 or any(not isinstance(x,str) or len(x)>90 for x in items):raise ValueError('items must be up to 6 short strings')
+        if not isinstance(rows,list) or len(rows)>4 or any(not isinstance(r,list) or not 1<=len(r)<=3 or any(not isinstance(c,str) or len(c)>70 for c in r) for r in rows):raise ValueError('table limited to 4 rows / 3 columns; split dense tables')
+        for k in ('title','text','items','rows','source_label','image_alt'):
+            if any(x in str(p.get(k,'')).lower() for x in ('niaos','nia content os')):raise ValueError('private name in publication text')
+        for item in p.get('sources',[]):
+            if not isinstance(item,dict) or not isinstance(item.get('label'),str) or not isinstance(item.get('url'),str):raise ValueError('sources require label and URL')
+            u=urlsplit(item['url'])
+            if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('invalid source URL')
+        if p.get('source_url'):
+            u=urlsplit(p['source_url'])
+            if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or any(c.isspace() for c in p['source_url']):raise ValueError('source requires credential-free HTTP(S) URL')
+
+STYLE='''
+:root{--paper:#F7F7F7;--ink:#111111;--muted:#53565B;--grey:#D9DCE0;--pink:#E7CCD9;--white:#FFFFFF;--font:"Helvetica Neue","PingFang SC",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--grey);font-family:var(--font);color:var(--ink)}
+.wrapper{position:relative;width:min(100%,1080px);margin:24px auto}.publication-page{position:relative;width:1080px;height:1440px;padding:64px;background:var(--paper);transform-origin:top left;display:flex;flex-direction:column;gap:34px}
+h1,p,ol{margin:0}h1{font-size:76px;line-height:1.18;letter-spacing:-2px;font-weight:600;overflow-wrap:anywhere}.body{font-size:46px;line-height:1.55;white-space:pre-line}.header,.footer{font-size:26px;line-height:1.4;color:var(--muted)}.header{display:flex;justify-content:space-between;gap:20px}.footer{margin-top:auto;overflow-wrap:anywhere}.content{display:flex;flex-direction:column;gap:32px;min-width:0}
+img{max-width:100%;height:420px;object-fit:contain;display:block}ol{padding-left:52px;font-size:42px;line-height:1.5}li+li{margin-top:20px}table{width:100%;border-collapse:collapse;font-size:36px;line-height:1.45;table-layout:fixed}td{padding:22px 16px;border-bottom:2px solid var(--grey);vertical-align:top;overflow-wrap:anywhere}tr:first-child td{border-top:5px solid var(--ink)}
+.surf h1{font-size:88px}.surf .header{border-bottom:6px solid var(--ink);padding-bottom:24px}.surf .content{border-left:8px solid var(--pink);padding-left:30px}
+.explain h1{border-left:8px solid var(--pink);padding-left:30px}.explain table{background:var(--white)}
+.build .journal{display:grid;grid-template-columns:125px minmax(0,1fr);gap:32px;flex:1;min-height:0}.build .stage{font-size:30px;line-height:1.6;border-top:8px solid var(--pink);padding-top:24px}.build h1{font-size:72px}.build .content{gap:30px}.build ol{list-style-type:decimal}.build img{height:370px}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:4px}body.export .wrapper{width:1080px;margin:0}body.export .publication-page{transform:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+'''
+SCRIPT='''
+if(new URLSearchParams(location.search).get('export')==='1')document.body.classList.add('export');
+else{document.querySelectorAll('.wrapper').forEach(w=>{const p=w.firstElementChild;const fit=()=>{const s=Math.min(1,w.clientWidth/1080);p.style.transform='scale('+s+')';w.style.height=(1440*s)+'px'};new ResizeObserver(fit).observe(w);fit()})}
+'''
+
+def page_html(p,index,series,phase,input_dir):
+    title='<h1>'+e(p['title']).replace('\n','<br>')+'</h1>'
+    content=''
+    if p.get('image'):
+        path=(input_dir/p['image']).resolve()
+        if not path.is_file() or path.suffix.lower() not in MIME:raise ValueError('unsupported or missing image')
+        encoded=base64.b64encode(path.read_bytes()).decode()
+        content+='<img src="data:'+MIME[path.suffix.lower()]+';base64,'+encoded+'" alt="'+e(p.get('image_alt','原始资料'))+'">'
+    if p.get('text'):content+='<p class="body">'+e(p['text'])+'</p>'
+    if p.get('rows'):content+='<table aria-label="'+e(p['title'])+'"><tbody>'+''.join('<tr>'+''.join('<td>'+e(c)+'</td>' for c in row)+'</tr>' for row in p['rows'])+'</tbody></table>'
+    if p.get('items'):content+='<ol>'+''.join('<li>'+e(x)+'</li>' for x in p['items'])+'</ol>'
+    header='<header class="header"><span>'+NAMES[series]+'</span><span>'+PHASE[phase]+'</span></header>'
+    source=('<a href="'+e(p['source_url'])+'">'+e(p.get('source_label') or p['source_url'])+'</a>') if p.get('source_url') else 'Nia / AI Product Builder'
+    if p.get('sources'):source=' / '.join('<a href="'+e(x['url'])+'">'+e(x['label'])+'</a>' for x in p['sources'])
+    footer='<footer class="footer">'+source+'</footer>'
+    if series=='build':body=header+'<div class="journal"><aside class="stage">'+PHASE[phase]+'</aside><div class="content">'+title+content+'</div></div>'+footer
+    else:body=header+title+'<div class="content">'+content+'</div>'+footer
+    return '<div class="wrapper"><article class="publication-page '+series+'" data-page="'+str(index)+'">'+body+'</article></div>'
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--input',required=True);ap.add_argument('--output',required=True);ap.add_argument('--medium',choices=['image','video'],default='image');args=ap.parse_args()
+    src=Path(args.input).resolve();out=Path(args.output).resolve();data=json.loads(src.read_text());validate(data)
+    protected={src}|{(src.parent/p['image']).resolve() for p in data['pages'] if p.get('image')}
+    if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
+    height=1920 if args.medium=='video' else 1440
+    pages=''.join(page_html(p,i+1,data['series'],data['phase'],src.parent) for i,p in enumerate(data['pages']))
+    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+STYLE.replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
+    out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
+    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') for p in data['pages']),'local_only_photo':any(p.get('image') for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_supplied_originals','public_release':'unverified'}
+    (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
+
+if __name__=='__main__':main()

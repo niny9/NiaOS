@@ -1,0 +1,33 @@
+[
+  {
+    "series": "surf",
+    "phase": "template",
+    "title": [
+      "个人 Agent",
+      "新变化怎么看？"
+    ],
+    "subtitle": "变化 / 影响 / 核验",
+    "evidence_caption": "新闻版式样张，尚未选定发布事件",
+    "source_url": "https://cue.im/"
+  },
+  {
+    "series": "explain",
+    "phase": "template",
+    "title": [
+      "个人 Agent",
+      "到底怎么选？"
+    ],
+    "subtitle": "先看任务，\n再看产品",
+    "image_position": "50% 40%"
+  },
+  {
+    "series": "build",
+    "phase": "planned",
+    "title": [
+      "这周，",
+      "交给 Agent？"
+    ],
+    "subtitle": "资料整理 / 开工记录",
+    "image_position": "50% 40%"
+  }
+]

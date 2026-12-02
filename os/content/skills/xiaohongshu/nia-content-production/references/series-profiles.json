@@ -10,7 +10,7 @@
           "产品截图",
           "动态字幕"
         ],
-        "html_policy": "按媒介制作静态图文画面或短视频插片；网页为制作源",
+        "html_policy": "由发布媒介决定图文画面/视频插片；档案须显式请求",
         "shooting_style": "4张图文为起始规格；动态事件可短视频",
         "evidence_tier": "官方消息与产品原图",
         "visual_style": "冷白灰黑快讯板式，冷粉新闻标记，短句与真实官方图"
@@ -65,14 +65,6 @@
         "author-confirmation",
         "publish-feedback"
       ],
-      "html_presentation": {
-        "format": "竖屏单页新闻简报",
-        "canvas": "1080×1920竖屏表达；桌面浏览器内按比例预览，窄屏自然排成单列",
-        "structure": "发布日期与来源 → 一句新闻变化 → 关键数字与读法 → Nia 判断 → 适用边界",
-        "interaction": "一个轻交互切换数字口径；不使用翻页导航或长篇章节目录",
-        "media": "官方发布源与真实许可的场景照片；数据图由本页自绘，示例与证据分开标注",
-        "default": "仅用户明确要求 HTML 或需要短插页时使用，不替代 30–60 秒口播"
-      },
       "publication_plan": {
         "entry_condition": "已核验的新事件及发布时间，能解释对读者任务的影响；旧资料盘点不算热点",
         "default_medium": "image_post",
@@ -97,7 +89,17 @@
         "independent-image-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_profile_source": "series-html-profiles.json:profiles.surf",
+      "cover_profile": {
+        "skill": "nia-xhs-cover",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "layout": "新闻对象与变化优先；无需真人",
+        "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      }
     },
     "explain": {
       "name": "文科生拆AI",
@@ -111,7 +113,7 @@
           "机制动画",
           "数据可视化"
         ],
-        "html_policy": "需要时使用横版HTML",
+        "html_policy": "由发布媒介决定图文画面/视频插片；档案须显式请求",
         "shooting_style": "复杂证据批注",
         "evidence_tier": "原始证据、解释图与推断分层",
         "visual_style": "冷白研究工作页，冷粉证据批注，中性字体与可读原图"
@@ -167,14 +169,6 @@
         "author-confirmation",
         "publish-feedback"
       ],
-      "html_presentation": {
-        "format": "横版证据讲解序列",
-        "canvas": "1440×900桌面主画布；每屏一个问题，移动端重排为可读长文",
-        "structure": "问题 → 原始证据 → 机制或统计口径 → 反例 → 边界 → 可复用判断",
-        "interaction": "翻页、证据放大、机制推演或条件对照；只保留服务理解的交互",
-        "media": "原始论文/官方产品证据保留原色并标注来源；构造样例明确标示",
-        "default": "材料确实需要图解、对照或交互时使用；不以页数填充"
-      },
       "publication_plan": {
         "entry_condition": "读者有具体理解或选择问题，能用来源、例子、反例兑现",
         "default_medium": "face_and_screen_video",
@@ -201,7 +195,17 @@
         "independent-image-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_profile_source": "series-html-profiles.json:profiles.explain",
+      "cover_profile": {
+        "skill": "nia-xhs-cover",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "layout": "真人问题式侧栏；证据或排版字标可替代肖像",
+        "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      }
     },
     "build": {
       "name": "Build in Public",
@@ -214,7 +218,7 @@
           "工作场景",
           "产品演示"
         ],
-        "html_policy": "默认不转讲解PPT",
+        "html_policy": "由发布媒介决定图文画面/视频插片；档案须显式请求",
         "shooting_style": "纪实成片",
         "evidence_tier": "本人项目的真实过程与结果",
         "visual_style": "真实项目纪实，冷白字幕与同款冷粉细节，实际录屏优先"
@@ -269,14 +273,6 @@
         "author-confirmation",
         "publish-feedback"
       ],
-      "html_presentation": {
-        "format": "真实产物优先的项目档案",
-        "canvas": "1440×900桌面工作记录；可向下阅读，移动端按时间顺序堆叠",
-        "structure": "真实产物演示 → 原始判断 → 具体改动与返工 → 验收证据 → 使用结果或未知",
-        "interaction": "优先嵌入/链接真实产物；过程节点定位到证据；不复用解释型翻页稿",
-        "media": "实际浏览器录屏、真实文件与验收记录；不伪造终端/代码窗口/项目成果",
-        "default": "用户明确要求 HTML 或档案页确实能让过程更好复查时使用；保留使用者和业务影响缺口"
-      },
       "publication_plan": {
         "entry_condition": "至少有本人目标与可公开原始判断；结果篇还须实际过程、产物和取舍记录",
         "default_medium": "face_and_process_video",
@@ -303,7 +299,17 @@
         "independent-image-qa",
         "author-confirmation",
         "publish-feedback"
-      ]
+      ],
+      "html_profile_source": "series-html-profiles.json:profiles.build",
+      "cover_profile": {
+        "skill": "nia-xhs-cover",
+        "canvas": {
+          "width": 1080,
+          "height": 1440
+        },
+        "layout": "原始照片上部与项目阶段下部",
+        "privacy": "真人素材只本地使用，默认不提交公开仓库"
+      }
     }
   },
   "brand_identity": {
@@ -340,14 +346,14 @@
     },
     "html": {
       "all": "visual-capture",
-      "note": "visual-capture阶段共用；宏结构、画幅、内容模块与交互按栏目使用html_presentation，禁止只换标题或配色复用同一版式。explicit HTML已接受，不强制转成HTML。",
+      "note": "从现有HTML继续visual-capture；新的制作规格按series-html-profiles.json的image/video/archive选择。档案不是默认平台内容。",
       "profiles": "series_profiles.<series>.html_presentation"
     },
     "final_video": {
       "all": "independent-video-qa"
     }
   },
-  "status": "editorial-and-medium-routing-implemented; platform-reference-and-published-effects-unverified",
+  "status": "cover-and-medium-html-implemented; editorial-and-published-effects-unverified",
   "editorial_preflight": {
     "applies_to": "新选题及内容重写；已有HTML/成片接续不强制回到起点，缺少契约则标记待核实",
     "required_before_new_html": [

@@ -52,3 +52,6 @@ python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py 
 
 
 2026-12-02：新增 [制作前编辑决策](skills/xiaohongshu/nia-content-production/references/editorial-policy.md) 与 [Personal Agent内容规格](skills/xiaohongshu/nia-content-production/examples/personal-agent/personal-agent-case.md)。支持图文/视频媒介分流；标题、正文、页数、镜头与指标先于新HTML。该案例为公开资料分析与未实测的计划，尚无完整图文导出、个人Agent实测或发布效果；两张真人封面试稿仅本地保留。
+
+
+2026-12-02补齐：[独立封面Skill](skills/xiaohongshu/nia-xhs-cover/SKILL.md)已接入主入口；封面可编辑HTML/PNG/缩略图和三栏正文渲染器已运行验证。发布画面按[媒介配置](skills/xiaohongshu/nia-content-production/references/series-html-profiles.json)选择图文1080×1440、视频插片1080×1920、显式档案1440×900。三栏示例输入在[publication-specs.json](skills/xiaohongshu/nia-content-production/examples/personal-agent/publication-specs.json)，不含私照。11项行为回归通过；实际本地导出15张图文和1张视频插片，但私人封面结果不上传此仓库。内容发布和增长效果仍未验证。

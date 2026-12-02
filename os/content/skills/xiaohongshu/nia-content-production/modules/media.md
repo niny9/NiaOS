@@ -177,7 +177,7 @@ def route_media(series: str, content_type: str, available_assets: dict) -> str:
 
 **Production Steps**:
 1. Record narration
-2. For complex sections: produce horizontal HTML (1440×900)
+2. 根据发布媒介制作：图文1080×1440静态画面，视频1080×1920插片；1440×900横版仅用于显式研究/档案源，不直接缩小放入竖屏。
 3. Screen record HTML pages
 4. Collect other evidence assets
 5. Edit: narration + HTML recordings + evidence + subtitles

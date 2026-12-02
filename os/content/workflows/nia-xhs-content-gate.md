@@ -34,3 +34,8 @@
 - GitHub 上传、Codex 发现、内容生成、浏览器验收、社交平台发布分别核实；完成其中一步不能代替其他步骤。
 
 旧文本执行器目前只把 Skill 正文与输入交给文本模型。它能做评估和文案建议；执行实验、读取另一个 Skill、采集真实截图、制作文件及浏览器检查，需要有对应工具的 Codex 会话继续完成。
+
+
+## 2026-12-02 媒介与封面接入
+
+总入口先定栏目和发布媒介。封面自动调用[nia-xhs-cover](../skills/xiaohongshu/nia-xhs-cover/SKILL.md)；正文按[媒介画面配置](../skills/xiaohongshu/nia-content-production/references/series-html-profiles.json)制作。图文1080×1440、视频插片1080×1920；1440×900仅显式档案/研究演示。封面PNG来自实际浏览器导出，原生HTML保留编辑能力；没有实测/新事件时标明样张或计划。
