@@ -47,6 +47,25 @@ class SeriesRoutes(unittest.TestCase):
         self.assertEqual(routes[1]['html_presentation']['format'], '横版证据讲解序列')
         self.assertEqual(routes[2]['html_presentation']['format'], '真实产物优先的项目档案')
 
+    def test_image_copy_routes_to_page_plan_and_image_export(self):
+        for series in ('surf', 'explain', 'build'):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                control.cmd_route(SimpleNamespace(series=series, input_kind='script', medium='image'))
+            route = json.loads(out.getvalue())
+            self.assertIn('image-export', route['remaining_stages'])
+            self.assertIn('independent-image-qa', route['remaining_stages'])
+            self.assertNotIn('subtitle-sync', route['remaining_stages'])
+            self.assertNotIn('independent-video-qa', route['remaining_stages'])
+
+    def test_final_video_cannot_be_sent_to_image_export(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            control.cmd_route(SimpleNamespace(series='surf', input_kind='final_video', medium='image'))
+        route = json.loads(out.getvalue())
+        self.assertEqual(route['publication_medium'], 'video')
+        self.assertEqual(route['remaining_stages'][0], 'independent-video-qa')
+
     def test_script_and_final_video_continue_without_restarting_research(self):
         plans = [self.route(s, 'script')['next_operation'] for s in ('surf', 'explain', 'build')]
         self.assertEqual(len(set(plans)), 3)

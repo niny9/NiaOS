@@ -571,13 +571,20 @@ def cmd_route(args):
         }, indent=2, ensure_ascii=False))
         return 1
 
-    profile = profiles[args.series]
+    profile = dict(profiles[args.series])
+    medium = getattr(args, "medium", "auto")
+    if args.input_kind in ("raw_video", "reference_video", "final_video"):
+        medium = "video"
+    elif medium == "auto":
+        medium = "image" if profile.get("publication_plan", {}).get("default_medium") == "image_post" else "video"
+    if medium == "image":
+        profile["stage_sequence"] = profile["image_stage_sequence"]
 
     # Determine next operation based on input kind and series
     if args.input_kind == "topic":
         next_op = routing["topic"][args.series]
     elif args.input_kind == "script":
-        next_op = routing["script"][args.series]
+        next_op = ({"surf": "news-page-plan", "explain": "explainer-page-plan", "build": "build-page-plan"}[args.series] if medium == "image" else routing["script"][args.series])
     elif args.input_kind == "html":
         next_op = routing["html"]["all"]
     elif args.input_kind == "raw_video":
@@ -602,7 +609,7 @@ def cmd_route(args):
     if args.input_kind == "topic":
         required_skills.append("nia-xhs-topic-gate")
     elif args.input_kind == "script":
-        required_skills.append("content-os-video-edit")
+        required_skills.append("nia-xhs-interactive-html" if medium == "image" else "content-os-video-edit")
     elif args.input_kind == "html":
         required_skills.append("nia-xhs-interactive-html")
     elif args.input_kind in ["raw_video", "reference_video"]:
@@ -622,10 +629,13 @@ def cmd_route(args):
     # Build result
     result = {
         "input_kind": args.input_kind,
+        "publication_medium": medium,
         "series": profile["name"],
         "series_code": args.series,
         "next_operation": next_op,
         "production_profile": profile["production_profile"],
+        "publication_plan": profile.get("publication_plan"),
+        "editorial_preflight": config.get("editorial_preflight"),
         "shared_stages": profile["shared_stages"],
         "stage_sequence": profile["stage_sequence"],
         "prior_gate_status": "not inferred from input kind; verify existing evidence",
@@ -641,6 +651,8 @@ def cmd_route(args):
         result["remaining_stages"] = sequence[sequence.index(anchor):]
     else:
         edit_stage = {"surf": "news-edit", "explain": "explainer-edit", "build": "documentary-edit"}[args.series]
+        if medium == "image":
+            edit_stage = "image-layout"
         result["remaining_stages"] = [next_op] + sequence[sequence.index(edit_stage):]
     result["brand_identity"] = config["brand_identity"]
     result["production_status"] = config["status"]
@@ -754,6 +766,7 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     route_parser = subparsers.add_parser("route")
+    route_parser.add_argument("--medium", choices=["auto", "image", "video"], default="auto", help="Publishing medium; editorial choice must precede new HTML")
     route_parser.add_argument("--input-kind", required=True,
         choices=["topic", "script", "html", "raw_video", "mixed", "reference_video", "final_video"])
     route_parser.add_argument("--series", required=True, choices=["surf", "explain", "build"])

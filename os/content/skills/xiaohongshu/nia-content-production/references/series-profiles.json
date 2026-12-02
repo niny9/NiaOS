@@ -2,16 +2,16 @@
   "series_profiles": {
     "surf": {
       "name": "AI冲浪速报",
-      "duration_range": "30-60s",
+      "duration_range": "图文4张起；视频30-45s可选",
       "production_profile": {
-        "narration": "真人口播",
+        "narration": "图文默认无口播；视频可本人配音，不要求露脸",
         "visual_primary": [
           "官方新闻图",
           "产品截图",
           "动态字幕"
         ],
-        "html_policy": "默认不使用",
-        "shooting_style": "短插片",
+        "html_policy": "按媒介制作静态图文画面或短视频插片；网页为制作源",
+        "shooting_style": "4张图文为起始规格；动态事件可短视频",
         "evidence_tier": "官方消息与产品原图",
         "visual_style": "冷白灰黑快讯板式，冷粉新闻标记，短句与真实官方图"
       },
@@ -72,7 +72,32 @@
         "interaction": "一个轻交互切换数字口径；不使用翻页导航或长篇章节目录",
         "media": "官方发布源与真实许可的场景照片；数据图由本页自绘，示例与证据分开标注",
         "default": "仅用户明确要求 HTML 或需要短插页时使用，不替代 30–60 秒口播"
-      }
+      },
+      "publication_plan": {
+        "entry_condition": "已核验的新事件及发布时间，能解释对读者任务的影响；旧资料盘点不算热点",
+        "default_medium": "image_post",
+        "image_count": 4,
+        "image_canvas": "1080x1440",
+        "face": "不要求露脸",
+        "alternative": "30–45秒配音新闻视频；只在动态操作本身是新闻时选择",
+        "html_role": "图文为4个独立静态画面；视频按需1个短插片，不能把网页版交互当平台功能",
+        "primary_metric": "有效曝光口径一致时的笔记阅读数/曝光数；无曝光字段则null",
+        "guardrail": "每千阅读新增关注和有具体任务的评论；不以点击掩盖无后续收益"
+      },
+      "image_stage_sequence": [
+        "intake",
+        "topic-gate",
+        "news-verification",
+        "author-judgment",
+        "editorial-plan",
+        "news-page-plan",
+        "media-inventory",
+        "image-layout",
+        "image-export",
+        "independent-image-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
     },
     "explain": {
       "name": "文科生拆AI",
@@ -149,11 +174,38 @@
         "interaction": "翻页、证据放大、机制推演或条件对照；只保留服务理解的交互",
         "media": "原始论文/官方产品证据保留原色并标注来源；构造样例明确标示",
         "default": "材料确实需要图解、对照或交互时使用；不以页数填充"
-      }
+      },
+      "publication_plan": {
+        "entry_condition": "读者有具体理解或选择问题，能用来源、例子、反例兑现",
+        "default_medium": "face_and_screen_video",
+        "duration_seconds": [
+          90,
+          150
+        ],
+        "face": "开场和关键判断露脸；证据段使用真实屏幕",
+        "alternative": "选型/对照/清单的保存需求优先时改6张1080x1440图文，本次Personal Agent选此方案",
+        "html_role": "视频起始规格3段解释插片；图文6个独立静态画面，按内容调整；不得照搬视频截图",
+        "primary_metric": "图文收藏数/阅读数；视频平均观看时长/视频时长，两者不可混比",
+        "guardrail": "每千阅读/播放新增关注；评论是否能复述任务与边界"
+      },
+      "image_stage_sequence": [
+        "intake",
+        "topic-gate",
+        "research",
+        "author-judgment",
+        "editorial-plan",
+        "explainer-page-plan",
+        "media-inventory",
+        "image-layout",
+        "image-export",
+        "independent-image-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
     },
     "build": {
       "name": "Build in Public",
-      "duration_range": "120-240s",
+      "duration_range": "60-120s起；图文5张可选",
       "production_profile": {
         "narration": "本人真实口播",
         "visual_primary": [
@@ -224,7 +276,34 @@
         "interaction": "优先嵌入/链接真实产物；过程节点定位到证据；不复用解释型翻页稿",
         "media": "实际浏览器录屏、真实文件与验收记录；不伪造终端/代码窗口/项目成果",
         "default": "用户明确要求 HTML 或档案页确实能让过程更好复查时使用；保留使用者和业务影响缺口"
-      }
+      },
+      "publication_plan": {
+        "entry_condition": "至少有本人目标与可公开原始判断；结果篇还须实际过程、产物和取舍记录",
+        "default_medium": "face_and_process_video",
+        "duration_seconds": [
+          60,
+          120
+        ],
+        "face": "本人出镜交代目标、取舍和未知；真实过程录屏为主体",
+        "alternative": "不录制时5张过程图文，但仍须本人记录；计划篇必须明确尚未开始或未完成",
+        "html_role": "1张封面；最多2段真实结果/前后对比插片；网页档案不是默认发布物",
+        "primary_metric": "归因口径可取得时每千播放新增关注；无法取得则null",
+        "guardrail": "平均观看比例、有效任务需求数和真实使用反馈；不虚构询单或收益"
+      },
+      "image_stage_sequence": [
+        "intake",
+        "topic-gate",
+        "project-evidence",
+        "author-judgment",
+        "editorial-plan",
+        "build-page-plan",
+        "media-inventory",
+        "image-layout",
+        "image-export",
+        "independent-image-qa",
+        "author-confirmation",
+        "publish-feedback"
+      ]
     }
   },
   "brand_identity": {
@@ -268,5 +347,26 @@
       "all": "independent-video-qa"
     }
   },
-  "status": "routing-and-style-configured; three-series-full-video-production-unverified"
+  "status": "editorial-and-medium-routing-implemented; platform-reference-and-published-effects-unverified",
+  "editorial_preflight": {
+    "applies_to": "新选题及内容重写；已有HTML/成片接续不强制回到起点，缺少契约则标记待核实",
+    "required_before_new_html": [
+      "topic_decision_and_reason",
+      "audience_and_task",
+      "primary_series_and_reason",
+      "reader_promise",
+      "evidence_state",
+      "publication_medium",
+      "page_count_or_duration",
+      "page_or_shot_jobs",
+      "title_and_caption",
+      "cover_promise",
+      "primary_metric_formula_and_guardrail",
+      "measurement_window_and_baseline"
+    ],
+    "missing_action": "补齐编辑方案，暂不生成新的发布HTML；字段完整不等于内容真实或发布通过",
+    "policy": "references/editorial-policy.md",
+    "effect_status": "编辑假设；无账号同类基线，不声称最佳效果",
+    "capacity": "每周最多1篇，每月1主Case；栏目不是追加配额"
+  }
 }

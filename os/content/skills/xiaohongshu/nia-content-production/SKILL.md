@@ -17,6 +17,12 @@ metadata:
 
 工程维护的本地文件与验证报告可直接保存在本目录，无需先通过内容收件箱。
 
+## 制作前先确定小红书发布物
+
+新 Idea 先读取 [编辑决策规则](references/editorial-policy.md)，交付栏目与媒介选择理由、读者承诺、证据状态、页数/时长、逐页/逐秒职责、标题正文、封面承诺、主指标公式与基线，再制作 HTML。`route` 返回 `publication_plan` 和 `editorial_preflight` 供编辑执行；路由器不自动证明这些条件通过。图文、真人讲解视频、过程记录各有内容结构；不默认同题三发。当前 Personal Agent 案例见 [内容制作规格](examples/personal-agent/personal-agent-case.md)。
+
+已有 HTML 或成片继续现有阶段，发现缺少契约时标记待核实，不无条件重新开题。张数和时长是起始规格；以承诺与真实材料调整。速报不要求露脸。
+
 ## 模块选择与先后
 
 2026-11-30 品牌修订：以用户《Nia 审美》为依据，冷白灰黑主色、中性无衬线、局部灰冷粉，读取 DESIGN.md 和 references/series-workflow.md。三栏共用品牌与真实性流程，按 references/series-profiles.json 分别制作；不用三套互不相关的主题，也不把所有栏目制成讲解 HTML。最新用户要求覆盖历史默认色。

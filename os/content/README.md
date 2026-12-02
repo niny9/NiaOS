@@ -49,3 +49,6 @@ python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py 
 栏目案例见 [series-html](skills/xiaohongshu/nia-content-production/examples/series-html/README.md)。可运行迁移源与行为测试位于 [nia-content-production](skills/xiaohongshu/nia-content-production/README.md)；具体发布门槛和历史缺口见其 `evals/acceptance.md`。
 
 仓库发布的是可复用工程与经过筛选的案例，不包括本地凭证、私人日志、模型费用明细或未授权的原始研究图片。案例页的车站照片保留独立的 CC BY-SA 4.0 署名与许可说明。
+
+
+2026-12-02：新增 [制作前编辑决策](skills/xiaohongshu/nia-content-production/references/editorial-policy.md) 与 [Personal Agent内容规格](skills/xiaohongshu/nia-content-production/examples/personal-agent/personal-agent-case.md)。支持图文/视频媒介分流；标题、正文、页数、镜头与指标先于新HTML。该案例为公开资料分析与未实测的计划，尚无完整图文导出、个人Agent实测或发布效果；两张真人封面试稿仅本地保留。
