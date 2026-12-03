@@ -118,5 +118,9 @@
       },
       "note": "本轮模型费用仅含4次 Fable 调用；图片生成成本未知。人工净耗时与业务收益没有可比记录。"
     }
-  ]
+  ],
+  "account_id": "nia-ai",
+  "channel_id": "xiaohongshu",
+  "artifact_maturity": "simplified_structure_prototype",
+  "content_depth_status": "NOT_ACCEPTED"
 }

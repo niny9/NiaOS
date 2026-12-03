@@ -59,5 +59,14 @@
     "image_sha256": "e1f1fde7ff1ddbf949020e13e6d4cea1b1114a54e2bc37bd6041db7626b3fe7a",
     "editorial_approval": "UNVERIFIED"
   },
-  "limits": "Internal one-page specimens; not a complete publication; technical checks do not prove truth, analytical depth or business effects."
+  "limits": "Internal one-page specimens; not a complete publication; technical checks do not prove truth, analytical depth or business effects.",
+  "content_review": {
+    "status": "NOT_ACCEPTED",
+    "reviewer": "user",
+    "date": "2026-12-03",
+    "reason": "用户指出内容逻辑太浅；允许整合归档，不等于内容深度与发布验收通过。",
+    "artifact_maturity": "simplified_structure_prototype",
+    "account_id": "nia-ai",
+    "channel_id": "xiaohongshu"
+  }
 }

@@ -16,7 +16,7 @@ NiaOS/
 └── README.md
 ```
 
-## Content OS - NIA 小红书内容策略
+## Content OS · AI 账号的小红书渠道
 
 [nia-xhs-topic-gate](os/content/skills/xiaohongshu/nia-xhs-topic-gate/README.md)
 以 **Nia | AI Product Builder** 定位校正选题、标题、封面、正文、口播和 HTML。
@@ -27,7 +27,7 @@ NiaOS/
 与 `nia-xhs-interactive-html`（原称 `nia-xhs-html`）的协同见
 [接入工作流](os/content/workflows/nia-xhs-content-gate.md)。
 
-当前已接入可运行的 Content OS 迁移版，含主入口、三栏制作分支与栏目专属 HTML 形态；实现范围和未完成边界见 [NIA Content OS 实现说明](os/content/README.md)。
+当前三栏目能力归属于 [AI 小红书账号 → 小红书渠道](os/content/accounts/nia-ai/channels/xiaohongshu/README.md)。最新 HTML 为简洁结构验版，用户已指出内容逻辑浅，深度未通过；工程范围与待补内容见 [NIA Content OS 实现说明](os/content/README.md)。
 
 ## Product OS - 产品与副业监控
 

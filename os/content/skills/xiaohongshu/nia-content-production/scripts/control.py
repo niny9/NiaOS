@@ -637,6 +637,8 @@ def cmd_route(args):
     # Build result
     result = {
         "input_kind": args.input_kind,
+        "channel_scope": config.get("channel_scope"),
+        "current_sample_review": config.get("current_sample_review"),
         "publication_medium": medium,
         "html_presentation": ({"format": "栏目专属封面", "canvas": profile["cover_profile"]["canvas"], "structure": profile["cover_profile"]["layout"], "role": "cover"} if args.input_kind == "cover" else html_profiles[args.series]["archive" if getattr(args, "html_role", "publication") == "archive" else medium]),
         "cover_profile": profile["cover_profile"],

@@ -391,7 +391,7 @@
       "all": "independent-video-qa"
     }
   },
-  "status": "cover-and-medium-html-implemented; editorial-and-published-effects-unverified",
+  "status": "technical workflow implemented; simplified structure prototypes; content depth not accepted by user on 2026-12-03; publication and business effects unverified",
   "editorial_preflight": {
     "applies_to": "新选题及内容重写；已有HTML/成片接续不强制回到起点，缺少契约则标记待核实",
     "required_before_new_html": [
@@ -412,5 +412,27 @@
     "policy": "references/editorial-policy.md",
     "effect_status": "编辑假设；无账号同类基线，不声称最佳效果",
     "capacity": "每周最多1篇，每月1主Case；栏目不是追加配额"
+  },
+  "channel_scope": {
+    "account_id": "nia-ai",
+    "account_name": "AI 小红书账号",
+    "positioning": "Nia | AI Product Builder",
+    "channel_id": "xiaohongshu",
+    "channel_name": "小红书",
+    "hierarchy": [
+      "Content OS",
+      "AI 小红书账号",
+      "小红书渠道"
+    ],
+    "series_are": "同一账号同一渠道下的三个栏目，不是三个账号或渠道",
+    "policy_path": "accounts/nia-ai/channels/xiaohongshu/README.md"
+  },
+  "current_sample_review": {
+    "applies_to": "examples/research-upgrade three simplified specimens",
+    "content_depth_status": "NOT_ACCEPTED",
+    "reviewer": "user",
+    "date": "2026-12-03",
+    "publication_status": "unverified",
+    "reason": "内容逻辑太浅；先整合到本账号小红书渠道，不代表深度通过"
   }
 }

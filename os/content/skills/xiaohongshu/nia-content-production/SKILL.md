@@ -9,6 +9,10 @@ metadata:
 
 唯一主入口；工程迁移中，不是正式发布版本。用户当前要求 → 真实性与素材许可 → 内容主线 → DESIGN.md / VOICE.md → 主设计引擎 → 辅助 Skill。
 
+## 账号与渠道范围
+
+这里的三栏目、封面、发布画幅、标题正文、频率和指标属于 **Content OS → AI 小红书账号（Nia | AI Product Builder）→ 小红书渠道**，不是 Content OS 的所有账号与渠道规则。栏目仍为 AI 冲浪速报、文科生拆 AI、Build in Public。当前 research-upgrade 三张样页是简洁结构验版，用户已指出逻辑浅，内容深度未通过；不得将技术验收或允许归档解释为发布与深度验收通过。后续制作须补主题事实、机制、竞争解释、反证和条件影响，不能仅扩充节点或加装饰。
+
 ## 接续当前任务
 
 已有选题、讲稿或工程就接着做，不重新造题或强制完整生产。维护系统不创建虚构内容记录。输入分流可运行 `python3 <本目录>/scripts/control.py route --input-kind topic --series explain`；输入类型还包括 script/html/raw_video/mixed/reference_video/final_video/cover，系列为 surf/explain/build。该命令只定位阶段和真实 Skill 路径，不代表已经制作产物。

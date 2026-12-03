@@ -1,0 +1,28 @@
+{
+  "job": "account-channel-integration",
+  "provider_host": "cc-vibe.com",
+  "requested_model": "claude-fable-5-2",
+  "reported_models": [
+    "claude-fable-5-2"
+  ],
+  "returncode": 0,
+  "is_error": false,
+  "subtype": "success",
+  "cost_usd": 0.0214452,
+  "duration_seconds": 18.66,
+  "prompt_sha256": "e5041047d58b1e0cf9d2fff060d91d092a1692f8ca382477cf7a1860a07cbcd0",
+  "model_usage": {
+    "claude-fable-5-2": {
+      "inputTokens": 216,
+      "outputTokens": 1234,
+      "cacheReadInputTokens": 174,
+      "cacheCreationInputTokens": 596,
+      "webSearchRequests": 0,
+      "costUSD": 0.0214452,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000
+    }
+  },
+  "tools_enabled": false,
+  "integration_review": "Reviewed and corrected scope, unsupported fixed source quota, page count including cover and unmeasured Build outcomes."
+}

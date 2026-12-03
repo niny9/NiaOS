@@ -1,60 +1,43 @@
 # NIA Content OS
 
-状态截至 2026-12-01：**可运行的工程迁移版，尚未进入正式稳定发布。**
+截至2026-12-03：可运行的工程迁移版，尚未正式稳定发布。当前已实现的三栏目制作与 HTML 能力，归属于 **AI 小红书账号的小红书渠道**，不能代表 Content OS 所有账号和渠道。
 
-当前系统已经把主入口、栏目配置、阶段路由、交互 HTML 与工程验收串在一起；它能判断当前材料应接续到哪一步，并调用现有内容能力。路由器不是自动写稿、剪辑、发布的后台任务执行器。
-
-## 系统实现到哪一层
-
-| 层 | 当前实现 | 状态 |
-| --- | --- | --- |
-| 主入口 | `nia-content-production` 维护当前内容任务，并连接既有 Topic Gate、HTML、视频制作能力 | 可用；Codex 本地安装已核对 |
-| 内容路由 | `scripts/control.py route` 按材料类型和栏目返回下一阶段、剩余阶段、依赖 Skill 与栏目配置 | 可运行；行为回归 4 项通过 |
-| 栏目架构 | AI 冲浪速报、文科生拆 AI、Build in Public 有各自的制作分支，共享事实核验、作者确认与反馈门槛 | 已配置；不把三个栏目做成同一模板 |
-| HTML 制作 | HTML 路由除接续 `visual-capture` 外，还返回每个栏目的画幅、宏结构、媒体和交互规则 | 已实现；两个新样稿完成 14 组视口浏览器验收 |
-| 内容案例 | HFE 拆解有研究、口播、交互 HTML 与拍摄物料；速报和 Build 各有一个真实证据驱动的 HTML 案例 | 可复查；不等于已发布或完成真人视频 |
-| 视频制作闭环 | 缺少三个栏目各自完整的真人原片、成片、字幕/音画核验和最终观看验收 | 未完成 |
-| 发布与效果 | 本系统不代替作者确认或发布；没有发布后受众、增长或业务增量数据 | 未验证 |
-
-## 共同流程与栏目差异
-
-共同主流程：承接已有材料 → 选题 Gate → 来源核验 → 作者判断 → 完整脚本 → 素材盘点 → 栏目制作 → 独立 QA → 本人确认 → 发布反馈。
-
-共同流程保证证据与确认要求一致；制作阶段按内容目的分支：
-
-- **AI 冲浪速报**：消息时间与原始来源 → 一个变化 → 数字读法 → 作者判断与不确定性。用户需要 HTML 时采用手机竖屏单页简报。
-- **文科生拆 AI**：原始证据 → 机制或统计口径 → 反例 → 适用边界。HFE 案例采用横版证据讲解与有限样本交互。
-- **Build in Public**：真实产物 → 原始判断 → 迭代与返工 → 验收证据 → 已知结果和未知结果。HTML 首屏展示产物，过程作为项目档案。
-
-品牌基底一致，按《Nia 审美》使用冷白灰黑、中性无衬线和少量灰冷粉；每栏改变的是信息结构、画幅和交互，不是换成三个互不相关的品牌。
-
-## 尚未宣称完成的事项
-
-- 没有把迁移草稿改称 RC6 正式版；原始 RC6 包和历史 40 项回归套件没有找到。
-- 三个栏目完整真人视频制作尚未端到端验收；浏览器 QA 不能替代试读、录制、剪辑与成片观看。
-- 没有独立艺术终审、真实受众理解实验、平台发布或增长效果数据。
-- HFE 研究报告的全量细节复核、部分外部依赖与素材公开许可仍按各自记录标记；模型输出、代码测试不能替代这些证据。
-- 作者本人仍负责选题取舍、最终确认与发布决定。
-
-## 入口与复查
-
-从 Nia Content Production 主入口接续工作；它读取当前阶段及真实依赖，不强制重跑已经完成的内容。仓库根目录下可检查路由：
-
-```sh
-python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py route --input-kind html --series surf
-python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py route --input-kind html --series explain
-python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py route --input-kind html --series build
+```text
+Content OS
+└── AI 小红书账号 · Nia | AI Product Builder
+    └── 小红书渠道
+        ├── AI 冲浪速报
+        ├── 文科生拆 AI
+        └── Build in Public
 ```
 
-栏目案例见 [series-html](skills/xiaohongshu/nia-content-production/examples/series-html/README.md)。可运行迁移源与行为测试位于 [nia-content-production](skills/xiaohongshu/nia-content-production/README.md)；具体发布门槛和历史缺口见其 `evals/acceptance.md`。
+从 [AI账号 · 小红书渠道](accounts/nia-ai/channels/xiaohongshu/README.md) 查看栏目、生产规范和当前缺口。三者是同一账号同一渠道内的栏目；不默认同题三发，不增加发布配额。
 
-仓库发布的是可复用工程与经过筛选的案例，不包括本地凭证、私人日志、模型费用明细或未授权的原始研究图片。案例页的车站照片保留独立的 CC BY-SA 4.0 署名与许可说明。
+## 当前实现与验收边界
 
+| 层面 | 已实现 | 当前状态 |
+| --- | --- | --- |
+| 生产入口 | nia-content-production、既有选题 Gate、阶段/媒介路由、封面与视频能力接续 | 可运行；路由只定位和提供配置，不代表已完成制作 |
+| 研究交接 | Market 提供来源、论点、数值口径、反证和关系的共享结构检查 | 已接通；结构 PASS 不证明来源真实或分析深入 |
+| 小红书画面 | 图文1080×1440、视频插片1080×1920；封面、证据关系图、对照矩阵、泳道和已选A/B猫型 | 工程能力可用，按主题选择结构 |
+| 最新三张样页 | 每栏一张简洁结构验版，36项回归、八档宽度浏览器检查通过 | **用户反馈逻辑太浅，内容深度未通过；不是完整待发布稿或内容质量标杆** |
+| 完整成片 | 真人原片、剪辑、音画和本人观看验收依具体任务完成 | 三栏目端到端完整视频尚未全部验收 |
+| 发布与业务效果 | 作者保留最终取舍与发布决定 | 没有本轮真实传播、关注增长或净节时的可比数据 |
 
-2026-12-02：新增 [制作前编辑决策](skills/xiaohongshu/nia-content-production/references/editorial-policy.md) 与 [Personal Agent内容规格](skills/xiaohongshu/nia-content-production/examples/personal-agent/personal-agent-case.md)。支持图文/视频媒介分流；标题、正文、页数、镜头与指标先于新HTML。该案例为公开资料分析与未实测的计划，尚无完整图文导出、个人Agent实测或发布效果；两张真人封面试稿仅本地保留。
+## 共用能力与渠道规则
 
+研究核验、原始证据、作者判断与许可要求可作为 Content OS 的共用能力。三栏的封面、标题正文、图文张数/视频时长、画幅、IP安排、账号定位、发布容量和指标，属于此账号的小红书渠道规则；其他账号/渠道需另行适配。
 
-2026-12-02补齐：[独立封面Skill](skills/xiaohongshu/nia-xhs-cover/SKILL.md)已接入主入口；封面可编辑HTML/PNG/缩略图和三栏正文渲染器已运行验证。发布画面按[媒介配置](skills/xiaohongshu/nia-content-production/references/series-html-profiles.json)选择图文1080×1440、视频插片1080×1920、显式档案1440×900。三栏示例输入在[publication-specs.json](skills/xiaohongshu/nia-content-production/examples/personal-agent/publication-specs.json)，不含私照。11项行为回归通过；实际本地导出15张图文和1张视频插片，但私人封面结果不上传此仓库。内容发布和增长效果仍未验证。
+生产按已有材料接续：选题与证据判断 → Market研究或本人过程证据 → 作者判断 → 栏目和媒介决策 → 完整内容 → 逐页/镜头职责 → 封面与画面 → 技术及内容审查 → 本人确认 → 发布反馈。已有HTML和成片不强制重开题。
 
+深度返修先补具体主题事实、独立来源、作用机制、竞争解释、反证、成立条件与读者行动；Build补本人原判断、AI介入、修正、产物使用和观察。增加图节点、图式或IP不能替代这些工作。
 
-页面逻辑返修（2026-12-02）：新图文先按[每页阅读任务](skills/xiaohongshu/nia-content-production/references/page-logic.md)组织具体主题、同一任务、证据和选择，再选页面组件；不再默认用标题加通用列表填页。Personal Agent新版[逐页逻辑](skills/xiaohongshu/nia-content-production/examples/personal-agent/page-outline.md)与[可运行文字样例](skills/xiaohongshu/nia-content-production/examples/personal-agent/story-spec.json)已加入。无新事件/本人过程时，不强行生成速报和Build发布页。
+## 入口与记录
+
+- 主入口：[nia-content-production](skills/xiaohongshu/nia-content-production/SKILL.md)。
+- 渠道配置：[series-profiles.json](skills/xiaohongshu/nia-content-production/references/series-profiles.json)，route返回账号、渠道和栏目归属。
+- 最新整合：[研究与结构升级记录](workflows/research-upgrade-2026-12-03.md)；[简洁结构样例](skills/xiaohongshu/nia-content-production/examples/research-upgrade/)。
+- 后续制作规则：[分析与编辑](skills/xiaohongshu/nia-content-production/references/analysis-editorial.md)、[研究交接](skills/xiaohongshu/nia-content-production/references/market-research-handoff.md)、[逐页任务](skills/xiaohongshu/nia-content-production/references/page-logic.md)。
+- 历史案例：[HFE及早期栏目样例](skills/xiaohongshu/nia-content-production/examples/series-html/README.md)、[Personal Agent](skills/xiaohongshu/nia-content-production/examples/personal-agent/personal-agent-case.md)。它们不作为所有新选题的默认内容。
+
+公开仓库仅保存可复用工程、经过筛选的样例和不含凭证的验证记录。私照、私人日志、原始全文及未授权研究图片保留本地。技术通过、用户允许归档、内容深度通过和发布效果分别记录，不能互相替代。

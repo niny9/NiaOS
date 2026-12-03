@@ -121,5 +121,9 @@
       },
       "note": "这是内容方案对照，效果尚未验证。解释视频与过程视频可露脸，速报无需强制出镜。"
     }
-  ]
+  ],
+  "account_id": "nia-ai",
+  "channel_id": "xiaohongshu",
+  "artifact_maturity": "simplified_structure_prototype",
+  "content_depth_status": "NOT_ACCEPTED"
 }

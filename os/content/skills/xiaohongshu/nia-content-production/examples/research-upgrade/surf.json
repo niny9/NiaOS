@@ -107,5 +107,9 @@
       "note": "快照：2026-12-03 / FxTwitter，原文经 Jina 对读。作者资历与收益自述未核验。旧帖仅供分析验版。"
     }
   ],
-  "research_bundle": "research-bundle.json"
+  "research_bundle": "research-bundle.json",
+  "account_id": "nia-ai",
+  "channel_id": "xiaohongshu",
+  "artifact_maturity": "simplified_structure_prototype",
+  "content_depth_status": "NOT_ACCEPTED"
 }
