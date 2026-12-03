@@ -49,3 +49,8 @@
 - [简洁结构样例](../../../../skills/xiaohongshu/nia-content-production/examples/research-upgrade/)，内容深度状态：NOT_ACCEPTED
 
 本渠道继续使用每周最多1篇、每月1个主Case的容量约束，不因设三个栏目增加配额。工程归档获准、技术检查通过、内容深度通过和发布效果分别记录。
+
+
+## Fable 深度返修草稿（2026-12-03）
+
+新增 [工具链采用判断案例](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/editorial.md)：四页拆解正文，分别核对项目职责、区分竞争解释、设计研究交接和同题对照。正文、来源交接、逐页审查与模型回执在同目录。归属仍为本账号小红书渠道的“文科生拆 AI”。源项目未做组合实测，效果未知；这次是研究与表达返修草稿，内容深度 AWAITING_REVIEW，不能覆盖前三张原型的 NOT_ACCEPTED 状态。

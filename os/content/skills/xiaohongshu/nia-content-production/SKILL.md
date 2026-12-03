@@ -60,3 +60,8 @@ metadata:
 回归：`python3 -m unittest discover -s <本目录>/tests -v`。测试使用明确合成 fixture，不是模型实测。
 
 对外作品不得出现 NiaOS、NIA Content OS、雇主内部资料或非公开项目。GitHub 是公开仓库；私有提示输入、原片、运行数据库与授权未核定的图片不提交。保留历史 Skill 原文件，兼容状态见 references/legacy-migration.md。使用与限制见 README.md，当前验收见 evals/acceptance.md。
+
+
+## 深度返修的实际案例
+
+用户指出内容浅时，可参考 [工具链内容返修](examples/toolchain-depth/depth-review.md) 与其 publication.json：先核对源项目已有的分析、自检和确认能力，再提出可检验的竞争解释；不能为了制造痛点而把项目概括成只抓取、只出提示词。给出同等质量、人工与等待时间、一次与持续成本、顺序学习影响的对照办法。该案例为资料拆解及待执行方案，内容深度仍待作者审阅，不作为已通过标准。

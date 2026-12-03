@@ -1,0 +1,29 @@
+{
+  "requested_model": "claude-fable-5-2",
+  "reported_models": [
+    "claude-fable-5-2"
+  ],
+  "returncode": 0,
+  "is_error": false,
+  "cost_usd": 0.21489375,
+  "duration_seconds": 133.3,
+  "prompt_sha256": "06008ed3b6b67309943b1d7dc4acd8bb3603000f7c993703f1cd5343de7dc390",
+  "tools_enabled": false,
+  "source_fetches": [
+    {
+      "name": "visual",
+      "url": "https://raw.githubusercontent.com/ziguishian/xhs-visual-director-skill/main/skill/SKILL.md",
+      "status": "READ"
+    },
+    {
+      "name": "ops",
+      "url": "https://raw.githubusercontent.com/Xiangyu-CAS/xiaohongshu-ops-skill/main/SKILL.md",
+      "status": "READ"
+    },
+    {
+      "name": "cards",
+      "url": "https://raw.githubusercontent.com/JimLiu/baoyu-skills/main/skills/baoyu-xhs-images/SKILL.md",
+      "status": "READ"
+    }
+  ]
+}

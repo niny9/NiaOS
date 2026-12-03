@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "series": "explain",
+  "question": "工具职责与组合效果如何区分，怎样诊断内容浅？",
+  "as_of": "2026-12-03",
+  "stage": "plan",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill",
+      "kind": "official",
+      "origin_group": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill",
+      "published_at": null,
+      "retrieved_at": "2026-12-03T15:44:26.875550+00:00",
+      "limitations": "作者维护的功能/流程说明，未独立验证运行效果；不证明三者组合性能。"
+    },
+    {
+      "id": "S2",
+      "url": "https://github.com/ziguishian/xhs-visual-director-skill",
+      "kind": "official",
+      "origin_group": "https://github.com/ziguishian/xhs-visual-director-skill",
+      "published_at": null,
+      "retrieved_at": "2026-12-03T15:44:26.875550+00:00",
+      "limitations": "作者维护的功能/流程说明，未独立验证运行效果；不证明三者组合性能。"
+    },
+    {
+      "id": "S3",
+      "url": "https://github.com/JimLiu/baoyu-skills",
+      "kind": "official",
+      "origin_group": "https://github.com/JimLiu/baoyu-skills",
+      "published_at": null,
+      "retrieved_at": "2026-12-03T15:44:26.875550+00:00",
+      "limitations": "作者维护的功能/流程说明，未独立验证运行效果；不证明三者组合性能。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "账号定位、选题、创作与复盘流程",
+      "kind": "fact",
+      "status": "reported",
+      "source_ids": [
+        "S1"
+      ],
+      "core": true,
+      "limitations": "仅为公开职责转述，不是实测。",
+      "counter_search": "not_searched"
+    },
+    {
+      "id": "C2",
+      "text": "逐页结构、风格判断、视觉规划与自检",
+      "kind": "fact",
+      "status": "reported",
+      "source_ids": [
+        "S2"
+      ],
+      "core": true,
+      "limitations": "仅为公开职责转述，不是实测。",
+      "counter_search": "not_searched"
+    },
+    {
+      "id": "C3",
+      "text": "按内容策略拆页、选择布局并生成卡片",
+      "kind": "fact",
+      "status": "reported",
+      "source_ids": [
+        "S3"
+      ],
+      "core": true,
+      "limitations": "仅为公开职责转述，不是实测。",
+      "counter_search": "not_searched"
+    },
+    {
+      "id": "H",
+      "text": "材料、交接、任务是值得区分的三个解释",
+      "kind": "inference",
+      "status": "hypothesis",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "reasoning": "三份流程分别描述输入、规划和生成，提出跨环节诊断，不证明实际发生了缺陷。",
+      "limitations": "解释可能并存；尚无对照试验。",
+      "counter_search": "not_searched"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "cards",
+    "sha256": "03cf6ace98316c8d2caaaa6209b4ec8e5c6656f2f8075cdf1367dce891c5202f",
+    "bytes": 23370,
+    "url": "https://raw.githubusercontent.com/JimLiu/baoyu-skills/main/skills/baoyu-xhs-images/SKILL.md"
+  },
+  {
+    "name": "visual",
+    "sha256": "cc85ce9a3b21e3cfeb0d874fe007e05a66561c94f004896f96a012f4acc16595",
+    "bytes": 20247,
+    "url": "https://raw.githubusercontent.com/ziguishian/xhs-visual-director-skill/main/skill/SKILL.md"
+  },
+  {
+    "name": "ops",
+    "sha256": "2c1a1097ec19866554b781274a905162158108e13253eed39b57abf942808cc1",
+    "bytes": 9369,
+    "url": "https://raw.githubusercontent.com/Xiangyu-CAS/xiaohongshu-ops-skill/main/SKILL.md"
+  }
+]

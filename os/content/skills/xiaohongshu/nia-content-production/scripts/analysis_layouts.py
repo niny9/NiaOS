@@ -103,6 +103,7 @@ def validate_page(p):
 def _validate_evidence_graph(p, source_ids):
     if 'nodes' not in p or 'edges' not in p:
         raise ValueError("evidence-graph needs nodes and edges")
+    if p.get('graph_shape','grid') not in ('grid','fan-in'):raise ValueError('unknown graph_shape')
     nodes = p['nodes']
     if not isinstance(nodes, list) or not 3 <= len(nodes) <= 6:
         raise ValueError("nodes must be 3-6 items")
@@ -274,7 +275,8 @@ def _embed_image(path, input_dir):
 
 def _render_evidence_graph(p, input_dir):
     encoded=html.escape(json.dumps(p["edges"],ensure_ascii=False),quote=True)
-    parts = ['<div class="argument-graph" data-edges="'+encoded+'"><svg aria-hidden="true"></svg>']
+    shape=' fan-in' if p.get('graph_shape')=='fan-in' else ''
+    parts = ['<div class="argument-graph'+shape+'" data-edges="'+encoded+'"><svg aria-hidden="true"></svg>']
     for i, n in enumerate(p['nodes'], 1):
         hyp = ' hypothesis' if any(e['type'] == 'hypothesis' and e['to'] == n['id'] for e in p['edges']) else ''
         parts.append(f'<div class="node-card{hyp}" data-node-id="{html.escape(n["id"])}">')
@@ -400,4 +402,10 @@ STYLE += """
 .analysis-page .sources{margin:4px 0}.analysis-page .note{margin-top:8px}
 .analysis-page table{margin:14px 0}.analysis-page table td,.analysis-page table th{padding:13px 12px}
 .analysis-page .dependencies{margin:10px 0}.analysis-page .dep-item{font-size:23px;padding:8px;margin:5px 0}
+"""
+
+STYLE += """
+.argument-graph.fan-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:105px 22px}
+.argument-graph.fan-in .node-card:last-child{grid-column:1/-1}
+.argument-graph.fan-in .node-header{font-size:29px}
 """
