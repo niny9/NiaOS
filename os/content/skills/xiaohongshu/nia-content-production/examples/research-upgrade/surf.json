@@ -1,0 +1,111 @@
+{
+  "series": "surf",
+  "phase": "template",
+  "story": {
+    "audience": "对 AI 内容有具体任务的读者",
+    "thesis": "判断：热度能提示选题需求；端到端可用性，要看独立的实际任务记录。",
+    "promise": "百万浏览，能证明\n工具链有效吗？",
+    "evidence_basis": "原文对读、时点快照与本轮可追溯产物"
+  },
+  "pages": [
+    {
+      "layout": "evidence-graph",
+      "title": "百万浏览，能证明\n工具链有效吗？",
+      "answer": "判断：热度能提示选题需求；端到端可用性，要看独立的实际任务记录。",
+      "evidence_label": "结构验版 · 非正式发布稿",
+      "page_contract": {
+        "question": "百万浏览，能证明\n工具链有效吗？",
+        "takeaway": "判断：热度能提示选题需求；端到端可用性，要看独立的实际任务记录。",
+        "new_information": "原文范围、判断边界和本轮实作；不把旧帖包装为热点"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "label": "五一同学 · 2026-11-21 工具链帖",
+          "url": "https://x.com/wuyi_ai/status/2123979715115421988"
+        },
+        {
+          "id": "S2",
+          "label": "周小鸟开窍 · 2026-04-01 长文",
+          "url": "https://x.com/xiaoniaoziming/status/2039231425728418224"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "N1",
+          "label": "原文列出 5 类工具",
+          "detail": "原文覆盖发现、分析、视觉规划、卡片和发布；是工具入口线索。",
+          "status": "fact",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "id": "N2",
+          "label": "128.49 万是浏览量",
+          "detail": "快照为 5,854 赞、12,866 收藏；不能写成百万赞。",
+          "status": "fact",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "id": "N3",
+          "label": "能判断：值得研究",
+          "detail": "可从工具入口和内容方法提出任务假设。",
+          "status": "inference",
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "reasoning": "有原文与互动记录，缺统一测试。"
+        },
+        {
+          "id": "N4",
+          "label": "待补：可靠性与净节时",
+          "detail": "同任务输入、失败、核验、返工与成本；尚无可比基线。",
+          "status": "unknown",
+          "source_ids": []
+        }
+      ],
+      "edges": [
+        {
+          "from": "N1",
+          "to": "N3",
+          "type": "supports",
+          "label": "提供研究入口",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "from": "N2",
+          "to": "N4",
+          "type": "constrains",
+          "label": "热度不证明效果",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "from": "N1",
+          "to": "N4",
+          "type": "hypothesis",
+          "label": "需要实际复现",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "ip": {
+        "variant": "A",
+        "image": "../../assets/ip/cat-a.png",
+        "role": "question",
+        "target": "N4",
+        "says": "先问：失败和返工算进去，真的更省时间吗？"
+      },
+      "note": "快照：2026-12-03 / FxTwitter，原文经 Jina 对读。作者资历与收益自述未核验。旧帖仅供分析验版。"
+    }
+  ],
+  "research_bundle": "research-bundle.json"
+}

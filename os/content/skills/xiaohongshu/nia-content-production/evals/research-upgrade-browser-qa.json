@@ -1,0 +1,63 @@
+{
+  "surf": {
+    "technical_status": "PASS",
+    "responsive_widths": [
+      270,
+      320,
+      375,
+      414,
+      768,
+      1280,
+      1440,
+      1920
+    ],
+    "canvas": {
+      "width": 1080,
+      "height": 1440
+    },
+    "html_sha256": "aa8be1338f680db33a56dfb38fd30d92af16b80268d027b716f7f3c94b23863e",
+    "image_sha256": "b8347171e4290f4fa8a22b8b013a898814cf67b3ab8274811cf492f2eec80fd6",
+    "editorial_approval": "UNVERIFIED"
+  },
+  "explain": {
+    "technical_status": "PASS",
+    "responsive_widths": [
+      270,
+      320,
+      375,
+      414,
+      768,
+      1280,
+      1440,
+      1920
+    ],
+    "canvas": {
+      "width": 1080,
+      "height": 1440
+    },
+    "html_sha256": "d4daa802fc2a2a0850558f41fbad7f6be369ad7ea1069856f94fabd01d874e34",
+    "image_sha256": "487f758622ce367ad51821ce7878c4d335e3fcc39c9422945801e239eec8f7aa",
+    "editorial_approval": "UNVERIFIED"
+  },
+  "build": {
+    "technical_status": "PASS",
+    "responsive_widths": [
+      270,
+      320,
+      375,
+      414,
+      768,
+      1280,
+      1440,
+      1920
+    ],
+    "canvas": {
+      "width": 1080,
+      "height": 1440
+    },
+    "html_sha256": "b9bd5eeedaeca545562e3dc220e727d4527351a38202b237a141a3ee069d4a95",
+    "image_sha256": "e1f1fde7ff1ddbf949020e13e6d4cea1b1114a54e2bc37bd6041db7626b3fe7a",
+    "editorial_approval": "UNVERIFIED"
+  },
+  "limits": "Internal one-page specimens; not a complete publication; technical checks do not prove truth, analytical depth or business effects."
+}

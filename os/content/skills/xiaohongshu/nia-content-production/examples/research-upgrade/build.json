@@ -1,0 +1,122 @@
+{
+  "series": "build",
+  "phase": "in_progress",
+  "story": {
+    "audience": "对 AI 内容有具体任务的读者",
+    "thesis": "把判断、生成和核验分开记录；代码能跑，不等于内容有深度，也不等于账号增长。",
+    "promise": "这次升级，\n人和 AI 各做了什么？",
+    "evidence_basis": "原文对读、时点快照与本轮可追溯产物"
+  },
+  "pages": [
+    {
+      "layout": "research-swimlane",
+      "title": "人和 AI 各做了什么？",
+      "answer": "有代码与调用回执；作者采纳、净节时和增长待验证。",
+      "evidence_label": "结构验版 · 非正式发布稿",
+      "page_contract": {
+        "question": "这次升级，\n人和 AI 各做了什么？",
+        "takeaway": "把判断、生成和核验分开记录；代码能跑，不等于内容有深度，也不等于账号增长。",
+        "new_information": "原文范围、判断边界和本轮实作；不把旧帖包装为热点"
+      },
+      "sources": [
+        {
+          "id": "R",
+          "label": "本轮执行与核验记录",
+          "url": "https://github.com/niny9/NiaOS/blob/main/os/content/workflows/research-upgrade-2026-12-03.md"
+        }
+      ],
+      "stages": [
+        "输入与判断",
+        "实现与待验"
+      ],
+      "lanes": [
+        {
+          "id": "L1",
+          "actor": "Nia",
+          "cells": [
+            {
+              "action": "提出页面浅、逻辑线性",
+              "artifact": "保留 A、B 两种猫型",
+              "status": "done",
+              "source_ids": [
+                "R"
+              ]
+            },
+            {
+              "action": "判断新版是否值得采用",
+              "artifact": "作者试读反馈待获得",
+              "status": "planned",
+              "source_ids": [
+                "R"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "actor": "Fable 5.2",
+          "cells": [
+            {
+              "action": "接收任务与交接字段",
+              "artifact": "本轮4次调用回执",
+              "status": "done",
+              "source_ids": [
+                "R"
+              ]
+            },
+            {
+              "action": "生成检查器、图示与规范",
+              "artifact": "模型费 $0.5334",
+              "status": "done",
+              "source_ids": [
+                "R"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "actor": "本地核验",
+          "cells": [
+            {
+              "action": "原文对读，区分快照与自述",
+              "artifact": "两帖来源记录",
+              "status": "done",
+              "source_ids": [
+                "R"
+              ]
+            },
+            {
+              "action": "修正并运行代码、渲染",
+              "artifact": "传播与净节时尚未知",
+              "status": "unknown",
+              "source_ids": [
+                "R"
+              ]
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "L1/0",
+          "to": "L2/1",
+          "label": "作者定义问题，模型实现；采用由作者判断。"
+        },
+        {
+          "from": "L2/1",
+          "to": "L3/1",
+          "label": "生成后实际运行；业务效果继续保留未知。"
+        }
+      ],
+      "ip": {
+        "variant": "A",
+        "image": "../../assets/ip/cat-a.png",
+        "role": "reviewer",
+        "target": "L1",
+        "says": "这里还没结束：真正采用与使用反馈，要等 Nia 判断。"
+      },
+      "note": "本轮模型费用仅含4次 Fable 调用；图片生成成本未知。人工净耗时与业务收益没有可比记录。"
+    }
+  ]
+}

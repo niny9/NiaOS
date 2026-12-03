@@ -19,13 +19,19 @@ metadata:
 
 ## 制作前先确定小红书发布物
 
-新 Idea 先读取 [编辑决策规则](references/editorial-policy.md)，交付栏目与媒介选择理由、读者承诺、证据状态、页数/时长、逐页/逐秒职责、标题正文、封面承诺、主指标公式与基线，再制作 HTML。`route` 返回 `publication_plan` 和 `editorial_preflight` 供编辑执行；路由器不自动证明这些条件通过。图文、真人讲解视频、过程记录各有内容结构；不默认同题三发。当前 Personal Agent 案例见 [内容制作规格](examples/personal-agent/personal-agent-case.md)。
+新 Idea 先读取 [编辑决策规则](references/editorial-policy.md)，交付栏目与媒介选择理由、读者承诺、证据状态、页数/时长、逐页/逐秒职责、标题正文、封面承诺、主指标公式与基线，再制作 HTML。`route` 返回 `publication_plan` 和 `editorial_preflight` 供编辑执行；路由器不自动证明这些条件通过。图文、真人讲解视频、过程记录各有内容结构；不默认同题三发。历史 Personal Agent 案例见 [内容制作规格](examples/personal-agent/personal-agent-case.md)。
 
 已有 HTML 或成片继续现有阶段，发现缺少契约时标记待核实，不无条件重新开题。张数和时长是起始规格；以承诺与真实材料调整。速报不要求露脸。
 
 ## 页面逻辑先于模板
 
-新的图文或拆页返修先读 [页面逻辑](references/page-logic.md)。用既有材料固定受众、主判断和承诺，每页明确回答什么、提供什么新信息，再选择证据地图/任务流程/条件建议/交付对照等结构。通用注意事项不得挤掉主题事实和同一任务的具体例子。选题不适合某栏时不硬凑对应页数。新版Personal Agent输入见 [story-spec.json](examples/personal-agent/story-spec.json)。
+新的图文或拆页返修先读 [页面逻辑](references/page-logic.md)。用既有材料固定受众、主判断和承诺，每页明确回答什么、提供什么新信息，再选择证据地图/任务流程/条件建议/交付对照等结构。通用注意事项不得挤掉主题事实和同一任务的具体例子。选题不适合某栏时不硬凑对应页数。历史 Personal Agent 输入见 [story-spec.json](examples/personal-agent/story-spec.json)。
+
+## 研究交接、分析图与 IP
+
+新的快报与拆 AI 研究调用 `market-os-decision-research`，先读 [Market 研究交接](references/market-research-handoff.md)，以同一份 research-bundle.json 把来源、论点、数值口径、反证和关系交给编辑；`research-check --input 文件` 调用 Market 的共享检查器。Build 优先本人过程证据，涉及外部能力判断时使用同一交接。检查器 PASS 只说明结构可读，不表示论点属实或内容可发布。
+
+返修信息密度与整体表述时读 [分析与编辑](references/analysis-editorial.md)，再选 `evidence-graph` / `comparison-matrix` / `research-swimlane`。快报最多5页含封面，其他栏目按承诺；不把旧帖当新事件。猫型 A、B 均保留，按 [IP 使用](references/ip-usage.md) 指向实际节点、矩阵行或泳道；HTML 承载可编辑的论点、关系、来源和注释，生成猫图不作为实验证据。
 
 ## 模块选择与先后
 

@@ -2,7 +2,7 @@
   "series_profiles": {
     "surf": {
       "name": "AI冲浪速报",
-      "duration_range": "图文4张起；视频30-45s可选",
+      "duration_range": "图文按论证需要2–5张，含封面；视频30–45s可选",
       "production_profile": {
         "narration": "图文默认无口播；视频可本人配音，不要求露脸",
         "visual_primary": [
@@ -11,8 +11,8 @@
           "动态字幕"
         ],
         "html_policy": "由发布媒介决定图文画面/视频插片；档案须显式请求",
-        "shooting_style": "4张图文为起始规格；动态事件可短视频",
-        "evidence_tier": "官方消息与产品原图",
+        "shooting_style": "5页以内；事件→证据关系→机制或替代解释→条件影响，按主题选择页职责",
+        "evidence_tier": "按论点选择官方新闻、论文、数据、独立实测与相关专家；标明来源和局限",
         "visual_style": "冷白灰黑快讯板式，冷粉新闻标记，短句与真实官方图"
       },
       "shared_stages": [
@@ -68,13 +68,14 @@
       "publication_plan": {
         "entry_condition": "已核验的新事件及发布时间，能解释对读者任务的影响；旧资料盘点不算热点",
         "default_medium": "image_post",
-        "image_count": 4,
+        "image_count": null,
         "image_canvas": "1080x1440",
         "face": "不要求露脸",
         "alternative": "30–45秒配音新闻视频；只在动态操作本身是新闻时选择",
-        "html_role": "图文为4个独立静态画面；视频按需1个短插片，不能把网页版交互当平台功能",
+        "html_role": "最多5个独立静态发布画面，含封面；优先证据关系图/可比矩阵，视频按需插片",
         "primary_metric": "有效曝光口径一致时的笔记阅读数/曝光数；无曝光字段则null",
-        "guardrail": "每千阅读新增关注和有具体任务的评论；不以点击掩盖无后续收益"
+        "guardrail": "每千阅读新增关注和有具体任务的评论；不以点击掩盖无后续收益",
+        "image_count_max": 5
       },
       "image_stage_sequence": [
         "intake",
@@ -103,8 +104,14 @@
       "page_logic": {
         "policy": "references/page-logic.md",
         "require_topic_specific_example": true,
-        "selection": "变化-证据-具体影响-行动；无事件不激活",
-        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
+        "selection": "变化为何重要、什么证据支持、还有何解释、对谁在何条件下改变行动；最多5页",
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架",
+        "analysis_policy": "references/analysis-editorial.md",
+        "ip_policy": "references/ip-usage.md",
+        "diagram_options": [
+          "evidence-graph",
+          "comparison-matrix"
+        ]
       }
     },
     "explain": {
@@ -183,7 +190,7 @@
           150
         ],
         "face": "开场和关键判断露脸；证据段使用真实屏幕",
-        "alternative": "选型/对照/清单的保存需求优先时改6张1080x1440图文，本次Personal Agent选此方案",
+        "alternative": "选型、对照、清单的保存需求优先时使用图文，按承诺与实际证据决定张数；不固定复用历史选题。",
         "html_role": "视频起始规格3段解释插片；图文6个独立静态画面，按内容调整；不得照搬视频截图",
         "primary_metric": "图文收藏数/阅读数；视频平均观看时长/视频时长，两者不可混比",
         "guardrail": "每千阅读/播放新增关注；评论是否能复述任务与边界"
@@ -216,7 +223,14 @@
         "policy": "references/page-logic.md",
         "require_topic_specific_example": true,
         "selection": "产品事实或机制-同一任务-条件建议-反例-可用工具；页数按承诺",
-        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架",
+        "analysis_policy": "references/analysis-editorial.md",
+        "ip_policy": "references/ip-usage.md",
+        "diagram_options": [
+          "comparison-matrix",
+          "evidence-graph",
+          "research-swimlane"
+        ]
       }
     },
     "build": {
@@ -326,7 +340,13 @@
         "policy": "references/page-logic.md",
         "require_topic_specific_example": true,
         "selection": "本人原判断-实际行动-修正-观察；缺过程不伪造结果",
-        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架"
+        "layout_selection": "按每页阅读任务选组件，不按栏目套统一正文骨架",
+        "analysis_policy": "references/analysis-editorial.md",
+        "ip_policy": "references/ip-usage.md",
+        "diagram_options": [
+          "research-swimlane",
+          "contrast"
+        ]
       }
     }
   },

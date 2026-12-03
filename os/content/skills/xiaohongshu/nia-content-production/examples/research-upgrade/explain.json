@@ -1,0 +1,125 @@
+{
+  "series": "explain",
+  "phase": "template",
+  "story": {
+    "audience": "对 AI 内容有具体任务的读者",
+    "thesis": "栏目改变读者问题、证据主角和内容承诺。品牌一致，正文结构随任务改变。",
+    "promise": "同一条工具链信息，\n三个栏目怎么分？",
+    "evidence_basis": "原文对读、时点快照与本轮可追溯产物"
+  },
+  "pages": [
+    {
+      "layout": "comparison-matrix",
+      "title": "同一素材，三个栏目怎么分？",
+      "answer": "栏目改变读者问题、证据主角和内容承诺。品牌一致，正文结构随任务改变。",
+      "evidence_label": "结构验版 · 非正式发布稿",
+      "page_contract": {
+        "question": "同一条工具链信息，\n三个栏目怎么分？",
+        "takeaway": "栏目改变读者问题、证据主角和内容承诺。品牌一致，正文结构随任务改变。",
+        "new_information": "原文范围、判断边界和本轮实作；不把旧帖包装为热点"
+      },
+      "sources": [
+        {
+          "id": "P",
+          "label": "按读者任务选择栏目 · 编辑规范",
+          "url": "https://github.com/niny9/NiaOS/blob/main/os/content/skills/xiaohongshu/nia-content-production/references/analysis-editorial.md"
+        },
+        {
+          "id": "S1",
+          "label": "五一同学 · 2026-11-21 工具链帖",
+          "url": "https://x.com/wuyi_ai/status/2123979715115421988"
+        }
+      ],
+      "columns": [
+        "AI 冲浪速报",
+        "文科生拆 AI",
+        "Build in Public"
+      ],
+      "rows": [
+        {
+          "id": "M1",
+          "criterion": "进入条件",
+          "cells": [
+            {
+              "text": "有可核验的新事件；旧帖盘点不进入快报。",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "读者想知道：哪一步需要什么能力？",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "我确实用它做了一次任务，有原始记录。",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "同一素材可能只适合一个栏目，不为凑矩阵而三发。"
+        },
+        {
+          "id": "M2",
+          "criterion": "画面主角",
+          "cells": [
+            {
+              "text": "变化→证据→替代解释，最多5页含封面。",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "同任务对照、机制关系、失效条件。",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "人与 AI 分工泳道、原始产物、修改前后。",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "标题承诺分别是“与你何干”“如何判断”“我做出了什么”。"
+        },
+        {
+          "id": "M3",
+          "criterion": "效果怎么验",
+          "cells": [
+            {
+              "text": "阅读/曝光；每千阅读关注作约束。",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "图文看收藏/阅读；视频看观看比例。",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "有归因时看每千播放关注与真实使用反馈。",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "缺字段填未知；同媒介、同口径、同窗口再比较。"
+        }
+      ],
+      "ip": {
+        "variant": "B",
+        "image": "../../assets/ip/cat-b.png",
+        "role": "guide",
+        "target": "M1",
+        "says": "先看进入条件：这份旧帖资料，更适合拆解或实操。"
+      },
+      "note": "这是内容方案对照，效果尚未验证。解释视频与过程视频可露脸，速报无需强制出镜。"
+    }
+  ]
+}

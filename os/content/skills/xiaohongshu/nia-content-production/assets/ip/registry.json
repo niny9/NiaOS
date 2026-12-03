@@ -1,0 +1,14 @@
+{
+  "selected": [
+    "A",
+    "B"
+  ],
+  "source": "user-selected cat board; generated transparent derivatives 2026-12-03",
+  "provenance": "generated; Context, never experiment Evidence",
+  "permanent_roles": null,
+  "assets": {
+    "A": "cat-a.png",
+    "B": "cat-b.png"
+  },
+  "rights": "user-directed generated design; no trademark clearance asserted"
+}

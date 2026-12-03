@@ -5,6 +5,7 @@ Unified CLI for research, editorial, media routing, release validation.
 """
 
 import argparse
+import importlib.util
 import json
 import sys
 import math
@@ -518,7 +519,7 @@ class DependencyInventory:
     def report(self) -> List[Dict[str, str]]:
         """Generate dependency inventory."""
         skills = [
-            "nia-xhs-topic-gate", "nia-xhs-interactive-html", "nia-xhs-cover",
+            "nia-xhs-topic-gate", "nia-xhs-interactive-html", "nia-xhs-cover", "market-os-decision-research",
             "content-os-video-edit", "huashu-design",
             "frontend-slides", "guizang-ppt-skill",
             "taste-skill", "humanizer-zh", "shuorenhua", "humanizer", "stop-slop", "answer-me-with-html", "frontend-design",
@@ -614,6 +615,7 @@ def cmd_route(args):
         required_skills.append("nia-xhs-cover")
     elif args.input_kind == "topic":
         required_skills.append("nia-xhs-topic-gate")
+        if args.series in ("surf","explain"):required_skills.append("market-os-decision-research")
     elif args.input_kind == "script":
         required_skills.append("nia-xhs-interactive-html" if medium == "image" else "content-os-video-edit")
     elif args.input_kind == "html":
@@ -639,6 +641,7 @@ def cmd_route(args):
         "html_presentation": ({"format": "栏目专属封面", "canvas": profile["cover_profile"]["canvas"], "structure": profile["cover_profile"]["layout"], "role": "cover"} if args.input_kind == "cover" else html_profiles[args.series]["archive" if getattr(args, "html_role", "publication") == "archive" else medium]),
         "cover_profile": profile["cover_profile"],
         "page_logic": profile.get("page_logic"),
+        "research_handoff": {"provider":"market-os-decision-research", "required_for_new_research":args.series in ("surf","explain"),"bundle_schema":"1.0","command":"research-check --input research-bundle.json", "status":"not_executed_by_route", "build_policy":"project artifacts first; external market claims use same research bundle"},
         "series": profile["name"],
         "series_code": args.series,
         "next_operation": next_op,
@@ -681,6 +684,34 @@ def cmd_dependency_inventory(args):
     report = inventory.report()
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0
+
+
+def market_provider_path():
+    info=DependencyInventory().discover_skill('market-os-decision-research')
+    if info['discovered']=='yes':
+        path=Path(info['path'])/'scripts/content_handoff.py'
+        if path.is_file():return path
+    for parent in Path(__file__).resolve().parents:
+        path=parent/'os/market/content-research/content_handoff.py'
+        if path.is_file():return path
+    raise FileNotFoundError('Market research handoff provider is not installed')
+
+def check_research_file(path):
+    provider=market_provider_path()
+    spec=importlib.util.spec_from_file_location('market_content_handoff',provider)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    bundle=json.loads(Path(path).expanduser().read_text())
+    result=module.validate_bundle(bundle);result['provider_path']=str(provider)
+    return bundle,result
+
+def cmd_research_check(args):
+    try:
+        bundle,result=check_research_file(args.input)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 0 if result['status']=='PASS' else 1
+    except (OSError,ValueError,ImportError) as exc:
+        print(json.dumps({'status':'FAIL','errors':[str(exc)],'publication_ready':False},ensure_ascii=False))
+        return 1
 
 
 def cmd_evidence_check(args):
@@ -755,6 +786,19 @@ def cmd_release_check(args):
             overall_pass = (evidence_result["status"] == "PASS" and
                           release_result["status"] == "PASS")
 
+        if manifest.get('research_bundle') or manifest.get('research_schema_version') == '1.0':
+            reference=manifest.get('research_bundle')
+            if not isinstance(reference,str) or not reference.strip():
+                research_result={'status':'FAIL','errors':['research_bundle required for schema 1.0']}
+            else:
+                try:
+                    bundle,research_result=check_research_file(resolve_path(reference,manifest_path.parent))
+                    if manifest.get('series') and bundle.get('series')!=manifest['series']:
+                        research_result={'status':'FAIL','errors':['research bundle series mismatch']}
+                except (OSError,ValueError,ImportError) as exc:
+                    research_result={'status':'FAIL','errors':[str(exc)]}
+            combined['research_bundle']=research_result
+            overall_pass=overall_pass and research_result['status']=='PASS'
         combined["overall_status"] = "PASS" if overall_pass else "FAIL"
         # Review approval is only one component; expose one unambiguous
         # publication decision after evidence/timeline checks are combined.
@@ -786,6 +830,9 @@ def main():
     dep_parser = subparsers.add_parser("dependency-inventory")
     dep_parser.add_argument("--json", action="store_true", help="JSON is the default output")
 
+    research_parser = subparsers.add_parser("research-check")
+    research_parser.add_argument("--input", required=True)
+
     ev_parser = subparsers.add_parser("evidence-check")
     ev_parser.add_argument("--manifest", required=True)
 
@@ -801,6 +848,7 @@ def main():
         "route": cmd_route,
         "dependency-inventory": cmd_dependency_inventory,
         "evidence-check": cmd_evidence_check,
+        "research-check": cmd_research_check,
         "edit-plan-check": cmd_edit_plan_check,
         "release-check": cmd_release_check,
     }

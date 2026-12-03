@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-03",
+  "scope": "this upgrade only",
+  "receipts": [
+    {
+      "job": "market-content-contract",
+      "provider_host": "cc-vibe.com",
+      "requested_model": "claude-fable-5-2",
+      "reported_models": [
+        "claude-fable-5-2"
+      ],
+      "returncode": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.0672252,
+      "duration_seconds": 38.01,
+      "prompt_sha256": "34603b112be6c02e58f64a8ce0083697dd607d3dc4ebc83b3e0cfeccde8a2abb",
+      "model_usage": {
+        "claude-fable-5-2": {
+          "inputTokens": 216,
+          "outputTokens": 4174,
+          "cacheReadInputTokens": 174,
+          "cacheCreationInputTokens": 1044,
+          "webSearchRequests": 0,
+          "costUSD": 0.0672252,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "tools_enabled": false
+    },
+    {
+      "job": "market-content-contract-v2",
+      "provider_host": "cc-vibe.com",
+      "requested_model": "claude-fable-5-2",
+      "reported_models": [
+        "claude-fable-5-2"
+      ],
+      "returncode": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2030427,
+      "duration_seconds": 96.44,
+      "prompt_sha256": "a16d014185a79afdd820284931371d23bae6b29fb65eb4cb2d2bf7d954491d89",
+      "model_usage": {
+        "claude-fable-5-2": {
+          "inputTokens": 216,
+          "outputTokens": 12332,
+          "cacheReadInputTokens": 174,
+          "cacheCreationInputTokens": 4630,
+          "webSearchRequests": 0,
+          "costUSD": 0.2030427,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "tools_enabled": false
+    },
+    {
+      "job": "analysis-layouts",
+      "provider_host": "cc-vibe.com",
+      "requested_model": "claude-fable-5-2",
+      "reported_models": [
+        "claude-fable-5-2"
+      ],
+      "returncode": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2175327,
+      "duration_seconds": 111.35,
+      "prompt_sha256": "98b4617bfdc20e516e00efdcf44e19d6cc917a2bc7bdba3a2f8da89018efce0d",
+      "model_usage": {
+        "claude-fable-5-2": {
+          "inputTokens": 216,
+          "outputTokens": 14209,
+          "cacheReadInputTokens": 174,
+          "cacheCreationInputTokens": 986,
+          "webSearchRequests": 0,
+          "costUSD": 0.2175327,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "tools_enabled": false
+    },
+    {
+      "job": "research-editorial-upgrade",
+      "provider_host": "cc-vibe.com",
+      "requested_model": "claude-fable-5-2",
+      "reported_models": [
+        "claude-fable-5-2"
+      ],
+      "returncode": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.04556145,
+      "duration_seconds": 38.85,
+      "prompt_sha256": "7a9e2352e11c86ff8c7e316816c98afd97e22c38e5677c2c976b3ea1af2387d3",
+      "model_usage": {
+        "claude-fable-5-2": {
+          "inputTokens": 216,
+          "outputTokens": 2707,
+          "cacheReadInputTokens": 174,
+          "cacheCreationInputTokens": 1135,
+          "webSearchRequests": 0,
+          "costUSD": 0.04556145,
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "tools_enabled": false
+    }
+  ],
+  "total_fable_usd": 0.53336205,
+  "image_generation_cost": null,
+  "local_review": "Generated code and wording reviewed and corrected before integration; Fable tools disabled.",
+  "integrated_artifact_sha256": {
+    "os/market/content-research/content_handoff.py": "385c23d38f2dd0f74a13f8acd6482cddf5f5be82d1be373570580d5228a63e33",
+    "os/content/skills/xiaohongshu/nia-content-production/scripts/analysis_layouts.py": "1715642d2f8a919d292dc630f5f902e4206dd2e06454d10bbacfef92113a6b0c",
+    "os/content/skills/xiaohongshu/nia-content-production/references/analysis-editorial.md": "33cc70124f7f9e7ba126449b0f3878276422e6fa379002535933a60c92b5bb11"
+  }
+}

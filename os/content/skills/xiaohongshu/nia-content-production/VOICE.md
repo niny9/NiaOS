@@ -87,3 +87,8 @@ Only use first-person result titles ("I tested...", "I saved 80%...") after comp
 Before experiment: use question or plan tone.
 
 Cannot pre-write unverified conclusions.
+
+
+## 分析内容的表述修订
+
+返修信息深度或三栏目表达时读取 [分析与编辑](references/analysis-editorial.md)。先把“谁在什么条件下发生何种变化”写具体，再核对每个数字、归因和限定词。避免“全面提升”“重塑工作流”等无可核验对象的判断。事实、作者推断、引用观点和未完成计划分开；新文字不得扩大证据支持范围。

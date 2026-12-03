@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 import publication_layouts as layouts
+import analysis_layouts as analysis
 
 NAMES={'surf':'AI 冲浪速报','explain':'文科生拆 AI','build':'Build in Public'}
 PHASE={'template':'版式样张','planned':'计划','in_progress':'进行中','result':'结果'}
@@ -17,6 +18,9 @@ def validate(data):
     if not isinstance(data,dict) or data.get('series') not in NAMES or data.get('phase') not in PHASE:raise ValueError('series/phase invalid')
     pages=data.get('pages')
     if not isinstance(pages,list) or not pages:raise ValueError('pages must be nonempty array')
+    external=data.get('external_cover_pages',0)
+    if type(external) is not int or external not in (0,1):raise ValueError('external_cover_pages must be 0 or 1')
+    if data['series']=='surf' and len(pages)+external>5:raise ValueError('surf supports at most 5 pages including cover')
     if any(p.get('layout') for p in pages if isinstance(p,dict)):
         story=data.get('story')
         if not isinstance(story,dict) or any(not isinstance(story.get(k),str) or not story[k].strip() for k in ('audience','thesis','promise','evidence_basis')):
@@ -29,14 +33,15 @@ def validate(data):
         if len(p.get('text',''))>240:raise ValueError('body too long; split page')
         items=p.get('items',[]);rows=p.get('rows',[])
         if not isinstance(items,list) or len(items)>6 or any(not isinstance(x,str) or len(x)>90 for x in items):raise ValueError('items must be up to 6 short strings')
-        if not isinstance(rows,list) or len(rows)>4 or any(not isinstance(r,list) or not 1<=len(r)<=3 or any(not isinstance(c,str) or len(c)>70 for c in r) for r in rows):raise ValueError('table limited to 4 rows / 3 columns; split dense tables')
+        if p.get('layout') not in analysis.LAYOUTS and (not isinstance(rows,list) or len(rows)>4 or any(not isinstance(r,list) or not 1<=len(r)<=3 or any(not isinstance(c,str) or len(c)>70 for c in r) for r in rows)):raise ValueError('table limited to 4 rows / 3 columns; split dense tables')
         for k in ('title','text','items','rows','source_label','image_alt'):
             if any(x in str(p.get(k,'')).lower() for x in ('niaos','nia content os')):raise ValueError('private name in publication text')
         for item in p.get('sources',[]):
             if not isinstance(item,dict) or not isinstance(item.get('label'),str) or not isinstance(item.get('url'),str):raise ValueError('sources require label and URL')
             u=urlsplit(item['url'])
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('invalid source URL')
-        if p.get('layout'):layouts.validate_layout(p)
+        if p.get('layout') in analysis.LAYOUTS:analysis.validate_page(p)
+        elif p.get('layout'):layouts.validate_layout(p)
         if p.get('source_url'):
             u=urlsplit(p['source_url'])
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or any(c.isspace() for c in p['source_url']):raise ValueError('source requires credential-free HTTP(S) URL')
@@ -53,11 +58,35 @@ img{max-width:100%;height:420px;object-fit:contain;display:block}ol{padding-left
 a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:4px}body.export .wrapper{width:1080px;margin:0}body.export .publication-page{transform:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 '''
 SCRIPT='''
+function drawArgumentGraphs(){
+ const ns='http://www.w3.org/2000/svg';
+ document.querySelectorAll('.argument-graph').forEach((g,gi)=>{
+  const svg=g.querySelector('svg'), W=g.offsetWidth,H=g.offsetHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.replaceChildren();
+  const add=(tag,attrs,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el};
+  const defs=add('defs',{}),marker=add('marker',{id:'tip'+gi,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs);add('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#53565B'},marker);
+  const nodes=Object.fromEntries([...g.querySelectorAll('[data-node-id]')].map(n=>[n.dataset.nodeId,n]));
+  JSON.parse(g.dataset.edges).forEach((e,ei)=>{
+   const a=nodes[e.from],b=nodes[e.to];if(!a||!b)return;
+   let x1=a.offsetLeft+a.offsetWidth/2,y1=a.offsetTop+a.offsetHeight,x2=b.offsetLeft+b.offsetWidth/2,y2=b.offsetTop;
+   if(a.offsetTop===b.offsetTop){const right=b.offsetLeft>a.offsetLeft;x1=a.offsetLeft+(right?a.offsetWidth:0);x2=b.offsetLeft+(right?0:b.offsetWidth);y1=a.offsetTop+a.offsetHeight/2;y2=b.offsetTop+b.offsetHeight/2;}
+   else if(b.offsetTop<a.offsetTop){y1=a.offsetTop;y2=b.offsetTop+b.offsetHeight;}
+   const path=add('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:'#53565B','stroke-width':2,fill:'none','marker-end':`url(#tip${gi})`});
+   if(e.type==='hypothesis')path.setAttribute('stroke-dasharray','7 6');
+   const types={supports:'支持',contradicts:'反证',enables:'促成',constrains:'限制',sequence:'先后',hypothesis:'假设',causes:'因果'};
+   const text=add('text',{x:(x1+x2)/2,y:(y1+y2)/2-8,'text-anchor':'middle',class:'graph-label'});text.textContent=types[e.type]+' · '+e.source_ids.join('/');const second=add('tspan',{x:(x1+x2)/2,dy:25},text);second.textContent=e.label;
+  });
+ });
+ document.querySelectorAll('[data-ip-target]').forEach(c=>{const article=c.closest('article');const node=[...article.querySelectorAll('[data-node-id]')].find(n=>n.dataset.nodeId===c.dataset.ipTarget);if(node)node.setAttribute('data-ip-highlight','true');});
+}
+window.addEventListener('load',drawArgumentGraphs);document.fonts.ready.then(drawArgumentGraphs);
+
 if(new URLSearchParams(location.search).get('export')==='1')document.body.classList.add('export');
 else{document.querySelectorAll('.wrapper').forEach(w=>{const p=w.firstElementChild;const fit=()=>{const s=Math.min(1,w.clientWidth/1080);p.style.transform='scale('+s+')';w.style.height=(1440*s)+'px'};new ResizeObserver(fit).observe(w);fit()})}
 '''
 
 def page_html(p,index,series,phase,input_dir):
+    if p.get('layout') in analysis.LAYOUTS:
+        return analysis.render_page(p,index,series,phase,input_dir)
     if p.get('layout'):
         return layouts.render_layout(p,index,series,phase,input_dir)
     title='<h1>'+e(p['title']).replace('\n','<br>')+'</h1>'
@@ -81,13 +110,18 @@ def page_html(p,index,series,phase,input_dir):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--input',required=True);ap.add_argument('--output',required=True);ap.add_argument('--medium',choices=['image','video'],default='image');args=ap.parse_args()
     src=Path(args.input).resolve();out=Path(args.output).resolve();data=json.loads(src.read_text());validate(data)
-    protected={src}|{(src.parent/p['image']).resolve() for p in data['pages'] if p.get('image')}
+    if data.get('research_bundle'):
+        from control import check_research_file,resolve_path
+        bundle,check=check_research_file(resolve_path(data['research_bundle'],src.parent))
+        if check['status']!='PASS':raise ValueError('research bundle failed: '+str(check['errors']))
+        if bundle['series']!=data['series']:raise ValueError('research bundle series mismatch')
+    protected={src}|({resolve_path(data['research_bundle'],src.parent)} if data.get('research_bundle') else set())|{(src.parent/p['image']).resolve() for p in data['pages'] if p.get('image')}
     if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
     height=1920 if args.medium=='video' else 1440
     pages=''.join(page_html(p,i+1,data['series'],data['phase'],src.parent) for i,p in enumerate(data['pages']))
-    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
+    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE+analysis.STYLE).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
     out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
-    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_supplied_originals','public_release':'unverified'}
+    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
 
 if __name__=='__main__':main()

@@ -7,14 +7,15 @@
           "width": 1080,
           "height": 1440
         },
-        "structure": "第1张封面：新事件变化/日期/来源；第2张官方证据与能力变化；第3张影响范围与应用；第4张边界与行动，起始4张，静态图文，完整可见无需点击",
+        "structure": "含封面最多5页。按主题展示事件变化、逐条证据、机制与替代解释、条件化影响；选择证据关系图/可比矩阵，不固定每页模板。",
         "interaction": "静态内容完整可见；浏览器预览不成为小红书交互功能",
         "media": "小红书图文",
         "default": true,
-        "initial_pages": 4,
+        "initial_pages": null,
         "publication_surface": true,
         "role": "快速速报新事件",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "max_pages": 5
       },
       "video": {
         "format": "快讯视频插片",

@@ -13,7 +13,11 @@ ROOT=Path(__file__).resolve().parents[1]
 def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 control=load('visual_control',ROOT/'scripts/control.py')
-cover=load('cover_renderer',ROOT.parent/'nia-xhs-cover/scripts/render_cover.py')
+COVER=ROOT.parent/'nia-xhs-cover'
+if not (COVER/'scripts/render_cover.py').is_file():
+    info=control.DependencyInventory().discover_skill('nia-xhs-cover')
+    COVER=Path(info['path'])
+cover=load('cover_renderer',COVER/'scripts/render_cover.py')
 
 class VisualProduction(unittest.TestCase):
     def route(self,series,medium='image',role='publication',kind='html'):
@@ -49,7 +53,7 @@ class VisualProduction(unittest.TestCase):
             root=Path(tmp)
             for s in ('surf','explain','build'):
                 source=root/(s+'.json');data={'series':s,'phase':'template','title':['示例','用户题'],'pages':[{'title':'用户任务','items':['输入','验收标准']}]};source.write_text(json.dumps(data));before=source.read_bytes()
-                for script,filename in [(ROOT.parent/'nia-xhs-cover/scripts/render_cover.py','cover.html'),(ROOT/'scripts/render_publication.py','publication.html')]:
+                for script,filename in [(COVER/'scripts/render_cover.py','cover.html'),(ROOT/'scripts/render_publication.py','publication.html')]:
                     dest=root/s/script.stem
                     subprocess.run(['python3',str(script),'--input',str(source),'--output',str(dest)],check=True,capture_output=True)
                     output=(dest/filename).read_text();self.assertIn('<!doctype html>',output);self.assertNotIn(str(root),output);self.assertEqual(source.read_bytes(),before)

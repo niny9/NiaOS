@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "series": "surf",
+  "question": "高热度工具链帖能证明端到端可用吗？",
+  "as_of": "2026-12-03",
+  "stage": "research",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://x.com/wuyi_ai/status/2123979715115421988",
+      "kind": "social",
+      "origin_group": "x-post-2123979715115421988",
+      "published_at": "2026-11-21T03:20:00+00:00",
+      "retrieved_at": "2026-12-03T01:41:14.268162+00:00",
+      "limitations": "X 原文经 Jina 对读，热度来自 FxTwitter 镜像，非审计数据；资历与收益未独立核实。",
+      "author": {
+        "name": "@wuyi_ai",
+        "credentials_status": "unknown",
+        "credentials_sources": [],
+        "domain_relevance": "AI工具与内容工作流分享；相关资历未独立核验"
+      },
+      "engagement": {
+        "likes": 840,
+        "views": 46969,
+        "comments": 54,
+        "bookmarks": 1055,
+        "captured_at": "2026-12-03T01:41:14.268162+00:00",
+        "url": "https://api.fxtwitter.com/wuyi_ai/status/2123979715115421988",
+        "provider": "FxTwitter public mirror"
+      }
+    },
+    {
+      "id": "S2",
+      "url": "https://x.com/xiaoniaoziming/status/2039231425728418224",
+      "kind": "social",
+      "origin_group": "x-post-2039231425728418224",
+      "published_at": "2026-04-01T06:40:33+00:00",
+      "retrieved_at": "2026-12-03T01:41:15.329649+00:00",
+      "limitations": "X 原文经 Jina 对读，热度来自 FxTwitter 镜像，非审计数据；资历与收益未独立核实。",
+      "author": {
+        "name": "@xiaoniaoziming",
+        "credentials_status": "self_reported",
+        "credentials_sources": [],
+        "domain_relevance": "作者自述内容变现经验；收益未核验"
+      },
+      "engagement": {
+        "likes": 5854,
+        "views": 1284917,
+        "comments": 96,
+        "bookmarks": 12866,
+        "captured_at": "2026-12-03T01:41:15.329649+00:00",
+        "url": "https://api.fxtwitter.com/xiaoniaoziming/status/2039231425728418224",
+        "provider": "FxTwitter public mirror"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "五一原文列出五类内容工作流工具入口",
+      "kind": "fact",
+      "status": "reported",
+      "source_ids": [
+        "S1"
+      ],
+      "core": true,
+      "limitations": "只证明原文列了这些入口，不证明已安装运行或实际效果。",
+      "counter_search": "not_searched"
+    },
+    {
+      "id": "C2",
+      "text": "周小鸟帖子镜像快照浏览量为1284917，点赞为5854",
+      "kind": "fact",
+      "status": "reported",
+      "source_ids": [
+        "S2"
+      ],
+      "core": true,
+      "limitations": "镜像时点值，可能有延迟；浏览和点赞是不同字段。",
+      "counter_search": "not_searched",
+      "numeric": {
+        "value": 1284917,
+        "unit": "views",
+        "definition": "FxTwitter tweet.views 字段",
+        "denominator": "not_applicable：绝对计数，不是比率",
+        "period": "来源 engagement.captured_at 对应时点",
+        "sample_scope": "单条指定 X 帖子，非账户全量内容"
+      }
+    },
+    {
+      "id": "C3",
+      "text": "可从原文形成工具链任务假设，不能仅据热度判定端到端有效",
+      "kind": "inference",
+      "status": "hypothesis",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "reasoning": "原文入口与互动量缺少同一任务、失败记录、净耗时和成本的可比测量。",
+      "limitations": "未复测这五类外部工具的组合效果。",
+      "counter_search": "not_searched"
+    }
+  ],
+  "relations": [
+    {
+      "from": "C1",
+      "to": "C3",
+      "type": "supports",
+      "label": "提供任务研究入口",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "from": "C2",
+      "to": "C3",
+      "type": "constrains",
+      "label": "热度不是效果证据",
+      "source_ids": [
+        "S2"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "role": "内部证据关系图验版，不是热点发布稿",
+      "diagram_type": "evidence_graph"
+    }
+  ]
+}
