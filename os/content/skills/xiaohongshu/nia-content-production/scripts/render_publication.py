@@ -85,6 +85,9 @@ else{document.querySelectorAll('.wrapper').forEach(w=>{const p=w.firstElementChi
 '''
 
 def page_html(p,index,series,phase,input_dir):
+    if p.get('visual_profile')=='soft-editorial':
+        from editorial_visuals import render_page
+        return render_page(p,index,series,phase,input_dir)
     if p.get('layout') in analysis.LAYOUTS:
         return analysis.render_page(p,index,series,phase,input_dir)
     if p.get('layout'):
@@ -117,11 +120,15 @@ def main():
         if bundle['series']!=data['series']:raise ValueError('research bundle series mismatch')
     protected={src}|({resolve_path(data['research_bundle'],src.parent)} if data.get('research_bundle') else set())|{(src.parent/p['image']).resolve() for p in data['pages'] if p.get('image')}
     if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
+    skin_style=''
+    if any(p.get('visual_profile')=='soft-editorial' for p in data['pages']):
+        if args.medium!='image':raise ValueError('soft-editorial currently supports image pages only')
+        from editorial_visuals import STYLE as skin_style
     height=1920 if args.medium=='video' else 1440
     pages=''.join(page_html(p,i+1,data['series'],data['phase'],src.parent) for i,p in enumerate(data['pages']))
-    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE+analysis.STYLE).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
+    document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE+analysis.STYLE+skin_style).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
     out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
-    manifest={'series':data['series'],'phase':data['phase'],'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
+    manifest={'series':data['series'],'phase':data['phase'],'visual_profile':data.get('visual_profile','default'),'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
 
 if __name__=='__main__':main()

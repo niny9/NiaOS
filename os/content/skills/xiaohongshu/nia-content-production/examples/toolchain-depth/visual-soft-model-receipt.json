@@ -1,0 +1,12 @@
+{
+  "requested_model": "claude-fable-5-2",
+  "reported_models": [
+    "claude-fable-5-2"
+  ],
+  "returncode": 0,
+  "is_error": false,
+  "cost_usd": 0.1346931,
+  "duration_seconds": 75.51,
+  "prompt_sha256": "f552db04fc5a85bf7aa516ba2047f144ad0b52bab302347a16240ee1407fb460",
+  "tools_enabled": false
+}

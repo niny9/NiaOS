@@ -1,0 +1,365 @@
+{
+  "series": "explain",
+  "phase": "template",
+  "account_id": "nia-ai",
+  "channel_id": "xiaohongshu",
+  "artifact_maturity": "content_draft",
+  "content_depth_status": "AWAITING_REVIEW",
+  "external_cover_pages": 1,
+  "story": {
+    "audience": "想用AI做有判断力内容的非技术创作者，已听说工具但不知如何验证实际效果",
+    "thesis": "工具声明职责≠保证效果；判断需要：拆解职责边界、设计可区分的检验、记录人工判断成本",
+    "promise": "读完能区分\"工具做了什么\"与\"我还需判断什么\"，拿到可复制的最小对照实验方案",
+    "evidence_basis": "三个开源工具仓库的职责声明（xiaohongshu-ops/xhs-visual-director/baoyu-xhs-images），转述不复制，推断声明，未知保留"
+  },
+  "pages": [
+    {
+      "layout": "comparison-matrix",
+      "title": "工具职责与本次验收",
+      "answer": "分析、规划与生成已有流程；组合后的可靠性仍须同任务验收。",
+      "evidence_label": "资料拆解草稿 · 非实测",
+      "page_contract": {
+        "question": "选题、视觉、卡片工具各自职责是什么？哪些效果不在职责范围？",
+        "takeaway": "职责是输入输出约定；效果需独立验证；不能用工具名称推导保证项",
+        "new_information": "从三仓库职责声明抽取\"做什么/不保证什么\"对比，非个人使用报告"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "label": "xiaohongshu-ops · 账号定位选题发布技能",
+          "url": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill"
+        },
+        {
+          "id": "S2",
+          "label": "xhs-visual-director · 小红书视觉导演技能",
+          "url": "https://github.com/ziguishian/xhs-visual-director-skill"
+        },
+        {
+          "id": "S3",
+          "label": "baoyu-xhs-images · 信息图卡片生成技能",
+          "url": "https://github.com/JimLiu/baoyu-skills"
+        }
+      ],
+      "columns": [
+        "项目说明中的职责",
+        "本次仍需验证"
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "criterion": "选题工具",
+          "cells": [
+            {
+              "text": "账号定位、选题、创作与复盘流程",
+              "source_ids": [
+                "S1"
+              ]
+            },
+            {
+              "text": "这个选题是否回应本账号读者的真实问题",
+              "source_ids": []
+            }
+          ],
+          "implication": "已有账号分析流程；不能推定每个候选题都适合。"
+        },
+        {
+          "id": "R2",
+          "criterion": "视觉工具",
+          "cells": [
+            {
+              "text": "逐页结构、风格判断、视觉规划与自检",
+              "source_ids": [
+                "S2"
+              ]
+            },
+            {
+              "text": "实际生成画面是否清晰，结论和证据是否保留",
+              "source_ids": []
+            }
+          ],
+          "implication": "已有自检要求；还要核对实际画面，不能只看提示词。"
+        },
+        {
+          "id": "R3",
+          "criterion": "卡片工具",
+          "cells": [
+            {
+              "text": "按内容策略拆页、选择布局并生成卡片",
+              "source_ids": [
+                "S3"
+              ]
+            },
+            {
+              "text": "卡片论证是否正确，读者能否据此作判断",
+              "source_ids": []
+            }
+          ],
+          "implication": "已有拆页和确认流程；拆完不等于论证正确。"
+        }
+      ],
+      "note": "左列为项目公开职责的简述；右列为本次验收问题，不代表原项目没有质量检查。三者未做组合实测。",
+      "visual_profile": "soft-editorial"
+    },
+    {
+      "layout": "evidence-graph",
+      "title": "文章浅，先区分三种解释",
+      "answer": "材料、交接与任务都可能影响结果；分别改变一个因素，寻找诊断线索。",
+      "evidence_label": "资料拆解草稿 · 非实测",
+      "page_contract": {
+        "question": "为什么配齐选题、视觉、卡片工具，输出的内容仍然浅？",
+        "takeaway": "三种解释尚未检验；用不同干预区分，不能默认工具缺少判断能力。",
+        "new_information": "提出竞争解释及其区分方法，非已验证因果；承认当前未实测"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "label": "xiaohongshu-ops · 选题研究流程",
+          "url": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill"
+        },
+        {
+          "id": "S2",
+          "label": "xhs-visual-director · 风格判断流程",
+          "url": "https://github.com/ziguishian/xhs-visual-director-skill"
+        },
+        {
+          "id": "S3",
+          "label": "baoyu-xhs-images · 内容拆分流程",
+          "url": "https://github.com/JimLiu/baoyu-skills"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "N1",
+          "label": "待检验 A：材料",
+          "detail": "若来源只覆盖单一立场，关键反例可能缺失。",
+          "status": "inference",
+          "source_ids": [
+            "S1"
+          ],
+          "reasoning": "输入不足是假设，不是该工具的实测缺陷。"
+        },
+        {
+          "id": "N2",
+          "label": "待检验 B：交接",
+          "detail": "若阶段间只传摘要，引文或限定条件可能丢失。",
+          "status": "inference",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "reasoning": "交接丢失是假设，尚未核查跨工具接口。"
+        },
+        {
+          "id": "N3",
+          "label": "待检验 C：任务",
+          "detail": "若按热度筛题，却承诺帮人选型，成功标准可能错位。",
+          "status": "inference",
+          "source_ids": [
+            "S2"
+          ],
+          "reasoning": "任务错位是假设；原项目也有分析与自检。"
+        },
+        {
+          "id": "N4",
+          "label": "看哪种补充改变结果",
+          "detail": "固定题与版式，分别补独立证据、补引文交接、改读者任务；比较错误与结论变化。",
+          "status": "unknown",
+          "source_ids": []
+        }
+      ],
+      "edges": [
+        {
+          "from": "N1",
+          "to": "N4",
+          "type": "hypothesis",
+          "label": "只补独立证据",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "from": "N2",
+          "to": "N4",
+          "type": "hypothesis",
+          "label": "只补引文交接",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "from": "N3",
+          "to": "N4",
+          "type": "hypothesis",
+          "label": "只改读者任务",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "ip": {
+        "variant": "B",
+        "image": "../../assets/ip/cat-b.png",
+        "role": "question",
+        "target": "N4",
+        "says": "三种原因可能并存；先看哪项改动改变了判断。"
+      },
+      "note": "三种解释均未验证。逐项修补只能提供诊断线索，不能凭一次改稿证明因果。",
+      "graph_shape": "fan-in",
+      "visual_profile": "soft-editorial"
+    },
+    {
+      "layout": "research-swimlane",
+      "title": "交接内容，别只交接标题",
+      "answer": "把读者问题、论点、原文位置和限定条件一起交给下一环节。",
+      "evidence_label": "资料拆解草稿 · 非实测",
+      "page_contract": {
+        "question": "如何把\"工具能做什么\"的介绍，转为\"我是否采用\"的判断？",
+        "takeaway": "分离\"工具执行\"与\"人工验收\"；每个cell标明状态、产物、验收标准",
+        "new_information": "示范planned状态的验收流程，非已完成报告；强调判断权在人"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "label": "xiaohongshu-ops · 通用流程框架",
+          "url": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill"
+        },
+        {
+          "id": "S2",
+          "label": "xhs-visual-director · 完整工作流程",
+          "url": "https://github.com/ziguishian/xhs-visual-director-skill"
+        },
+        {
+          "id": "S3",
+          "label": "baoyu-xhs-images · 确认策略",
+          "url": "https://github.com/JimLiu/baoyu-skills"
+        }
+      ],
+      "stages": [
+        "明确输入与判断",
+        "制作与验收"
+      ],
+      "lanes": [
+        {
+          "id": "L1",
+          "actor": "研究环节",
+          "cells": [
+            {
+              "action": "核对该工具解决哪类任务",
+              "artifact": "原文位置、条件与反例",
+              "status": "planned",
+              "source_ids": [
+                "S1"
+              ]
+            },
+            {
+              "action": "区分声明与实测结果",
+              "artifact": "逐条论点和来源ID",
+              "status": "planned",
+              "source_ids": [
+                "S1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "actor": "制稿环节",
+          "cells": [
+            {
+              "action": "接收问题、论点、引文",
+              "artifact": "可回查的研究交接",
+              "status": "planned",
+              "source_ids": [
+                "S2",
+                "S3"
+              ]
+            },
+            {
+              "action": "拆页时保留结论边界",
+              "artifact": "页面→论点→原文索引",
+              "status": "planned",
+              "source_ids": [
+                "S2",
+                "S3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "actor": "创作者",
+          "cells": [
+            {
+              "action": "定义读者要作的选择",
+              "artifact": "采用标准与不采纳条件",
+              "status": "planned",
+              "source_ids": []
+            },
+            {
+              "action": "比较后采用、修改或弃用",
+              "artifact": "判断理由、返工与成本",
+              "status": "planned",
+              "source_ids": []
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "L1/0",
+          "to": "L3/1",
+          "label": "工具输出→创作者判断；非自动采用"
+        },
+        {
+          "from": "L2/1",
+          "to": "L3/1",
+          "label": "验收失败可回退或弃用；记录成本"
+        }
+      ],
+      "note": "本页是待执行的改进方案，不是三项目已有接口或本人跑通记录。项目说明只能作为职责参考。",
+      "visual_profile": "soft-editorial"
+    },
+    {
+      "layout": "action-sheet",
+      "title": "怎样验证这条链值得用",
+      "answer": "先守住事实正确和承诺兑现，再比较全流程人工耗时与成本。",
+      "evidence_label": "资料拆解草稿 · 非实测",
+      "page_contract": {
+        "question": "如何验证工具链是否真的节省时间、提升深度？",
+        "takeaway": "对照实验：同一选题两种路径，记录全成本（含失败），事后判断",
+        "new_information": "给出可复制的实验设计，非已完成的效果数据"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "label": "xiaohongshu-ops · 账号定位选题发布技能",
+          "url": "https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill"
+        },
+        {
+          "id": "S2",
+          "label": "xhs-visual-director · 小红书视觉导演技能",
+          "url": "https://github.com/ziguishian/xhs-visual-director-skill"
+        },
+        {
+          "id": "S3",
+          "label": "baoyu-xhs-images · 信息图卡片生成技能",
+          "url": "https://github.com/JimLiu/baoyu-skills"
+        }
+      ],
+      "prompt": "选同一题、同一读者、同一交付要求，分别人工制作和使用工具链。\n先定验收：核心结论可回查，限定条件未丢，读者能完成预定判断。\n分别记录人工准备、核验、返工、失败处理时间；模型等待、费用另列。安装学习等一次成本与每篇持续成本分开。\n交替两种路径的执行顺序，注明熟悉材料的影响。未达相同质量时，先查差错，不直接宣称节时。",
+      "question": "哪条路径在相同质量下更值得继续用？",
+      "checks": [
+        "事实与读者任务先验收，再比较耗时",
+        "人工净耗时、等待时间、模型费用分开记",
+        "少量同题对照只作观察，不外推因果"
+      ],
+      "note": "这是试验方案，尚未执行。无同等质量基线时，净节时、增长与收益均为未知。",
+      "visual_profile": "soft-editorial"
+    }
+  ],
+  "research_bundle": "research-bundle.json",
+  "visual_profile": "soft-editorial",
+  "visual_status": "AWAITING_REVIEW"
+}
