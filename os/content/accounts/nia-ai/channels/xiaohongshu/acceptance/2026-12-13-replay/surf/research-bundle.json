@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "series": "surf",
+  "question": "用固定任务双跑再决定换模型",
+  "as_of": "2026-12-13",
+  "stage": "research",
+  "sources": [
+    {
+      "id": "R",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "kind": "official",
+      "origin_group": "openai-release",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "对 API 的发布。没有断言读者账户上线。"
+    },
+    {
+      "id": "V",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "kind": "independent_test",
+      "origin_group": "vals-index-v2.3",
+      "published_at": "2026-12-12",
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "发布日期按榜单快照。金融、代码、法律、税务的行业加权，无周报样本。"
+    },
+    {
+      "id": "S",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "kind": "official",
+      "origin_group": "openai-oeci",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "发布方实测，自有 OECI；与 Vals 是两个口径。"
+    },
+    {
+      "id": "M",
+      "url": "https://learn.microsoft.com/en-us/Office365/ServiceDescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "kind": "official",
+      "origin_group": "microsoft-learn",
+      "published_at": null,
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "预览日期为 11/24 与 12/1。仅支持的 Agent 享有这些资源。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "OpenAI 12/11 在 API 发布 GPT-6.3 Astra。",
+      "source_ids": [
+        "R"
+      ],
+      "limitations": "以 API 发布日志为准。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched"
+    },
+    {
+      "id": "C2",
+      "text": "Vals Index 12/12 的 Astra 71.74%、Fable 70.35%，差 1.39 个百分点。",
+      "source_ids": [
+        "V"
+      ],
+      "limitations": "不同厂商。该指数按行业加权；交付成本不可从分数外推。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched",
+      "numeric": {
+        "value": 1.39,
+        "unit": "百分点",
+        "definition": "71.74 - 70.35",
+        "denominator": "同一加权指数的百分比量尺",
+        "period": "2026-12-12 榜单快照",
+        "sample_scope": "Vals Index v2.3 行业任务"
+      },
+      "counterevidence": {
+        "source_ids": [
+          "S"
+        ],
+        "notes": "系统卡的代际差属于另一基准，支持范围不同。"
+      }
+    },
+    {
+      "id": "C3",
+      "text": "系统卡 OECI：171.8 分，较 GPT-6.2 Astra +1.7，90% 配对区间 0.7–2.3；47 个任务组。",
+      "source_ids": [
+        "S"
+      ],
+      "limitations": "区间描述估计不确定性；分不是百分比。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched"
+    },
+    {
+      "id": "C4",
+      "text": "周报换模型应先用两份历史周报做同任务小样。",
+      "source_ids": [
+        "V",
+        "S"
+      ],
+      "limitations": "无用户实测。小样供首轮筛选。",
+      "kind": "inference",
+      "status": "hypothesis",
+      "core": true,
+      "counter_search": "searched",
+      "reasoning": "基准没有覆盖用户输入、工作流和审稿标准，所以要用本地任务验证。"
+    },
+    {
+      "id": "C5",
+      "text": "微软支持的代理有邮箱和日历，公开预览在 11/24 或 12/1 开始。",
+      "source_ids": [
+        "M"
+      ],
+      "limitations": "区别研究对象和时间；作为候选题分流依据。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched"
+    }
+  ],
+  "pages": [
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "role": "新闻封面",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "role": "同口径分行展示",
+      "diagram_type": "matrix"
+    },
+    {
+      "claim_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "role": "证据与决策关系",
+      "diagram_type": "evidence_graph"
+    },
+    {
+      "claim_ids": [
+        "C4"
+      ],
+      "role": "试跑判据",
+      "diagram_type": "other"
+    }
+  ]
+}

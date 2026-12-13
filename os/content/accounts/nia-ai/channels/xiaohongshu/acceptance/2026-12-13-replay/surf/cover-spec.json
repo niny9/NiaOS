@@ -1,0 +1,13 @@
+{
+  "series": "surf",
+  "phase": "result",
+  "title": [
+    "模型刚更新",
+    "周报要换吗？"
+  ],
+  "subtitle": "同一份周报，换模型前先查三件事",
+  "evidence": "release-facts.png",
+  "event_date": "2026-12-11",
+  "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+  "evidence_caption": "OpenAI API 发布日志 · 12 月 11 日"
+}

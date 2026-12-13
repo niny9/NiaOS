@@ -1,0 +1,230 @@
+{
+  "series": "build",
+  "phase": "result",
+  "external_cover_pages": 1,
+  "research_bundle": "research-bundle.json",
+  "story": {
+    "audience": "想把内容工作流沉淀成可移交资产的创作者",
+    "thesis": "写清运行条件，再用真实产物验收",
+    "promise": "六字段流程卡与一次可追溯的复跑",
+    "evidence_basis": "公开样稿和本地两次执行的产物"
+  },
+  "pages": [
+    {
+      "layout": "contrast",
+      "title": "只有提示词，别人怎么接手？",
+      "answer": "这次沿用一份已存在的图文稿，把整个任务写成能重跑的交付。",
+      "evidence_label": "实作记录",
+      "sources": [],
+      "page_contract": {
+        "question": "只有提示词，别人怎么接手？",
+        "takeaway": "这次沿用一份已存在的图文稿，把整个任务写成能重跑的交付。",
+        "new_information": "解释提示词无法描述路径、依赖、交付验收。"
+      },
+      "request": "具体任务｜把同一份对照图文稿生成 4 张编辑图，移到空目录也要交同一份结果。",
+      "before": {
+        "label": "只留提示词时需要补问",
+        "lines": [
+          "用哪一份原稿和插图？",
+          "执行脚本在哪里？",
+          "交什么文件才算过？"
+        ]
+      },
+      "after": {
+        "label": "流程目录里留下这些",
+        "lines": [
+          "就用这份样稿和对应素材。",
+          "记录入口、解释器和素材解析方式。",
+          "两次跑得完，4 页 HTML 字节一致。"
+        ]
+      },
+      "verdict": "这次验证了切换工作目录。依赖和素材仍要保留。"
+    },
+    {
+      "layout": "research-swimlane",
+      "title": "谁定规则，谁跑验收？",
+      "answer": "作者定任务与栏目要求，模型起草结构，验收用真实产物。",
+      "evidence_label": "人和 AI 的工作记录",
+      "sources": [
+        {
+          "id": "P",
+          "label": "参与复跑的公开样稿",
+          "url": "https://github.com/niny9/NiaOS/tree/0b91f56436fc459cf864ac03c5bb1e14961eb5ff/os/content/skills/xiaohongshu/nia-content-production/examples/reader-task-card"
+        }
+      ],
+      "page_contract": {
+        "question": "谁定规则，谁跑验收？",
+        "takeaway": "作者定任务与栏目要求，模型起草结构，验收用真实产物。",
+        "new_information": "把作者判断、模型工作和核验证据对应起来。"
+      },
+      "stages": [
+        "开工",
+        "交接"
+      ],
+      "lanes": [
+        {
+          "id": "nia",
+          "actor": "作者 Nia",
+          "cells": [
+            {
+              "action": "提出统一入口",
+              "artifact": "栏目按读者任务分流",
+              "status": "done",
+              "source_ids": []
+            },
+            {
+              "action": "指定执行模型",
+              "artifact": "Fable 5.2",
+              "status": "done",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "fable",
+          "actor": "Fable 5.2",
+          "cells": [
+            {
+              "action": "起稿和设计结构",
+              "artifact": "内容结构与视觉规则",
+              "status": "done",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "action": "交出旧版已可执行的样稿",
+              "artifact": "有输入、素材、渲染入口",
+              "status": "done",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "actor": "Codex",
+          "cells": [
+            {
+              "action": "固定输入与运行环境",
+              "artifact": "同机、同渲染器、同素材",
+              "status": "done",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "action": "从两个目录分别执行",
+              "artifact": "登记两份产物 SHA-256",
+              "status": "done",
+              "source_ids": []
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "nia/0",
+          "to": "fable/0",
+          "label": "交出编辑要求"
+        },
+        {
+          "from": "fable/1",
+          "to": "codex/0",
+          "label": "交出可跑工件"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-matrix",
+      "title": "双目录复跑，结果一样吗？",
+      "answer": "各生成 4 页。两份 HTML 字节完全一致。",
+      "evidence_label": "观察结果",
+      "sources": [
+        {
+          "id": "P",
+          "label": "参与复跑的公开样稿",
+          "url": "https://github.com/niny9/NiaOS/tree/0b91f56436fc459cf864ac03c5bb1e14961eb5ff/os/content/skills/xiaohongshu/nia-content-production/examples/reader-task-card"
+        }
+      ],
+      "page_contract": {
+        "question": "双目录复跑，结果一样吗？",
+        "takeaway": "各生成 4 页。两份 HTML 字节完全一致。",
+        "new_information": "真实双运行结果和未验证边界。"
+      },
+      "note": "SHA-256：9e157147…。同机器、同代码、同素材；跨设备、跨模型和耗时待验证。",
+      "columns": [
+        "项目目录",
+        "空临时目录"
+      ],
+      "rows": [
+        {
+          "id": "T1",
+          "criterion": "输入与启动",
+          "cells": [
+            {
+              "text": "同一份稿、同一素材",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "同一入口与输入路径",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "两次都显式传入脚本与输入的路径。"
+        },
+        {
+          "id": "T2",
+          "criterion": "可见结果",
+          "cells": [
+            {
+              "text": "4 页 HTML",
+              "source_ids": []
+            },
+            {
+              "text": "4 页 HTML",
+              "source_ids": []
+            }
+          ],
+          "implication": "逐字节相同，注册表检查通过。"
+        }
+      ],
+      "proof_pair": [
+        {
+          "image": "project-run.png",
+          "label": "项目目录 · 实际输出第 1 页",
+          "alt": "项目目录执行生成的图文样稿"
+        },
+        {
+          "image": "clean-run.png",
+          "label": "空临时目录 · 实际输出第 1 页",
+          "alt": "空临时目录执行生成的图文样稿"
+        }
+      ]
+    },
+    {
+      "layout": "action-sheet",
+      "title": "这张流程卡，下次还能用",
+      "answer": "按六个字段写下来，另找一个目录，照文档再跑一遍。",
+      "evidence_label": "可移交 · 六字段",
+      "sources": [],
+      "page_contract": {
+        "question": "这张流程卡，下次还能用",
+        "takeaway": "按六个字段写下来，另找一个目录，照文档 再跑一遍。",
+        "new_information": "留给读者可复制的流程模板。"
+      },
+      "question": "复跑后，再测一件事：另一个人照这张卡，是否也能交到同一质量？",
+      "prompt": "触发｜要把现有图文稿做成发布图。\n输入｜稿件、引图、来源和栏目。\n人工决定｜读者任务、证据保留与发布许可。\n步骤｜读输入 → 选结构 → 渲染 → 导出。\n验收｜手机看清，来源可追，固定输入复跑一致。\n依赖｜解释器、渲染器、字体和素材路径。",
+      "checks": [
+        "版本与素材齐",
+        "随机换目录复跑",
+        "记录失败发生在哪"
+      ]
+    }
+  ]
+}

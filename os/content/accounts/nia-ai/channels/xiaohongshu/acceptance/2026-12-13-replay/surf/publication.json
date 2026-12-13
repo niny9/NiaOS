@@ -1,0 +1,194 @@
+{
+  "series": "surf",
+  "phase": "result",
+  "external_cover_pages": 1,
+  "research_bundle": "research-bundle.json",
+  "story": {
+    "audience": "经常做周报和多文档交付的产品经理",
+    "thesis": "用固定任务双跑再决定换模型",
+    "promise": "一张能拿去试的换模对照单",
+    "evidence_basis": "API日志、基准经营方和发布者系统卡"
+  },
+  "pages": [
+    {
+      "layout": "comparison-matrix",
+      "title": "两套测试，各能告诉你什么？",
+      "answer": "12 月 11 日，OpenAI 在 API 发布 GPT-6.3 Astra。",
+      "evidence_label": "已核对 · 发布与测评",
+      "sources": [
+        {
+          "id": "R",
+          "label": "OpenAI API 发布日志",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+        },
+        {
+          "id": "V",
+          "label": "Vals Index v2.3 · 12/12 榜单",
+          "url": "https://www.vals.ai/benchmarks/vals_index"
+        },
+        {
+          "id": "S",
+          "label": "OpenAI 系统卡 · 2.1.3.3.1",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        }
+      ],
+      "page_contract": {
+        "question": "两套测试，各能告诉你什么？",
+        "takeaway": "12 月 11 日，OpenAI 在 API 发布 GPT-6.3 Astra。",
+        "new_information": "区分不同厂商横向值与 OpenAI 代际差。"
+      },
+      "note": "Vals 是按行业权重合成的指数。OECI 的 90% 配对区间描述差值的不确定性。",
+      "columns": [
+        "成绩",
+        "测试范围"
+      ],
+      "rows": [
+        {
+          "id": "V1",
+          "criterion": "跨模型 · Vals",
+          "cells": [
+            {
+              "text": "71.74% Astra\n70.35% Fable 5.2",
+              "source_ids": [
+                "V"
+              ]
+            },
+            {
+              "text": "金融、代码、法律、税务，按美国行业权重合成",
+              "source_ids": [
+                "V"
+              ]
+            }
+          ],
+          "implication": "这两款来自不同厂商。差 1.39 个百分点。"
+        },
+        {
+          "id": "V2",
+          "criterion": "跨代 · OECI",
+          "cells": [
+            {
+              "text": "171.8 分\n比 6.2 Astra 高 1.7 分",
+              "source_ids": [
+                "S"
+              ]
+            },
+            {
+              "text": "系统卡涵盖 47 个任务组，90% 配对区间 0.7–2.3 分",
+              "source_ids": [
+                "S"
+              ]
+            }
+          ],
+          "implication": "测的是另一套能力，分数单位是点。"
+        }
+      ]
+    },
+    {
+      "layout": "evidence-graph",
+      "title": "从榜单走到你的周报",
+      "answer": "公开结果给出试跑理由。是否换工作流，用自己的样稿回答。",
+      "evidence_label": "证据链 · 两个来源",
+      "sources": [
+        {
+          "id": "V",
+          "label": "Vals Index v2.3 · 12/12 榜单",
+          "url": "https://www.vals.ai/benchmarks/vals_index"
+        },
+        {
+          "id": "S",
+          "label": "OpenAI 系统卡 · 2.1.3.3.1",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        }
+      ],
+      "page_contract": {
+        "question": "从榜单走到你的周报",
+        "takeaway": "公开结果给出试跑理由。是否换工作流，用自己的样稿回答。",
+        "new_information": "两条证据对同一决策提供不同边界。"
+      },
+      "graph_shape": "fan-in",
+      "nodes": [
+        {
+          "id": "X",
+          "label": "行业任务表现",
+          "detail": "Vals 覆盖金融、代码、法律和税务。",
+          "status": "fact",
+          "source_ids": [
+            "V"
+          ]
+        },
+        {
+          "id": "Y",
+          "label": "广谱能力变化",
+          "detail": "系统卡测多个任务组，有代际差值及区间。",
+          "status": "fact",
+          "source_ids": [
+            "S"
+          ]
+        },
+        {
+          "id": "Z",
+          "label": "优先测哪一段？",
+          "detail": "用难周报查负责人、期限和证据，再比净人工时间。",
+          "status": "inference",
+          "source_ids": [
+            "V",
+            "S"
+          ],
+          "reasoning": "任务、输入、质量门槛和人工投入需用自己的同类样本比较。"
+        }
+      ],
+      "edges": [
+        {
+          "from": "X",
+          "to": "Z",
+          "type": "constrains",
+          "label": "任务范围不同",
+          "source_ids": [
+            "V"
+          ]
+        },
+        {
+          "from": "Y",
+          "to": "Z",
+          "type": "supports",
+          "label": "值得设计试跑",
+          "source_ids": [
+            "S"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "decision",
+      "title": "该换、该试，还是先等等？",
+      "answer": "拿两份以前的周报做一次盲查。",
+      "evidence_label": "保存这页 · 换模决策",
+      "sources": [],
+      "page_contract": {
+        "question": "该换、该试，还是先等等？",
+        "takeaway": "拿两份以前的周报做一次盲查。",
+        "new_information": "同资料、同要求、同工具，同质才比成本。"
+      },
+      "branches": [
+        {
+          "condition": "日常短稿·返工很少",
+          "product": "沿用原版",
+          "reason": "维持当前交付，等出现具体卡点。",
+          "check": "只保留回复和短稿这类稳定任务。"
+        },
+        {
+          "condition": "多源周报·反复核对",
+          "product": "并跑试一次",
+          "reason": "固定资料、工具和输出要求。同一人盲查负责人、日期和证据。",
+          "check": "记录人工复核返工分钟、等待和模型费。"
+        },
+        {
+          "condition": "任一版新增硬错",
+          "product": "先回退",
+          "reason": "达到相同质量后，再用合格稿的成本决定。",
+          "check": "检查是否误指负责人、错截止日或缺证据。"
+        }
+      ]
+    }
+  ]
+}

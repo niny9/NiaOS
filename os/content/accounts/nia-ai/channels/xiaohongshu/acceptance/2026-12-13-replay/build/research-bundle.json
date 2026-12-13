@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "series": "build",
+  "question": "写清运行条件，再用真实产物验收",
+  "as_of": "2026-12-13",
+  "stage": "observed",
+  "sources": [
+    {
+      "id": "P",
+      "url": "https://github.com/niny9/NiaOS/tree/0b91f56436fc459cf864ac03c5bb1e14961eb5ff/os/content/skills/xiaohongshu/nia-content-production/examples/reader-task-card",
+      "kind": "official",
+      "origin_group": "nia-sample",
+      "published_at": null,
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "公开样稿提供可读基线，复跑观察另见所列产物。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "同机同环境从项目目录和空临时目录各运行一次，生成 4 页，HTML 字节相同。",
+      "source_ids": [
+        "P"
+      ],
+      "limitations": "两次都显式传入脚本和输入路径。未测试其他设备、模型或人工净节时。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched",
+      "outcome": true,
+      "artifact_refs": [
+        "reproduction.json",
+        "project-run.png",
+        "clean-run.png"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "交接卡应留下输入、准入、操作、依赖和验收。",
+      "source_ids": [
+        "P"
+      ],
+      "limitations": "基于一个可复跑案例。第三方接手待验。",
+      "kind": "inference",
+      "status": "hypothesis",
+      "core": true,
+      "counter_search": "searched",
+      "reasoning": "样稿、素材和固定命令已经足以同机重跑，但作者工作选择仍需写明。"
+    }
+  ],
+  "pages": [
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "role": "产物封面",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "role": "问题界定",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "role": "作者与执行谁负责",
+      "diagram_type": "swimlane"
+    },
+    {
+      "claim_ids": [
+        "C1"
+      ],
+      "role": "同机复跑",
+      "diagram_type": "matrix"
+    },
+    {
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "移交模板",
+      "diagram_type": "other"
+    }
+  ]
+}

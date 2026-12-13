@@ -2,6 +2,7 @@
 
 从 [Content OS 主入口](skills/content-os/SKILL.md) 按账号、渠道与当前材料接续。小红书、商单、视频、播客、公众号与共享制作均有独立工作流。内容生产使用 Fable 5.2，并核对模型回执。
 
+- [跨工作台接续与资产归口](workflows/workbench-handoff.md)
 - [生产路线与模型命令](workflows/skill-integration.md)
 - [统一能力清单](skill-registry.json)
 - [制作流程和交接](workflows/production.md)
@@ -19,7 +20,7 @@ python3 -m unittest discover -s os/content/skills/xiaohongshu/nia-content-produc
 
 ## 小红书账号的制作规则
 
-截至2026-12-03：可运行的工程迁移版，尚未正式稳定发布。当前已实现的三栏目制作与 HTML 能力，归属于 **AI 小红书账号的小红书渠道**，不能代表 Content OS 所有账号和渠道。
+截至 2026-12-13，可从仓库复跑三栏目图文和速报周末版；正式发布和内容表现仍待作者选稿后记录。当前已实现的三栏目制作与 HTML 能力，归属于 **AI 小红书账号的小红书渠道**，不能代表 Content OS 所有账号和渠道。
 
 ```text
 Content OS
@@ -39,7 +40,7 @@ Content OS
 | 生产入口 | nia-content-production、既有选题 Gate、阶段/媒介路由、封面与视频能力接续 | 可运行；路由只定位和提供配置，不代表已完成制作 |
 | 研究交接 | Market 提供来源、论点、数值口径、反证和关系的共享结构检查 | 已接通；结构 PASS 不证明来源真实或分析深入 |
 | 小红书画面 | 图文1080×1440、视频插片1080×1920；封面、证据关系图、对照矩阵、泳道和已选A/B猫型 | 工程能力可用，按主题选择结构 |
-| 最新三张样页 | 每栏一张简洁结构验版，36项回归、八档宽度浏览器检查通过 | **用户反馈逻辑太浅，内容深度未通过；不是完整待发布稿或内容质量标杆** |
+| 可复跑案例 | 速报周末版 8 张，首次三栏目端到端案例合计 14 张 | 首次三栏由用户退回；周末版完成图文交付和技术验收，待作者反馈 |
 | 完整成片 | 真人原片、剪辑、音画和本人观看验收依具体任务完成 | 三栏目端到端完整视频尚未全部验收 |
 | 发布与业务效果 | 作者保留最终取舍与发布决定 | 没有本轮真实传播、关注增长或净节时的可比数据 |
 
@@ -55,7 +56,8 @@ Content OS
 
 - 主入口：[nia-content-production](skills/xiaohongshu/nia-content-production/SKILL.md)。
 - 渠道配置：[series-profiles.json](skills/xiaohongshu/nia-content-production/references/series-profiles.json)，route返回账号、渠道和栏目归属。
-- 最新整合：[研究与结构升级记录](workflows/research-upgrade-2026-12-03.md)；[简洁结构样例](skills/xiaohongshu/nia-content-production/examples/research-upgrade/)。
+- 当前交接：[可复跑的四组图文输入](accounts/nia-ai/channels/xiaohongshu/acceptance/2026-12-13-replay/README.md)。
+- 历史整合：[研究与结构升级记录](workflows/research-upgrade-2026-12-03.md)；[简洁结构样例](skills/xiaohongshu/nia-content-production/examples/research-upgrade/)。
 - 后续制作规则：[分析与编辑](skills/xiaohongshu/nia-content-production/references/analysis-editorial.md)、[研究交接](skills/xiaohongshu/nia-content-production/references/market-research-handoff.md)、[逐页任务](skills/xiaohongshu/nia-content-production/references/page-logic.md)。
 - 历史案例：[HFE及早期栏目样例](skills/xiaohongshu/nia-content-production/examples/series-html/README.md)、[Personal Agent](skills/xiaohongshu/nia-content-production/examples/personal-agent/personal-agent-case.md)。它们不作为所有新选题的默认内容。
 

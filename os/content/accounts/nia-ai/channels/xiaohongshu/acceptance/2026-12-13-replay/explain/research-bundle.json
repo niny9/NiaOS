@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "series": "explain",
+  "question": "从错误后果推到验收和上线决定",
+  "as_of": "2026-12-13",
+  "stage": "research",
+  "sources": [
+    {
+      "id": "O",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "kind": "official",
+      "origin_group": "openai-evals",
+      "published_at": null,
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "公开方法材料，未实测用户场景。"
+    },
+    {
+      "id": "A",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "kind": "official",
+      "origin_group": "anthropic-evals",
+      "published_at": "2026-01-09",
+      "retrieved_at": "2026-12-13T17:06:19+08:00",
+      "limitations": "公开方法材料，未实测用户场景。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "公开评估方法建议从任务、代表场景、边界错例与人工标注出发。",
+      "source_ids": [
+        "O",
+        "A"
+      ],
+      "limitations": "工具文档用于方法，不证明客服任务成效。",
+      "kind": "fact",
+      "status": "verified",
+      "core": true,
+      "counter_search": "searched"
+    },
+    {
+      "id": "C2",
+      "text": "交班单中退款状态反转或整组问题遗漏应拦截。",
+      "source_ids": [
+        "O",
+        "A"
+      ],
+      "limitations": "自拟演练，门槛按业务后果设定。",
+      "kind": "inference",
+      "status": "hypothesis",
+      "core": true,
+      "counter_search": "searched",
+      "reasoning": "严重错定义为改变接班人对执行状态或工作范围的判断。"
+    },
+    {
+      "id": "C3",
+      "text": "用验收、严重错、采纳、同质人工成本作为试点观察口径。",
+      "source_ids": [
+        "O",
+        "A"
+      ],
+      "limitations": "适配演练的一组业务口径，阈值和效果均未声称。",
+      "kind": "plan",
+      "status": "hypothesis",
+      "core": true,
+      "counter_search": "searched"
+    }
+  ],
+  "pages": [
+    {
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "面试封面",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C2"
+      ],
+      "role": "合成错例",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C3"
+      ],
+      "role": "分母与指标",
+      "diagram_type": "matrix"
+    },
+    {
+      "claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "role": "上线取舍",
+      "diagram_type": "other"
+    },
+    {
+      "claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "role": "口播话术",
+      "diagram_type": "other"
+    }
+  ]
+}

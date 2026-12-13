@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-13",
+  "date_label": "12.13  /  DECEMBER 2026",
+  "window": "12 月 9–13 日 · 周末版",
+  "title": "AI开始接活，你还要签哪一步？",
+  "headline": [
+    "AI 开始接活了",
+    "你还要签哪一步？"
+  ],
+  "deck": "6 条 AI 工作更新。排会、晨报到长录音，先看哪些步骤真能交出去。",
+  "tags": [
+    "AI 办公",
+    "Agent",
+    "创作者工作流"
+  ],
+  "cover_note": "能接活？先把交接单给我。",
+  "index_deck": "有长任务看 03，天天排会看 04，做访谈看 07。",
+  "index_note": "值班猫：我把能交出去的工作，和你得亲自看的那一下，都划出来了。",
+  "stories": [
+    {
+      "product": "OpenAI · GPT-6.3 Astra",
+      "category": "长任务",
+      "date": "12.11",
+      "publisher": "OpenAI",
+      "tone": "apricot",
+      "headline": [
+        "AI 一轮能跑 24 小时",
+        "什么活值得交给它？"
+      ],
+      "deck": "OpenAI 给复杂任务更长的运行窗口。",
+      "menu": "OpenAI 延长单轮推理",
+      "menu_deck": "24 小时上限，先交能分段验收的活",
+      "fact": "GPT-6.3 Astra 的持续推理进入 Responses API 测试，单轮最长 24 小时。它可以在同一任务里调用工具、检查结果、再换一种做法。",
+      "limit": "24 小时是运行上限，交付质量还要看任务和验收。",
+      "note": "我会让它整理一周的归档，每批交异常清单。第二批出错，只重跑第二批。",
+      "footer": "先定义每一批怎样算完",
+      "figure": {
+        "credit": "据 API 文档绘制",
+        "value": "24 h",
+        "unit": "测试版 · 单轮工作上限",
+        "panels": [
+          {
+            "name": "委托",
+            "detail": "给目标和检查条件"
+          },
+          {
+            "name": "核对",
+            "detail": "任务中使用工具复查"
+          },
+          {
+            "name": "交付",
+            "detail": "人工查异常再接收"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "OpenAI API 文档",
+          "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+        },
+        {
+          "label": "12.11 更新日志",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        }
+      ]
+    },
+    {
+      "product": "Google · Gemini Workspace",
+      "category": "跨应用",
+      "date": "12.09",
+      "publisher": "Google",
+      "tone": "rose",
+      "headline": [
+        "把跨公司排会交出去",
+        "发之前，人要点两次"
+      ],
+      "deck": "Gemini 串起 Gmail、Drive 和日历。人工批准留在对外动作前。",
+      "menu": "Gemini 跨应用排会",
+      "menu_deck": "草拟邀约和发送日历邀请，分两次确认",
+      "fact": "Google 公布 Workspace Agent 和 minis。演示里，Gemini 查往来邮件、拟邀约，经批准发信，再追回复找空位，发邀请前再请人确认。",
+      "limit": "新自助 Business Standard/Plus 分批开放，个人 Google One 不在本轮范围。",
+      "note": "起草可以放手。真要发两封东西时，我要看收件人和时间，不想事后道歉两次。",
+      "footer": "两次确认对应两次外发",
+      "figure": {
+        "credit": "据 Google Workspace 官方排会演示绘制",
+        "value": "2 次确认",
+        "unit": "发邮件一次 · 发邀请一次",
+        "panels": [
+          {
+            "name": "外发邮件",
+            "detail": "确认拟好的邀约和收件人"
+          },
+          {
+            "name": "外发邀请",
+            "detail": "对齐空档后再批准"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Google Workspace 公告",
+          "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+        }
+      ]
+    },
+    {
+      "product": "Anthropic · Claude Duet",
+      "category": "晨报",
+      "date": "12.10",
+      "publisher": "Anthropic",
+      "tone": "apricot",
+      "headline": [
+        "你还没开工",
+        "Claude 已经写好晨报"
+      ],
+      "deck": "Claude Duet 取消候补，支持地区可用。它能用云端电脑在后台工作。",
+      "menu": "Claude Duet 取消候补",
+      "menu_deck": "可以代做晨报，紧急程度留给你定",
+      "fact": "Anthropic 让 Duet 结束研究预览。支持地区的 Pro、Max、Ultra 和 Team 用户可用。晨报可写隔夜动态和会议准备。",
+      "limit": "Anthropic 也提到，Duet 可能读错邮件串或判断错紧急程度。",
+      "note": "我只给它三格：今天要决定、别人还欠我、我还欠别人。别帮我把收件箱重抄一遍。",
+      "footer": "用待办定义晨报的价值",
+      "figure": {
+        "credit": "据 Claude Duet 发布说明绘制",
+        "value": "隔夜 → 晨间",
+        "unit": "云端后台准备 · 早上集中交接",
+        "panels": [
+          {
+            "name": "隔夜动态",
+            "detail": "把新变化捞出来"
+          },
+          {
+            "name": "会前准备",
+            "detail": "带上今天会议材料"
+          },
+          {
+            "name": "人来排队",
+            "detail": "确定哪个决定先做"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Claude Duet 发布说明",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        },
+        {
+          "label": "功能与边界",
+          "url": "https://claude.com/resources/articles/claude-duet"
+        }
+      ]
+    },
+    {
+      "product": "Meta · Muse",
+      "category": "创作者运营",
+      "date": "12.10",
+      "publisher": "Meta",
+      "tone": "rose",
+      "headline": [
+        "客服和营销工具接通",
+        "先让 AI 改商品页"
+      ],
+      "deck": "Muse 公告扩展 7 个商业连接器，能结合客服、营销与制作工具。",
+      "menu": "Muse 扩展商业连接器",
+      "menu_deck": "拿同一批客服问答，找商品页该改哪句",
+      "fact": "Meta 公告列出 Adobe、HubSpot、Zendesk 等 7 个连接器。按官方说明，用户决定接入哪些账号，发布、发送或花钱需要用户批准。",
+      "limit": "Airtable 标注即将推出。连接器数量也没有说明能增收多少。",
+      "note": "把问了十遍的退换货问题挖出来，先改商品页那句。比自动多发十封营销邮件值得试。",
+      "footer": "从客服问题反推内容缺口",
+      "figure": {
+        "credit": "据 Meta 商业公告绘制",
+        "value": "7 个",
+        "unit": "公告所列新增连接器 · Airtable 标注即将推出",
+        "panels": [
+          {
+            "name": "Zendesk",
+            "detail": "读出高频客诉"
+          },
+          {
+            "name": "Adobe",
+            "detail": "起草商品内容"
+          },
+          {
+            "name": "HubSpot",
+            "detail": "留着人工确认外发"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Meta for Business 公告",
+          "url": "https://te-in.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse"
+        },
+        {
+          "label": "TechCrunch 报道",
+          "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/"
+        }
+      ]
+    },
+    {
+      "product": "Google · Gemini Transcribe 1",
+      "category": "访谈转写",
+      "date": "12.10",
+      "publisher": "Google",
+      "tone": "sage",
+      "headline": [
+        "录音一口气转 8 小时",
+        "认人上限另算"
+      ],
+      "deck": "Transcribe 1 给到词级时间戳。Live 1 用于实时转写。",
+      "menu": "Gemini 转写长录音",
+      "menu_deck": "8 小时和 15 分钟，对应两种能力",
+      "fact": "批量转写最长支持 8 小时。最多区分 8 位说话人的能力限于 15 分钟以内录音。两个上限各说一件事。",
+      "limit": "官方所引第三方批量词错率 2.2% 属于该基准，人名、数字和归属仍要回听。",
+      "note": "长采访让 AI 告诉你从第几分钟开始听。引号里的话和谁讲的，留给有耳朵的人。",
+      "footer": "先省定位时间，再回听关键字段",
+      "figure": {
+        "credit": "据 Google 发布文档比较",
+        "value": "两个上限",
+        "unit": "录音长度与说话人识别，各有一个上限",
+        "panels": [
+          {
+            "name": "8 小时",
+            "detail": "批量录音转写"
+          },
+          {
+            "name": "不足 15 分钟",
+            "detail": "该条件下最多区分 8 位说话人"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Google 发布博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "label": "Google Cloud 模型文档",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1"
+        }
+      ]
+    },
+    {
+      "product": "Google · Gemini Notebook",
+      "category": "资料引用",
+      "date": "本周",
+      "publisher": "Google",
+      "tone": "sage",
+      "headline": [
+        "Notebook 能关掉联网",
+        "先把资料出处锁住"
+      ],
+      "deck": "用合同、访谈或旧纪要写东西，可以先限定 Notebook 的资料范围。",
+      "menu": "Notebook 给联网加开关",
+      "menu_deck": "关搜索能圈住材料，关键句仍要对原文",
+      "fact": "Gemini Notebook 新增网页搜索开关。关掉后，可以把回答限定在笔记本资料。Google 同期公布 Gemini 4 的聊天升级。",
+      "limit": "开关面向所有用户，聊天升级向 Google AI 订阅用户推送。",
+      "note": "我会先问「三份材料里哪份提过退款？」再点开那页。文件范围能锁，引用还得拆开看。",
+      "footer": "让每句决定都回到原材料",
+      "figure": {
+        "credit": "据 Gemini Notebook 官方更新绘制",
+        "value": "资料范围",
+        "unit": "关网页搜索，先从自己的笔记本找依据",
+        "panels": [
+          {
+            "name": "选范围",
+            "detail": "只让笔记本内资料参与回答"
+          },
+          {
+            "name": "回原文",
+            "detail": "核对页码和段落是否支撑关键句"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Gemini Notebook 更新",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/"
+        }
+      ]
+    }
+  ]
+}

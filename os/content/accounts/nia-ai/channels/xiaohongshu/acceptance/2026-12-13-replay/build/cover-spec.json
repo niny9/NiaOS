@@ -1,0 +1,12 @@
+{
+  "series": "build",
+  "phase": "result",
+  "title": [
+    "把内容流程存下来",
+    "换个目录再跑一次"
+  ],
+  "subtitle": "两次各输出 4 页，HTML 字节一致",
+  "author": "Nia",
+  "evidence": "build-cover-proof.png",
+  "image_position": "50% 22%"
+}

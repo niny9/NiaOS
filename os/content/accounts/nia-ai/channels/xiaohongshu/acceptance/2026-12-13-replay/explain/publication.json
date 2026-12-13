@@ -1,0 +1,201 @@
+{
+  "series": "explain",
+  "phase": "result",
+  "external_cover_pages": 1,
+  "research_bundle": "research-bundle.json",
+  "story": {
+    "audience": "准备 AI 产品面试、常被追问指标的人",
+    "thesis": "从错误后果推到验收和上线决定",
+    "promise": "一套能在面试里复述的答法",
+    "evidence_basis": "合成交班单和公开评估方法"
+  },
+  "pages": [
+    {
+      "layout": "contrast",
+      "title": "一张交班单会错在哪？",
+      "answer": "客服交班单演练。接班人要从摘要决定接下来做什么。",
+      "evidence_label": "演练案例",
+      "sources": [],
+      "page_contract": {
+        "question": "一张交班单会错在哪？",
+        "takeaway": "客服交班单演练。接班人要从摘要决定接下来做什么。",
+        "new_information": "具体后果定义严重错。"
+      },
+      "request": "原记录｜用户申请退款，尚未处理。另有一组支付失败对话等待跟进。",
+      "before": {
+        "label": "有严重错的交班稿",
+        "lines": [
+          "写成「已给用户退款」。",
+          "整组支付失败未记入交班单。"
+        ]
+      },
+      "after": {
+        "label": "可继续跟进的交班稿",
+        "lines": [
+          "退款申请待审核，附原对话。",
+          "支付失败问题仍开放，附相关会话。"
+        ]
+      },
+      "verdict": "接班同事可能误以为退款已处理，也可能漏接待办。"
+    },
+    {
+      "layout": "comparison-matrix",
+      "title": "四个指标，先把分母说清",
+      "answer": "先定审核范围。复核合格与实际被使用分别统计。",
+      "evidence_label": "可保存 · 指标口径",
+      "sources": [
+        {
+          "id": "O",
+          "label": "OpenAI 评估实践",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+        },
+        {
+          "id": "A",
+          "label": "Anthropic 评估方法",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+        }
+      ],
+      "page_contract": {
+        "question": "四个指标，先把分母说清",
+        "takeaway": "先定审核范围。复核合格与实际被使用分别统计。",
+        "new_information": "准确性、采纳、错误和人工成本的四组口径。"
+      },
+      "note": "按同一周期统计。人工分钟含失败稿消耗和重写，模型费另记。",
+      "columns": [
+        "怎么算",
+        "回答什么"
+      ],
+      "rows": [
+        {
+          "id": "M1",
+          "criterion": "抽样验收率",
+          "cells": [
+            {
+              "text": "通过复核的单 ÷ 抽样复核的单",
+              "source_ids": []
+            },
+            {
+              "text": "是否达到可交接标准",
+              "source_ids": []
+            }
+          ],
+          "implication": "覆盖常见对话和难例。"
+        },
+        {
+          "id": "M2",
+          "criterion": "使用采纳率",
+          "cells": [
+            {
+              "text": "实际用的单 ÷ 已展示的单",
+              "source_ids": []
+            },
+            {
+              "text": "接班人愿不愿用",
+              "source_ids": []
+            }
+          ],
+          "implication": "使用后仍要抽查。"
+        },
+        {
+          "id": "M3",
+          "criterion": "严重错率",
+          "cells": [
+            {
+              "text": "有严重错的单 ÷ 抽样复核的单",
+              "source_ids": []
+            },
+            {
+              "text": "合格率会不会把高后果的错盖住",
+              "source_ids": []
+            }
+          ],
+          "implication": "单份出现严重错，立即拦截。"
+        },
+        {
+          "id": "M4",
+          "criterion": "每份合格稿人工",
+          "cells": [
+            {
+              "text": "复核＋修改＋重写分钟 ÷ 最终合格单数",
+              "source_ids": []
+            },
+            {
+              "text": "在相同质量下，是否省人手",
+              "source_ids": []
+            }
+          ],
+          "implication": "同人工基线比，另记模型费。"
+        }
+      ],
+      "ip": {
+        "variant": "A",
+        "image": "../../../../../../../skills/xiaohongshu/nia-content-production/assets/ip/cat-a.png",
+        "role": "reviewer",
+        "says": "被使用的那批，也要抽查漏项。",
+        "target": "M2"
+      }
+    },
+    {
+      "layout": "decision",
+      "title": "结果出来，要不要上线？",
+      "answer": "离线回放先验证，之后只给小范围接班人。",
+      "evidence_label": "产品取舍",
+      "sources": [
+        {
+          "id": "O",
+          "label": "OpenAI 评估实践",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+        },
+        {
+          "id": "A",
+          "label": "Anthropic 评估方法",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+        }
+      ],
+      "page_contract": {
+        "question": "结果出来，要不要上线？",
+        "takeaway": "离线回放先验证，之后只给小范围接班人。",
+        "new_information": "设单笔拦截和组级退出两层门槛。"
+      },
+      "branches": [
+        {
+          "condition": "单张出现严重错",
+          "product": "拦住这张",
+          "reason": "让人工接管，并把错例写回评估集。",
+          "check": "高后果案例全部标注复核。"
+        },
+        {
+          "condition": "趋势越过试点退出线",
+          "product": "暂停扩量",
+          "reason": "回查是数据、提示还是规则，修完用同一批样本复跑。",
+          "check": "退出线在试点前按业务后果确定。"
+        },
+        {
+          "condition": "质量达标，人工更少",
+          "product": "继续小试",
+          "reason": "保留抽查。再看已展示中实际使用的比例和成本。",
+          "check": "保持同一质量标准。"
+        }
+      ]
+    },
+    {
+      "layout": "action-sheet",
+      "title": "面试时，45 秒这样答",
+      "answer": "从任务和错误后果开始，最后给放量决定。",
+      "evidence_label": "口播答法",
+      "sources": [],
+      "page_contract": {
+        "question": "面试时，45 秒这样答",
+        "takeaway": "从任务和错误后果开始，最后给放量决定。",
+        "new_information": "可复述的完整回答。"
+      },
+      "question": "练习：把交班单替换成你做过的功能，能给出同样清楚的分母吗？",
+      "prompt": "我会先挑一个真实任务，比如把客服对话整理成交班单。把「申请退款」写成「已退款」，就要拦住，因为接班人会误判。\n我会抽样看合格率和严重错率，另外看已展示的单有多少被用了。最后用相同质量的人工稿作基线，把复核、修改和重写计入总耗时。质量和成本过线，才小范围上线。",
+      "checks": [
+        "具体到一张交班单",
+        "每个率有分母",
+        "结果对应上线动作"
+      ]
+    }
+  ]
+}

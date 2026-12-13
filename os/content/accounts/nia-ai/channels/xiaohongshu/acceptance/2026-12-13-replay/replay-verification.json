@@ -1,0 +1,67 @@
+{
+  "registry_entries": 68,
+  "unit_tests_passed": 36,
+  "publication": "unpublished",
+  "cases": {
+    "surf-weekend": {
+      "pngs": 8,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "browser": "Playwright Chromium",
+      "technical_status": "PASS"
+    },
+    "surf": {
+      "pngs": 4,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "browser": "Playwright Chromium",
+      "technical_status": "PASS"
+    },
+    "explain": {
+      "pngs": 5,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "browser": "Playwright Chromium",
+      "technical_status": "PASS"
+    },
+    "build": {
+      "pngs": 5,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "browser": "Playwright Chromium",
+      "technical_status": "PASS"
+    }
+  }
+}
