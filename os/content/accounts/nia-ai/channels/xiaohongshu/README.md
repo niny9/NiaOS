@@ -69,3 +69,7 @@
 ## 读者任务与内容打法
 
 从读者的具体任务出发，先选栏目与主打法，再定首帧承诺、证据和 HTML 的用途。60/20/10/10 作为试排建议，后续用账号数据修订。[做法与复盘](../../../../skills/xiaohongshu/nia-content-production/references/reader-task-strategy.md) · [同稿图卡完整案例](../../../../skills/xiaohongshu/nia-content-production/examples/reader-task-card/editorial.md)
+
+## 三栏目端到端验收（2026-12-13）
+
+分别从实际选题池走完速报、拆 AI、Build 的研究、成稿、封面、正文与导出。见[验收记录](acceptance/2026-12-13.md)。三条继续按账号容量选稿，发布决定与效果后续记账。

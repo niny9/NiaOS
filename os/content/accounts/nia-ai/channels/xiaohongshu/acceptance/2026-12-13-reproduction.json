@@ -1,0 +1,13 @@
+{
+  "input": "Built-in reader-task-card example from the same checkout, with its original assets",
+  "conditions": [
+    "workspace as current directory",
+    "empty temporary directory as current directory, absolute paths to renderer and input"
+  ],
+  "renders_succeeded": 2,
+  "rendered_pages": 4,
+  "html_identical": true,
+  "sha256": "9e157147017a6934ee394422ba4e75ef35502d096f99e83bfae83857c3d7a9a7",
+  "registry_check_passed": true,
+  "scope": "Same machine, checkout, renderer and embedded images. No test of a different model, OS, human labor, or publishing metrics."
+}
