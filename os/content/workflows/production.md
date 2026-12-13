@@ -14,3 +14,6 @@
 | 复盘 | [反馈与学习](../skills/xiaohongshu/nia-content-production/modules/learning.md) | 同口径数据、人工时间和下一次制作建议 |
 
 [能力目录](../skills/catalog.json) 列出随仓库交付的自有 Skill、公众号适配入口和外部依赖。各分类下的旧版 `.skill.md` 文本提示保留作历史兼容，旧命令依赖旧运行器。当前可用的剪映接口对应 [版本锁定](../jianying-headless.lock.json)，须按上游许可证使用。Market OS 的共享交接验证器位于 `os/market/content-research`。独立部署 Content OS 时可安装同一 Market Skill。私有语音和发布凭据由各工具从本机环境读取。
+
+
+跨渠道能力和 Fable 5.2 运行入口见 [生产路线](skill-integration.md)。

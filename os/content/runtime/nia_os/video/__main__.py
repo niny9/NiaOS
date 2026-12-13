@@ -12,7 +12,7 @@ import tempfile
 
 from . import feedback
 from .media import digest, encode_scene, run, verify, write
-from .planner import candidates, model_plan, TARGETS, VARIANTS, VLOG_STYLES
+from .planner import ask_fable, candidates, model_plan, TARGETS, VARIANTS, VLOG_STYLES
 
 
 def read(path):
@@ -81,14 +81,31 @@ def produce(a, db):
         from .vlog import choose_edit, render
 
         ratings = feedback.preferences(db, brief.get("channel", "xiaohongshu"))
-        return render(inbox, out, choose_edit(brief, a.strategy, ratings))
+        requested = a.strategy
+        if requested in ("auto", "fable"):
+            options = brief.get("vlog_edits", {})
+            choices = {
+                name: [shot.get("reason", "") for shot in cut.get("shots", [])]
+                for name, cut in options.items()
+            } or {"current": [shot.get("reason", "") for shot in brief.get("shots", [])]}
+            result, receipt = ask_fable(
+                'Select an existing edit for the vlog, using the supplied shot reasons and owner ratings. '
+                'If choice current has no shots, record that rushes inspection is needed. '
+                'Return JSON {"choice":"exact option name","reason":"why"}. Input: '
+                + json.dumps({"channel": brief.get("channel"), "choices": choices, "ratings": ratings}, ensure_ascii=False)
+            )
+            if result.get("choice") not in choices or not isinstance(result.get("reason"), str) or not result["reason"].strip():
+                raise ValueError("Fable did not select an existing vlog edit")
+            requested = "auto" if result["choice"] == "current" else result["choice"]
+            write(out / "fable-selection.json", {"assessment": result, "receipt": receipt})
+        return render(inbox, out, choose_edit(brief, requested, ratings))
     if a.strategy in VLOG_STYLES:
         raise ValueError("Vlog styles need a vlog brief and camera footage")
     plan = candidates(inbox, cache)
     write(out / "plan.json", plan)
     if plan["status"] != "ready":
         raise ValueError(plan["status"] + "; see plan.json")
-    select(plan, a.strategy, db, a.cohort)
+    select(plan, "fable" if a.strategy == "auto" else a.strategy, db, a.cohort)
     write(out / "plan.json", plan)
     paths, adds, captions = [], [], []
     fps = plan["fps"]

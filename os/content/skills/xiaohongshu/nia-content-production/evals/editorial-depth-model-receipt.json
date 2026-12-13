@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "requested_model": "claude-fable-5-2",
+  "reported_models": [
+    "claude-fable-5-2"
+  ],
+  "returncode": 0,
+  "is_error": false,
+  "cost_usd": 0.12364214999999999,
+  "duration_seconds": 138.2,
+  "prompt_sha256": "846618e3aff1758963332715cb3decc1122e356e9ada7192a01afed00b599102",
+  "tools_enabled": false,
+  "local_files_sent": [
+    {
+      "path": "modules/research.md",
+      "sha256": "bca67e3b23b58e83122b31e683961eb3738b067e097fee7de32c2d08c6c492cb"
+    },
+    {
+      "path": "references/market-research-handoff.md",
+      "sha256": "954ebee692f10a89df6d173eb58a2de71923070afdd689aa95512b0302dfbb53"
+    },
+    {
+      "path": "examples/toolchain-depth/editorial.md",
+      "sha256": "376430139416206be125d7190c25e46152e4bcf7841cdac174746abf0251ae2d"
+    },
+    {
+      "path": "examples/toolchain-depth/research-bundle.json",
+      "sha256": "91ca0179c27551d1f674b68dd016faa8e2193464d1fe2ba62ff7c5968f8f4731"
+    },
+    {
+      "path": "examples/toolchain-depth/publication.json",
+      "sha256": "a53975d484a7ef8212a71fdf5c365558156f48996fbb4f6e99a2607f41ef769e"
+    }
+  ],
+  "authorization": "User explicitly authorized sending local files to Fable in this turn."
+}

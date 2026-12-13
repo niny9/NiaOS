@@ -54,3 +54,8 @@
 ## Fable 深度返修草稿（2026-12-03）
 
 新增 [工具链采用判断案例](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/editorial.md)：四页拆解正文，分别核对项目职责、区分竞争解释、设计研究交接和同题对照。正文、来源交接、逐页审查与模型回执在同目录。归属仍为本账号小红书渠道的“文科生拆 AI”。源项目未做组合实测，效果未知；这次是研究与表达返修草稿，内容深度 AWAITING_REVIEW，不能覆盖前三张原型的 NOT_ACCEPTED 状态。
+
+
+## 研究与解释深度
+
+视觉方案获用户认可，现有工具链案例的内容深度仍需补证。新稿按报道问题、证据矩阵、研究备忘录、完整解释稿与逐页映射制作。深度验收及既有样例的后续任务已归档。[深度标准](../../../../skills/xiaohongshu/nia-content-production/references/editorial-depth-standard.md) · [现稿审查](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/editorial-depth-audit.md)

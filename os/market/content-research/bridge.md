@@ -19,3 +19,8 @@
 PASS 仅说明结构完整，`publication_ready` 永远为 false。它不证明来源可靠、作者资历、论点属实、研究深度、图片许可或传播效果。审核者仍须阅读原文、核对数据、比较解释并判断哪些证据改变了读者行动。
 
 具体编辑规则见 [Content 交接规范](../../content/skills/xiaohongshu/nia-content-production/references/market-research-handoff.md)。本目录不包含私人研究数据、原文全文或凭证。
+
+
+## 解释深度交接（2026-12-12）
+
+为AI小红书账号提供深度研究时，除 JSON 结构外，交付可独立阅读的研究备忘录：最重要发现及原文位置、基线和机制依据、证据冲突与竞争解释、谁的何种选择被改变、未知和缺口。多个产品作者说明不算同一效果结论的独立互证；待检验方案不算实测发现。Content 先形成完整解释稿，再将论点映射到页面；参见 [本地编辑深度标准](../../content/skills/xiaohongshu/nia-content-production/references/editorial-depth-standard.md)。结构检查不证明研究或审查已执行。

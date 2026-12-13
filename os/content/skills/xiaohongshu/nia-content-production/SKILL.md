@@ -23,7 +23,7 @@ metadata:
 
 已有选题、讲稿或工程就接着做，不重新造题或强制完整生产。维护系统不创建虚构内容记录。输入分流可运行 `python3 <本目录>/scripts/control.py route --input-kind topic --series explain`；输入类型还包括 script/html/raw_video/mixed/reference_video/final_video/cover，系列为 surf/explain/build。该命令只定位阶段和真实 Skill 路径，不代表已经制作产物。
 
-现有选题记录仍走 `python3 ~/NiaOS/os/content/content-inbox.py`；开发环境 `python3 scripts/content/inbox.py --terminal-env`。先 list/show 找到已有记录，未存在才 capture。production 返回本版本目录，从第一个 ready 阶段读取 TASK.md 和原版 Skill；真实产物验收后才 verify-production。已有文字不重复 run。当前任务指定模型时显式传 `--model claude-fable-5-2`，不改变用户全局或历史阶段默认配置。
+现有选题记录仍走 `python3 ~/NiaOS/os/content/content-inbox.py`；开发环境 `python3 scripts/content/inbox.py --terminal-env`。先 list/show 找到已有记录，未存在才 capture。production 返回本版本目录，从第一个 ready 阶段读取 TASK.md 和原版 Skill；真实产物验收后才 verify-production。已有文字不重复 run。内容生产时显式传 `--model claude-fable-5-2`，不改变用户全局或历史阶段默认配置。
 
 工程维护的本地文件与验证报告可直接保存在本目录，无需先通过内容收件箱。
 
@@ -76,3 +76,14 @@ metadata:
 ## 视觉偏硬时的接续
 
 用户反馈粗黑标题、封闭表格或报告感太强时，按 [四页视觉返修](examples/toolchain-depth/visual-soft.md) 选择 soft-editorial。该 profile 用轻字重、开放对照、轻线关系图、柔和批注与分步短笺保留信息密度；通过每页 visual_profile 显式选择，不能只换配色。事实、来源、条件、计划状态必须保留，修改后看实际手机与原尺寸画面。已选猫型按节点参与解释，主题不适合时省略。
+
+
+## 报道与解释深度（2026-12-12）
+
+用户已认可柔和视觉，但要求内容深度对标 WSJ/BBC。先读 [研究与解释深度](references/editorial-depth-standard.md)，按原文证据完成研究备忘录与可独立阅读的解释稿，再拆页、压缩和渲染。三份产品说明不能作为同一效果主张的独立互证；多个待检验解释不是调查发现。每页关联具体论点、稿件段落和原文位置，检查删减是否扩大主张。核心材料不足时补研究或缩小承诺，不让复杂图替代报道。参考 [旧稿审计](examples/toolchain-depth/editorial-depth-audit.md) 与 [下一步报道计划](examples/toolchain-depth/reporting-brief.md)，后者未执行，不能当成果。媒体公开原则是参考，不代表已达到其报道能力或得到其认可。
+
+
+## Content OS 调用与归属
+
+内容判断、脚本、设计方案和返修显式调用 `claude-fable-5-2`。按当前任务选取获准的上下文，使用 `os/content/scripts/run_fable.py` 并保留回执。检索、截图、渲染、转写、格式检查与 Git 同步由对应工具执行。模型异常或回执型号不符时保留未完成状态。
+跨账号任务从 [Content OS](../../content-os/SKILL.md) 进入。

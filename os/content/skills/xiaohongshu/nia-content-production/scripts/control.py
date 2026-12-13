@@ -661,6 +661,7 @@ def cmd_route(args):
         "production_profile": profile["production_profile"],
         "publication_plan": profile.get("publication_plan"),
         "editorial_preflight": config.get("editorial_preflight"),
+        "editorial_depth_policy": config.get("editorial_depth_policy"),
         "shared_stages": profile["shared_stages"],
         "stage_sequence": profile["stage_sequence"],
         "prior_gate_status": "not inferred from input kind; verify existing evidence",

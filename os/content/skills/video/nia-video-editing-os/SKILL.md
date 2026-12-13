@@ -47,7 +47,7 @@ AI 专业讲解服务想弄懂一个问题的观众，素材用专业口播、�
 python3 scripts/run.py --db feedback.sqlite3 run inbox cut-v1 --cache cache --cohort ai-tutorial
 ```
 
-逐段决策保存在 plan.json。三个候选为 speaker（讲述和证据）、walkthrough（实操）、illustrated（图解）。用 `--strategy` 导出指定方案。auto 结合当前渠道本人评分和段落用途。HTML 支持静态和 CSS/Web Animations 时间采样，JS 驱动的交互演示应先录为视频。字幕有可编辑 SRT 和 MP4 软字幕轨。修改切点、源文件或策略后输出到新目录，未变的非 HTML 片段可以从缓存重用。
+逐段决策保存在 plan.json。三个候选为 speaker（讲述和证据）、walkthrough（实操）、illustrated（图解）。用 `--strategy` 导出指定方案。auto 通过 Fable 结合渠道评分和段落用途选剪法。HTML 支持静态和 CSS/Web Animations 时间采样，JS 驱动的交互演示应先录为视频。字幕有可编辑 SRT 和 MP4 软字幕轨。修改切点、源文件或策略后输出到新目录，未变的非 HTML 片段可以从缓存重用。
 
 ## 风格评审和模型
 
@@ -58,7 +58,7 @@ python3 scripts/run.py --db feedback.sqlite3 import-ratings nia-edit-ratings.jso
 python3 scripts/run.py --db feedback.sqlite3 rate xiaohongshu illustrated 4 --note '示例，按本人意见填写'
 ```
 
-分身评审由用户明确延期。Fable 模式使用 Anthropic 官方 Messages API，需该端点专用的 NIA_ANTHROPIC_API_KEY，运行时传 `--strategy fable`。请求包含逐段文字、候选素材名称、同渠道同主题组的 24 小时观测和个人评分。保存应答模型、消息 ID、用量、预测口径与候选理由。缺凭证、模型不符、应答无效时退出。其他模式无模型评分。
+Content OS 的视频新决策默认调用 `run_fable.py`，由已配置的 Claude CLI 使用 Fable 5.2。`--strategy fable` 显式调用同一入口。口播发送候选、段落说明和可比观测，Vlog 从已有选段中挑选。保留实际回执、预测口径与理由。明确指定已经审阅的剪法可用于重导出。
 
 ## 成片、可编辑交接与渠道反馈
 
@@ -81,3 +81,8 @@ python3 scripts/run.py --db feedback.sqlite3 report xiaohongshu ai-tutorial --ho
 对 72 小时和 7 天快照分别指定 72、168。只有数据能区分人群、主题、时段和曝光差异时，才把策略观察升级为编辑规则。
 
 [首轮测试的输入、结果和待验证项](references/acceptance.md)
+
+
+## 模型调用
+
+内容判断、稿件、脚本、视觉方案和返修走 Content OS 的 `scripts/run_fable.py`，以 `claude-fable-5-2` 回执确认实际运行。渲染、转写、试听和发布交接使用对应工具，记录实际完成范围。

@@ -70,3 +70,8 @@ Treat platform syntax as user-specific. If a different platform uses other tags,
 - Inspect the first and last paragraphs and several transitions in full.
 - Verify both pure and marked files are non-empty after every edit. Never derive a marked version from a truncated file.
 - Report the created variants and link only the final user-facing files.
+
+
+## 模型调用
+
+内容判断、稿件、脚本、视觉方案和返修走 Content OS 的 `scripts/run_fable.py`，以 `claude-fable-5-2` 回执确认实际运行。渲染、转写、试听和发布交接使用对应工具，记录实际完成范围。

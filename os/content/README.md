@@ -1,10 +1,11 @@
 # NIA Content OS
 
-从 [NIA Content Production](skills/xiaohongshu/nia-content-production/SKILL.md) 进入。用户提供已有选题、稿件、HTML 或视频时，从对应阶段接续。工作流覆盖小红书、视频、品牌合作、播客和公众号。各渠道沿用自己的受众、媒介和交付规则。
+从 [Content OS 主入口](skills/content-os/SKILL.md) 按账号、渠道与当前材料接续。小红书、商单、视频、播客、公众号与共享制作均有独立工作流。内容生产使用 Fable 5.2，并核对模型回执。
 
+- [生产路线与模型命令](workflows/skill-integration.md)
+- [统一能力清单](skill-registry.json)
 - [制作流程和交接](workflows/production.md)
-- [能力目录](skills/catalog.json)
-- [小红书栏目与制作入口](skills/xiaohongshu/nia-content-production/README.md)
+- [兼容目录与历史入口](skills/catalog.json)
 
 从仓库根目录验证：
 

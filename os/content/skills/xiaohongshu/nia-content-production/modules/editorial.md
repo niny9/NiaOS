@@ -181,3 +181,8 @@ Script structure:
 Total 120-240s. Visual: footage + workspace + dev recordings + demo.
 
 All series share same narrative principles. Different production approaches, same editorial standards.
+
+
+## 从研究到页面的深度检查
+
+按 [报道与解释深度](../references/editorial-depth-standard.md) 审阅完整稿，再拆成小红书内容。每页保留论点ID、完整稿段落和原文位置的对应；删重复不删关键限定。解释稿必须先回答主问题；没有新发现的方案不能用“原因已经查明”的标题。若仍只剩注意事项、来源列表和待检验框架，返回研究或缩小承诺，不继续换模板。用户认可 soft-editorial 视觉不改变当前内容深度未通过的状态。

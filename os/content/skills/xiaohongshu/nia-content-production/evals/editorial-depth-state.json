@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "account_id": "nia-ai",
+  "channel_id": "xiaohongshu",
+  "visual": {"profile": "soft-editorial", "status": "USER_ACCEPTED", "basis": "用户2026-12-11表示图可以，要求改进研究和表达深度"},
+  "existing_content_depth": {"status": "NOT_ACCEPTED", "basis": "用户指出生成深度不足，要求对标WSJ/BBC"},
+  "scope": "研究与编辑标准修订、旧案例审查及下一步报道计划；本轮不声称已经完成新的事实调查",
+  "reporting": {"toolchain_experiment": "NOT_EXECUTED", "interviews": "NOT_EXECUTED", "independent_outcome_validation": "NOT_EXECUTED"},
+  "editorial_benchmark": {"wsj_public_standards": "READ_ON_2026-12-11", "bbc_archived_accuracy_pdf": "READ_ON_2026-12-11", "bbc_current_online_guidelines": "UNAVAILABLE", "individual_depth_articles_comparison": "NOT_EXECUTED"}
+}

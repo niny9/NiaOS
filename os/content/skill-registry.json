@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "registry_name": "NIA Content OS Skill Registry",
+    "last_updated": "2026-12-13",
+    "model_policy": {
+      "content_production_model": "claude-fable-5-2",
+      "tool_qa_model": "codex-or-runtime",
+      "enforcement": "required"
+    }
+  },
+  "skills": [
+    {
+      "id": "content-os",
+      "mode": "bundled",
+      "path": "skills/content-os/SKILL.md",
+      "description": "按账号、渠道与当前素材分流内容制作，使用 Fable 5.2 并核验回执。",
+      "workflows": [
+        "xiaohongshu",
+        "brand-collab",
+        "video",
+        "podcast",
+        "wechat",
+        "visual",
+        "writing",
+        "research",
+        "publishing",
+        "qa"
+      ]
+    },
+    {
+      "id": "nia-content-production",
+      "mode": "bundled",
+      "path": "skills/xiaohongshu/nia-content-production/SKILL.md",
+      "description": "Nia AI 内容生产主入口，承接选题、研究、口播、素材、视觉和剪辑；统一调用历史选题、HTML 和视频能力",
+      "workflows": [
+        "xiaohongshu",
+        "video",
+        "visual",
+        "research",
+        "publishing"
+      ]
+    },
+    {
+      "id": "nia-xhs-topic-gate",
+      "mode": "bundled",
+      "path": "skills/xiaohongshu/nia-xhs-topic-gate/SKILL.md",
+      "description": "Nia 小红书 AI 选题六层 Gate、100 分评分、用户题改写和证据审查",
+      "workflows": [
+        "xiaohongshu",
+        "research",
+        "qa"
+      ]
+    },
+    {
+      "id": "nia-xhs-cover",
+      "mode": "bundled",
+      "path": "skills/xiaohongshu/nia-xhs-cover/SKILL.md",
+      "description": "Nia 小红书按栏目制作或修改封面，输出可编辑 HTML、封面图与缩略图",
+      "workflows": [
+        "xiaohongshu",
+        "visual"
+      ]
+    },
+    {
+      "id": "nia-xhs-interactive-html",
+      "mode": "bundled",
+      "path": "skills/xiaohongshu/nia-xhs-interactive-html/SKILL.md",
+      "description": "NIA Content OS HTML 内容制作，承接确定选题、文案与证据，完成模板适配、排版、交互和浏览器验收",
+      "workflows": [
+        "xiaohongshu",
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "nia-xhs-html",
+      "mode": "alias",
+      "path": "skills/xiaohongshu/nia-xhs-html/SKILL.md",
+      "description": "NIA Content OS HTML 制作历史入口，自动转入 nia-xhs-interactive-html",
+      "workflows": [
+        "xiaohongshu",
+        "visual",
+        "publishing"
+      ],
+      "canonical_id": "nia-xhs-interactive-html"
+    },
+    {
+      "id": "nia-xhs-brand-collab",
+      "mode": "bundled",
+      "path": "skills/xiaohongshu/nia-xhs-brand-collab/SKILL.md",
+      "description": "Nia 小红书品牌商单端到端流程，从 Brief 核对、商业选题 Gate、脚本、口播、实测、审核到成片质检和发布复盘",
+      "workflows": [
+        "xiaohongshu",
+        "brand-collab",
+        "video",
+        "research"
+      ]
+    },
+    {
+      "id": "content-os-video-edit",
+      "mode": "bundled",
+      "path": "skills/video/content-os-video-edit/SKILL.md",
+      "description": "Content OS 视频阶段统一入口，承接口播、AI 教学与独立生活 Vlog，支持素材库、逐段剪辑、成片 QA",
+      "workflows": [
+        "video"
+      ]
+    },
+    {
+      "id": "nia-video-editing-os",
+      "mode": "bundled",
+      "path": "skills/video/nia-video-editing-os/SKILL.md",
+      "description": "Nia 视频素材收件箱、逐段混剪、三方案对比、本人偏好评分、成片验收和渠道反馈",
+      "workflows": [
+        "video"
+      ]
+    },
+    {
+      "id": "spiral-text-intro",
+      "mode": "bundled",
+      "path": "skills/video/spiral-text-intro/SKILL.md",
+      "description": "制作个性文字旋转开场，支持本地生成视频或按剪映界面复现",
+      "workflows": [
+        "video",
+        "visual"
+      ]
+    },
+    {
+      "id": "research-podcast-tts",
+      "mode": "bundled",
+      "path": "skills/podcast/research-podcast-tts/SKILL.md",
+      "description": "深度研究、报告、笔记转为自然中文单人口播播客和 TTS 配音稿",
+      "workflows": [
+        "podcast",
+        "research",
+        "writing"
+      ]
+    },
+    {
+      "id": "the-z-prompt-solo-workflow",
+      "mode": "bundled",
+      "path": "skills/podcast/the-z-prompt-solo-workflow/SKILL.md",
+      "description": "The Z Prompt 单人和双人播客端到端制作：嘉宾准备、剪辑、音频时间轴、频道文案、头图、验证和归档",
+      "workflows": [
+        "podcast",
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "market-os-decision-research",
+      "mode": "provider",
+      "path": null,
+      "description": "可审计 AI 市场调研，建立需求、供给、约束量化矩阵，核验口径与反证",
+      "workflows": [
+        "research"
+      ]
+    },
+    {
+      "id": "agent-reach",
+      "mode": "provider",
+      "path": null,
+      "description": "17 平台联网搜索与阅读（小红书/抖音/微博/推特/B站/V2EX/Reddit/LinkedIn/GitHub/YouTube/RSS 等）",
+      "workflows": [
+        "research"
+      ]
+    },
+    {
+      "id": "imagegen",
+      "mode": "provider",
+      "path": null,
+      "description": "AI 生成或编辑位图图像，包括照片、插图、纹理、精灵、模型和透明背景素材",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "frontend-design",
+      "mode": "provider",
+      "path": null,
+      "description": "新 UI 或重塑现有界面时的独特视觉设计指南，包括美学方向、排版和非模板化选择",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "hallmark",
+      "mode": "provider",
+      "path": null,
+      "description": "反 AI 堆砌设计 Skill，用于新页面、审核、重设计和从 URL 或截图提取设计",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "huashu-design",
+      "mode": "provider",
+      "path": null,
+      "description": "花叔 Design，用 HTML 做高保真原型、幻灯片、动画、可视化与专家评审，新设计 100% 先出三个方向初稿",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "frontend-slides",
+      "mode": "provider",
+      "path": null,
+      "description": "从零创建或转换 PowerPoint 为动画丰富的 HTML 演示文稿",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "guizang-ppt-skill",
+      "mode": "provider",
+      "path": null,
+      "description": "生成横向翻页网页 PPT（单 HTML），含 WebGL 背景、演讲者视图、观众屏同步，提供电子杂志和瑞士国际主义风格",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "taste-skill",
+      "mode": "provider",
+      "path": null,
+      "description": "反堆砌前端 Skill，构建 figma.com 和 x.ai 水准的公司网站，使用真实照片和产品 UI",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "answer-me-with-html",
+      "mode": "provider",
+      "path": null,
+      "description": "将回答转为单页可视化 HTML 解释器，主动用于流程、架构、对比、权衡和决策的解释",
+      "workflows": [
+        "visual",
+        "publishing",
+        "writing"
+      ]
+    },
+    {
+      "id": "humanizer-zh",
+      "mode": "provider",
+      "path": null,
+      "description": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然",
+      "workflows": [
+        "writing"
+      ]
+    },
+    {
+      "id": "humanizer",
+      "mode": "provider",
+      "path": null,
+      "description": "改写 AI 语气的英文文本，去除 AI 标志性对比、结构和填充表达",
+      "workflows": [
+        "writing"
+      ]
+    },
+    {
+      "id": "shuorenhua",
+      "mode": "provider",
+      "path": null,
+      "description": "按用户要求审稿或去 AI 味，支持中英文，保留事实、术语与责任主体，支持只标问题",
+      "workflows": [
+        "writing",
+        "qa"
+      ]
+    },
+    {
+      "id": "stop-slop",
+      "mode": "provider",
+      "path": null,
+      "description": "去除英文散文中的 AI 写作模式，用于起草、编辑或审查文本",
+      "workflows": [
+        "writing"
+      ]
+    },
+    {
+      "id": "playwright",
+      "mode": "provider",
+      "path": null,
+      "description": "从终端自动化真实浏览器（导航、表单填充、快照、截图、数据提取、UI 流程调试）",
+      "workflows": [
+        "research"
+      ]
+    },
+    {
+      "id": "browser-use",
+      "mode": "provider",
+      "path": null,
+      "description": "通过 CDP 直接浏览器控制，用于 Web 交互、自动化、抓取、测试、截图和站点/应用工作",
+      "workflows": [
+        "research"
+      ]
+    },
+    {
+      "id": "qa",
+      "mode": "provider",
+      "path": null,
+      "description": "质量保证与验收工具",
+      "workflows": [
+        "qa"
+      ]
+    },
+    {
+      "id": "lark-doc",
+      "mode": "provider",
+      "path": null,
+      "description": "飞书云文档（Docx/Wiki）读取和编辑，支持文档图片附件和思维笔记",
+      "workflows": [
+        "writing",
+        "research",
+        "publishing"
+      ]
+    },
+    {
+      "id": "lark-whiteboard",
+      "mode": "provider",
+      "path": null,
+      "description": "飞书画板查询和编辑，支持导出预览图片和原始节点结构",
+      "workflows": [
+        "visual",
+        "research"
+      ]
+    },
+    {
+      "id": "figma",
+      "mode": "provider",
+      "path": null,
+      "description": "从 Figma 获取设计上下文、截图、变量和资源，将 Figma 节点转为生产代码",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "documents",
+      "mode": "provider",
+      "path": null,
+      "description": "读取、创建、编辑、红线标注和批注 Word (.docx) 文档",
+      "workflows": [
+        "writing",
+        "publishing"
+      ]
+    },
+    {
+      "id": "pdf",
+      "mode": "provider",
+      "path": null,
+      "description": "读取、创建、检查、渲染和验证 PDF 文件，包括可填写 AcroForms",
+      "workflows": [
+        "writing",
+        "publishing"
+      ]
+    },
+    {
+      "id": "presentations",
+      "mode": "provider",
+      "path": null,
+      "description": "读取、创建或编辑演示文稿，支持 PowerPoint/PPT/PPTX 和 Google Slides",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "template-creator",
+      "mode": "provider",
+      "path": null,
+      "description": "创建或更新可复用个人 Codex artifact-template skill",
+      "workflows": [
+        "writing"
+      ]
+    },
+    {
+      "id": "visualize",
+      "mode": "provider",
+      "path": null,
+      "description": "直接在对话中创建可视化和交互工具，主动用于展示工作原理、探索变化、比较检查、创建模拟、地图、图表",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "sites",
+      "mode": "provider",
+      "path": null,
+      "description": "构建网站（落地页、作品集、仪表板、门户、追踪器、枢纽、游戏、活动注册或工具）及 Sites 托管管理",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "sites-remix",
+      "mode": "provider",
+      "path": null,
+      "description": "Sites 再混合与定制",
+      "workflows": [
+        "visual",
+        "publishing"
+      ]
+    },
+    {
+      "id": "manim-video",
+      "mode": "provider",
+      "path": null,
+      "description": "使用 Manim Community Edition 制作数学和技术动画，3Blue1Brown 风格解释视频、算法可视化、方程推导",
+      "workflows": [
+        "video",
+        "visual"
+      ]
+    },
+    {
+      "id": "video-use",
+      "mode": "provider",
+      "path": null,
+      "description": "通过对话编辑任何视频：转写、剪切、调色、生成覆盖动画、烧录字幕",
+      "workflows": [
+        "video"
+      ]
+    },
+    {
+      "id": "wechat-publisher",
+      "mode": "provider",
+      "path": null,
+      "description": "使用 jiji262/wechat-publisher 撰写、排版公众号文章，用户明确要求时保存到微信公众号草稿箱",
+      "workflows": [
+        "wechat",
+        "publishing"
+      ],
+      "runtime": "Install the provider and configure the authorized WeChat account locally."
+    },
+    {
+      "id": "yichen-jianying-edit",
+      "mode": "provider",
+      "path": null,
+      "description": "在装有匹配版本剪映的 Apple Silicon Mac 上，无界面生成可编辑草稿或修改已有多轨草稿",
+      "workflows": [
+        "video"
+      ]
+    },
+    {
+      "id": "remotion-best-practices",
+      "mode": "provider",
+      "path": null,
+      "description": "Remotion 最佳实践 - 在 React 中创建视频",
+      "workflows": [
+        "video"
+      ]
+    },
+    {
+      "id": "chatcut:asset-import",
+      "mode": "provider",
+      "path": null,
+      "description": "通过托管 Codex 插件导入本地或下载媒体，或重新链接缺失媒体到现有 ChatCut 资产",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:chatcut-plugin-basics",
+      "mode": "provider",
+      "path": null,
+      "description": "ChatCut 安装、复刻爆款视频和 Codex 托管 ChatCut 视频编辑的强制前置",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:create-motion-graphics",
+      "mode": "provider",
+      "path": null,
+      "description": "使用 ChatCut 插件添加、创建、手写、修补或放置 Motion Graphic JSX 资产",
+      "workflows": [
+        "video",
+        "visual"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:digital-human",
+      "mode": "provider",
+      "path": null,
+      "description": "创建脚本或音频驱动的数字人/角色口播/数字分身/照片开口说话视频",
+      "workflows": [
+        "video",
+        "visual"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:export",
+      "mode": "provider",
+      "path": null,
+      "description": "托管 ChatCut 插件会话：导出或交付 ChatCut 项目（视频、音频、字幕、XML 和渲染状态检查）",
+      "workflows": [
+        "video",
+        "publishing"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:get-started",
+      "mode": "provider",
+      "path": null,
+      "description": "ChatCut 新用户欢迎：ChatCut 功能、三个入门任务和视频请求",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:known-errors",
+      "mode": "provider",
+      "path": null,
+      "description": "诊断 ChatCut 插件工具失败、拒绝突变、意外响应形状和阻塞的导入、生成或渲染操作",
+      "workflows": [
+        "qa",
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:multicam-sync",
+      "mode": "provider",
+      "path": null,
+      "description": "同步多机位/多录音机拍摄素材，默认制作跟随发言人草稿",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:music",
+      "mode": "provider",
+      "path": null,
+      "description": "ChatCut 新生成音乐、配乐、主题音乐、BGM 或歌曲的统一入口",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:product-help",
+      "mode": "provider",
+      "path": null,
+      "description": "使用最新官方文档回答当前 ChatCut 产品问题：功能、UI、故障排除、功能可用性、积分、计划、订阅、定价、支付、下载",
+      "workflows": [
+        "qa",
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:shader-gen",
+      "mode": "provider",
+      "path": null,
+      "description": "AI WebGL 视频效果、转场、蒙版和调色（LUT/电影感）的 shader 生成器",
+      "workflows": [
+        "video",
+        "visual"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:talking-head-guide",
+      "mode": "provider",
+      "path": null,
+      "description": "编辑语音主导视频指南：单人口播、双人/多人访谈、视频播客、讲座、教程，包括语音清理、去口癖、MG 叠加、B-roll、音乐或字幕",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:transcription",
+      "mode": "provider",
+      "path": null,
+      "description": "托管 ChatCut 插件会话：为视频添加字幕或转写语音，转写准备、字幕、转写修复、去口癖和语音主导编辑设置",
+      "workflows": [
+        "video",
+        "writing"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:video-gen",
+      "mode": "provider",
+      "path": null,
+      "description": "AI 视频生成（Seedance、Kling、Gemini Omni、MiniMax H3）：文生视频、图生视频、首尾帧转场、参考引导生成",
+      "workflows": [
+        "video",
+        "visual"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:video-translation",
+      "mode": "provider",
+      "path": null,
+      "description": "视频译制、多语言配音、语音翻译、口型同步本地化，可选保留说话人声音和生成翻译字幕",
+      "workflows": [
+        "video",
+        "writing"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:visual-analysis",
+      "mode": "provider",
+      "path": null,
+      "description": "验证组合 ChatCut 编辑、比较源帧、定位视觉变化和构建标记接触表",
+      "workflows": [
+        "video",
+        "visual",
+        "qa"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:voice",
+      "mode": "provider",
+      "path": null,
+      "description": "文本转语音（TTS）、声音克隆、旁白放置/同步和自定义音效（SFX）生成器",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "chatcut:widget-forms",
+      "mode": "provider",
+      "path": null,
+      "description": "使用当前插件宿主支持的表单界面请求结构化 ChatCut 输入",
+      "workflows": [
+        "video"
+      ],
+      "runtime": "ChatCut plugin and the applicable editor session are required."
+    },
+    {
+      "id": "lark-markdown",
+      "mode": "provider",
+      "path": null,
+      "description": "制作和维护飞书 Markdown 内容",
+      "workflows": [
+        "writing"
+      ]
+    },
+    {
+      "id": "lark-slides",
+      "mode": "provider",
+      "path": null,
+      "description": "制作和编辑飞书演示稿",
+      "workflows": [
+        "visual"
+      ]
+    },
+    {
+      "id": "lark-note",
+      "mode": "provider",
+      "path": null,
+      "description": "读取已知飞书纪要的原始逐字记录",
+      "workflows": [
+        "research",
+        "podcast"
+      ]
+    },
+    {
+      "id": "lark-minutes",
+      "mode": "provider",
+      "path": null,
+      "description": "获取飞书妙记转写与录音视频",
+      "workflows": [
+        "research",
+        "video",
+        "podcast"
+      ]
+    },
+    {
+      "id": "lark-workflow-meeting-summary",
+      "mode": "provider",
+      "path": null,
+      "description": "合并会议资料和可追溯原文作为编辑输入",
+      "workflows": [
+        "research"
+      ]
+    },
+    {
+      "id": "wechat-draft",
+      "mode": "bundled",
+      "path": "skills/wechat/wechat-draft/SKILL.md",
+      "description": "承接公众号稿件，生成本地预览与获准的草稿交接。",
+      "workflows": [
+        "wechat",
+        "writing",
+        "publishing"
+      ]
+    }
+  ]
+}

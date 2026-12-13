@@ -431,8 +431,24 @@
     "applies_to": "examples/research-upgrade three simplified specimens",
     "content_depth_status": "NOT_ACCEPTED",
     "reviewer": "user",
-    "date": "2026-12-03",
+    "date": "2026-12-12",
     "publication_status": "unverified",
-    "reason": "内容逻辑太浅；先整合到本账号小红书渠道，不代表深度通过"
+    "reason": "用户认可柔和视觉，仍指出研究与解释深度不足；toolchain-depth是资料拆解与诊断方案，尚无组合实测发现。",
+    "visual_status": "USER_ACCEPTED",
+    "reporting_status": "NOT_EXECUTED"
+  },
+  "editorial_depth_policy": {
+    "policy": "references/editorial-depth-standard.md",
+    "scope": "AI小红书账号/小红书渠道",
+    "benchmark": "对标WSJ/BBC公开编辑原则；不宣称已达到其报道水准",
+    "visual_status": "user accepted soft-editorial on 2026-12-11; preserve",
+    "required_before_new_depth_html": [
+      "有原文位置和范围限制的论点—证据矩阵",
+      "回答主问题、区分发现与假设的研究备忘录",
+      "可独立阅读的完整解释稿",
+      "逐页论点/稿件段落/原文位置映射与删减检查"
+    ],
+    "blocking_decision": "核心证据不足或主判断不能成立时，补研究/缩承诺/明确改为方案，不以渲染技术通过替代内容审查",
+    "validator_limit": "research-check只验结构；路由返回规则不代表研究、编辑或深度审查已经执行"
   }
 }

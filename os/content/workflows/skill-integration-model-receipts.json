@@ -1,0 +1,38 @@
+{
+  "scope": "2026-12-13 Content OS skill integration",
+  "registry_and_routing": {
+    "date": "2026-12-13",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "returncode": 0,
+    "is_error": false,
+    "cost_usd": 0.26502435,
+    "duration_seconds": 171.55,
+    "prompt_sha256": "f4a1a49823cb7b31a504ef669c41c88acc5ecd3aa44172570e1aff9692cf2fc0",
+    "tools_enabled": false
+  },
+  "runner_implementation": {
+    "date": "2026-12-13",
+    "requested_model": "claude-fable-5-2",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "returncode": 0,
+    "is_error": false,
+    "cost_usd": 0.03466185000000001,
+    "duration_seconds": 19.98,
+    "prompt_sha256": "8878e6c143838ca604624c4a8bcb40f5d52d8a3061d6d7be69eeb8e09983b3ac",
+    "tools_enabled": false
+  },
+  "live_runner_smoke": {
+    "model_requested": "claude-fable-5-2",
+    "model_reported": "claude-fable-5-2",
+    "timestamp": "2026-12-13T06:50:33.426223+00:00",
+    "prompt_sha256": "586bbcd97314c9b2207d2d86c7014047086000b1588a9d19fecb384a9eefc35e",
+    "status": "success",
+    "elapsed_seconds": 7.070659832999809,
+    "cost_usd": 0.0030111
+  }
+}

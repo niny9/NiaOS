@@ -68,3 +68,8 @@ python3 SKILL/scripts/run.py doctor
 转写优先使用已有同源逐词稿；付费 ASR 沿用本次授权，不自动开户或重复提交。
 
 原创上游代码采用个人学习和非商业许可，见上游 `LICENSE`；商业使用需要作者书面授权。
+
+
+## 模型调用
+
+内容判断、稿件、脚本、视觉方案和返修走 Content OS 的 `scripts/run_fable.py`，以 `claude-fable-5-2` 回执确认实际运行。渲染、转写、试听和发布交接使用对应工具，记录实际完成范围。
