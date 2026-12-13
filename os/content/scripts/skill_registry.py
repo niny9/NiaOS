@@ -253,11 +253,36 @@ def main():
         help="Path to registry file (default: os/content/skill-registry.json)"
     )
 
+    parser.add_argument("--material", help="Route a local material name or brief without uploading it")
     args = parser.parse_args()
 
     try:
         registry_path = Path(args.registry)
         registry = load_registry(registry_path)
+
+        if args.material is not None:
+            import subprocess
+            value = args.material.strip().lower()
+            if not value or len(value) > 1024:
+                raise ValueError("Provide a short material name or brief")
+            root = Path(__file__).resolve().parents[1]
+            base = root / "skills/xiaohongshu/nia-content-production"
+            rules = json.loads((base / "references/desk-rules.json").read_text(encoding="utf-8"))
+            route = next(((workflow, skill) for pattern, workflow, skill in rules["handoff"]
+                          if re.search(pattern, value)), ("xiaohongshu", "nia-content-production"))
+            workflow, skill = route
+            info = resolve_skill(registry, skill, registry_path.parent)
+            if not info["resolved_path"]:
+                raise ValueError("Missing entry: " + skill)
+            result = {"workflow": workflow, "entry": info, "executed": False}
+            if workflow == "xiaohongshu":
+                run = subprocess.run([sys.executable, "-B", str(base / "scripts/control.py"),
+                                      "route", "--material=" + value], capture_output=True, text=True)
+                if run.returncode:
+                    raise ValueError("Check Content OS production route")
+                result["production"] = json.loads(run.stdout)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
 
         if args.resolve:
             result = resolve_skill(registry, args.resolve, registry_path.parent)

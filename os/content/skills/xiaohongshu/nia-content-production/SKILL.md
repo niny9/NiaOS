@@ -92,3 +92,10 @@ metadata:
 ## 从读者任务确定打法
 
 小红书新选题及重写先读 [读者任务与内容打法](references/reader-task-strategy.md)。先说明谁此刻卡在哪里、读者能带走什么，再定栏目、主打法和首帧的可核对证据。HTML只承担有用的对照、步骤或可保存清单。[同稿改图卡案例](examples/reader-task-card/editorial.md)展示一次完整交接。
+
+## 工作台接续
+
+小红书按本地输入分流可用 `python3 skills/xiaohongshu/nia-content-production/scripts/control.py route --material "实操复盘.html"`，明确的栏目和阶段优先。此命令仅识别任务，不能证明已研究或已发布。NeoOS 2.0 使用 accounts/nia-ai/ip/README.md，neoos-draft.svg 与 neoos.css 只用于待核对的研究稿预览，历史样例保留原始形象。
+
+自有 Skill 更新默认在 niny9/NiaOS 的 os/content 对应路径完成，按本目录树 AGENTS.md 测试并复核可公开内容，提交后用 scripts/sync_verified.py 核验远端 main。
+跨渠道输入由 `python3 scripts/skill_registry.py --material "材料名称或简述"` 分流。命令在 os/content 下运行，仅输出已有入口和后续步骤。

@@ -1,0 +1,23 @@
+{
+  "series": [
+    ["发布会|发布了|速报|上线|更新|官宣|新版本|release|推出|新功能|布局|上架", "surf"],
+    ["模拟|评测|benchmark|机制|原理|拆解", "explain"],
+    ["复盘|我把|我做|实现|搭建|实操|复现|工作流|踩坑|手搓|联通|build in public", "build"]
+  ],
+  "kind": [
+    ["成片|终剪|final[._-]", "final_video"],
+    ["参考视频|拉片|reference[._-]", "reference_video"],
+    ["混剪|多素材|混合素材", "mixed"],
+    ["原片|口播视频|[.](mp4|mov|mkv|webm|m4v)$", "raw_video"],
+    ["封面|cover[.](jpg|png|webp)$", "cover"],
+    ["[.]html?$|<!doctype html|<html[ >]", "html"],
+    ["逐字稿|口播稿|脚本|[.](md|txt|docx)$", "script"]
+  ],
+  "handoff": [
+    ["商单|品牌合作|商业合作|品牌brief", "brand-collab", "nia-xhs-brand-collab"],
+    ["公众号|微信图文", "wechat", "wechat-draft"],
+    ["研究口播|研究播客", "podcast", "research-podcast-tts"],
+    ["播客|podcast|访谈音频|[.](wav|mp3|m4a)$", "podcast", "the-z-prompt-solo-workflow"],
+    ["独立视频|生活vlog|生活 vlog", "video", "content-os-video-edit"]
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 230" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>NeoOS · 2D 排版试样，待原图核验</title>
+<ellipse cx="137" cy="215" rx="100" ry="7" fill="#5B4A4A" opacity=".12"/>
+<g stroke="#493b39" stroke-width="4">
+<path d="M173 185Q237 198 231 139" stroke-width="15"/><path d="M174 185Q237 198 231 139" stroke="#c89aa3" stroke-width="9"/>
+<path d="m204 142 27-40 28 44-27-10Z" fill="#c89aa3"/>
+<rect x="52" y="134" width="124" height="63" rx="21" fill="#846663"/>
+<path fill="#584e50" d="M84 177h96l-2 29h-39l-7-13-5 13H85Z"/>
+<path fill="#fffaf3" d="M82 206q2-13 39-7l5 13H81Zm57-4q34-15 46 6v5h-46Z"/>
+<path fill="#F7F2EC" d="M91 119q-31 35-20 56l13 2v9q45 11 91-1l1-9q33 3 1-49Z"/>
+<path d="M98 149v14m60-14v14m-51 9q22 8 44 0" stroke="#b39995" stroke-width="3"/>
+<path fill="#c89aa3" d="M96 137q-5 30 7 42l20-5-9-34Z"/>
+<ellipse cx="133" cy="134" rx="56" ry="19" fill="#c89aa3"/>
+<g transform="rotate(-5 131 84)">
+<path fill="#fffaf3" d="M60 73Q52 23 97 37q20-8 60-5 23-20 41-21 10 8 7 59c20 42-9 73-77 73S35 115 60 73Z"/>
+<path d="M173 37q8-10 21-14l2 31Z" fill="#e7c6ca" stroke="none"/>
+<path d="M102 39Q64 23 45 47q-7 8 19 24Z" fill="#F7F2EC"/>
+<path d="M70 74Q135 8 204 71" stroke="#5b4a4a" stroke-width="7" opacity=".13"/>
+<rect x="40" y="69" width="25" height="42" rx="12" fill="#c89aa3"/><rect x="201" y="69" width="23" height="42" rx="11" fill="#c89aa3"/>
+<g stroke="#282329" stroke-width="7"><circle cx="99" cy="91" r="31"/><circle cx="170" cy="91" r="31"/><path d="M131 87h6"/></g>
+<path d="M86 88h25m46 0h25" stroke-width="5"/><path fill="#30272b" d="M95 89q6 23 12 0m60 0q6 23 12 0"/>
+<path d="M132 106h5l-3 2Zm-4 8q7 6 15-1" stroke-width="3"/>
+</g></g></svg>

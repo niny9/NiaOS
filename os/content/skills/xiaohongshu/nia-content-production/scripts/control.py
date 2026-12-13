@@ -457,6 +457,9 @@ class DependencyInventory:
             self.registry_root,
             Path.home() / ".codex" / "skills",
             Path.home() / ".codex" / "skills" / "external",
+            Path.home() / ".agents" / "skills",
+            Path.home() / ".claude" / "skills",
+            Path.home() / ".codex" / "skills" / "video-use" / "skills",
             Path.home() / "NiaOS" / "os" / "content" / "skills",
             Path.home() / ".nia" / "skills",
             Path.cwd() / "external",
@@ -551,10 +554,44 @@ class DependencyInventory:
         return inventory
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def desk_rules():
+    path = Path(__file__).resolve().parents[1] / "references/desk-rules.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def infer_route(material):
+    """Only classify locally supplied names/text. No network, file reads or approval."""
+    import re
+    value = material.strip().lower()
+    if not value:
+        raise ValueError("empty routing input")
+    rules = desk_rules()
+
+    def first(field, fallback):
+        return next((key for pattern, key in rules[field] if re.search(pattern, value)), fallback)
+
+    kind = first("kind", "topic")
+    series = first("series", "explain")
+    return kind, series
+
+
 def cmd_route(args):
     """Route content to production pipeline with series-specific profiles."""
     import json
     from pathlib import Path
+
+    material = getattr(args, "material", "")
+    if material.strip():
+        kind, series = infer_route(material)
+        args.input_kind = args.input_kind or kind
+        args.series = args.series or series
+    if not args.input_kind or not args.series:
+        print(json.dumps({"error": "provide --material or both --input-kind and --series"}))
+        return 1
 
     # Load series profiles
     profiles_path = Path(__file__).resolve().parents[1] / "references" / "series-profiles.json"
@@ -585,7 +622,7 @@ def cmd_route(args):
 
     profile = dict(profiles[args.series])
     medium = getattr(args, "medium", "auto")
-    if args.input_kind in ("raw_video", "reference_video", "final_video"):
+    if args.input_kind in ("raw_video", "reference_video", "final_video", "mixed"):
         medium = "video"
     elif medium == "auto":
         medium = "image" if profile.get("publication_plan", {}).get("default_medium") == "image_post" else "video"
@@ -682,7 +719,12 @@ def cmd_route(args):
         if medium == "image":
             edit_stage = "image-layout"
         result["remaining_stages"] = [next_op] + sequence[sequence.index(edit_stage):]
-    result["brand_identity"] = config["brand_identity"]
+    result["brand_identity"] = dict(config["brand_identity"], neoos={
+        "spec": "accounts/nia-ai/ip/README.md",
+        "draft_mark": "skills/xiaohongshu/nia-content-production/assets/ip/neoos-draft.svg",
+        "approved_reference": "requires_separate_reference",
+        "release_approved": False,
+    })
     result["production_status"] = config["status"]
     if args.input_kind == "html":
         result["html_note"] = routing["html"]["note"]
@@ -839,9 +881,10 @@ def main():
     route_parser = subparsers.add_parser("route")
     route_parser.add_argument("--html-role", choices=["publication", "archive"], default="publication")
     route_parser.add_argument("--medium", choices=["auto", "image", "video"], default="auto", help="Publishing medium; editorial choice must precede new HTML")
-    route_parser.add_argument("--input-kind", required=True,
+    route_parser.add_argument("--material", default="", help="Local title, file name or brief; explicit flags override inference")
+    route_parser.add_argument("--input-kind",
         choices=["topic", "script", "html", "cover", "raw_video", "mixed", "reference_video", "final_video"])
-    route_parser.add_argument("--series", required=True, choices=["surf", "explain", "build"])
+    route_parser.add_argument("--series", choices=["surf", "explain", "build"])
 
     dep_parser = subparsers.add_parser("dependency-inventory")
     dep_parser.add_argument("--json", action="store_true", help="JSON is the default output")

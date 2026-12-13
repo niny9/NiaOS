@@ -1,0 +1,26 @@
+/* Draft deck only. Never alter a source image or a previously approved export. */
+body[data-series] {--color-paper:#f7f2ec;--color-ink:#382e2e;--color-ink-muted:#695956;--color-rule:#d9c9bf;--color-accent:#e7c6ca;--color-accent-deep:#70404b}
+body[data-series=surf]{--color-paper:#f7f7f8;--color-rule:#d9dce0;--color-ink:#272628}
+body[data-series=build]{--color-paper:#f6f4ef}
+.deck .masthead-name b{font:italic 600 1.35em Georgia,serif;letter-spacing:-.04em;color:#493638}
+.deck .reading-card{background:transparent;border:0;border-top:2px solid var(--color-rule);box-shadow:none;border-radius:0;padding:1.6em 0 0}
+.deck .lead h1,.deck .lead h2{font-family:inherit;font-weight:520;line-height:1.24;text-wrap:balance;letter-spacing:-.035em}
+.deck .step{display:flex;align-items:center;gap:1em;margin-bottom:1em;font:500 clamp(14px,1.95vw,26px)/1.3 system-ui;color:#774753}
+.step i{height:2px;width:3.5em;background:#c89aa3}
+.deck .lead img{display:block;float:right;width:clamp(105px,16vw,210px);margin:-.5em 0 .4em .6em}
+.deck .copy{line-height:1.65;font-weight:400}
+.deck .citations .nia-signature{font:italic 1em Georgia,serif}
+[data-series=surf] .reading-card{border:0;border-left:3px solid #c89aa3;padding:0 0 0 1.3em}
+[data-series=build] .step{font-family:ui-monospace,monospace}
+[data-series=explain] .card-heading{font-family:Georgia,"Songti SC",serif;font-weight:500}
+@media(min-width:760px) and (max-aspect-ratio:4/5){
+.deck {padding:5vw 7vw;gap:3vh}
+.deck .lead h1{font-size:6.9vw}
+.deck .lead h2{font-size:5.9vw}
+.deck .copy{font-size:3.15vw}
+.deck .lead img{width:22vw}
+.deck .screen{gap:3vh}
+.deck .citations{font-size:2.2vw}
+.deck .card-heading{font-size:3.3vw}
+}
+@media(max-width:600px){.deck .lead h1{font-size:clamp(27px,7vw,38px)}.deck .lead img{width:92px}.deck .step{font-size:13px}}
