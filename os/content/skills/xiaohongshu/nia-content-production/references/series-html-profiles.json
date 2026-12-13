@@ -15,7 +15,8 @@
         "publication_surface": true,
         "role": "快速速报新事件",
         "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
-        "max_pages": 5
+        "max_pages": 5,
+        "visual_profile": "nia-editorial"
       },
       "video": {
         "format": "快讯视频插片",
@@ -30,7 +31,8 @@
         "initial_pages": 1,
         "publication_surface": true,
         "role": "素材驱动快讯视频片段",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "visual_profile": "nia-editorial"
       },
       "archive": {
         "format": "来源快讯档案",
@@ -62,7 +64,8 @@
         "initial_pages": 6,
         "publication_surface": true,
         "role": "深度拆解机制与验收",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "visual_profile": "nia-editorial"
       },
       "video": {
         "format": "机制讲解视频插片",
@@ -77,7 +80,8 @@
         "initial_pages": 3,
         "publication_surface": true,
         "role": "机制拆解视频片段",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "visual_profile": "nia-editorial"
       },
       "archive": {
         "format": "横版证据讲解档案",
@@ -109,7 +113,8 @@
         "initial_pages": 5,
         "publication_surface": true,
         "role": "构建过程与判断记录",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "visual_profile": "nia-editorial"
       },
       "video": {
         "format": "真实过程视频插片",
@@ -124,7 +129,8 @@
         "initial_pages": 2,
         "publication_surface": true,
         "role": "真实过程验证片段",
-        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额"
+        "initial_pages_are": "起始规格，可按内容承诺与真实材料调整，不是固定模板配额",
+        "visual_profile": "nia-editorial"
       },
       "archive": {
         "format": "项目记录档案",

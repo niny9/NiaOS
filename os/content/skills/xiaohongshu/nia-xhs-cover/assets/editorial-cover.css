@@ -1,0 +1,52 @@
+/* ============================================
+   Cover Editorial Enhancement
+   ============================================ */
+
+.cover.nia-editorial-cover {
+  background: var(--paper-editorial, #FAFBFC);
+}
+
+.cover.nia-editorial-cover h1 {
+  font-weight: 300;
+  letter-spacing: -2.5px;
+  color: var(--ink-editorial, #1A1D21);
+}
+
+.cover.nia-editorial-cover .series,
+.cover.nia-editorial-cover .phase,
+.cover.nia-editorial-cover .signature,
+.cover.nia-editorial-cover .source {
+  color: var(--muted-editorial, #6B7280);
+  font-weight: 300;
+}
+
+.cover.nia-editorial-cover .subtitle,
+.cover.nia-editorial-cover .caption {
+  font-weight: 300;
+  color: var(--ink-editorial, #1A1D21);
+}
+
+.cover.nia-editorial-cover.explain .phase {
+  border-top: 3px solid var(--accent-editorial, #C8BEC7);
+}
+
+.cover.nia-editorial-cover.build .phase {
+  border-left: 4px solid var(--accent-editorial, #C8BEC7);
+}
+
+.cover.nia-editorial-cover.surf .phase {
+  border-left: 4px solid var(--accent-editorial, #C8BEC7);
+}
+
+.cover.nia-editorial-cover .photo {
+  border: 1px solid var(--grey-editorial, #E5E7EB);
+}
+
+.cover.nia-editorial-cover .evidence {
+  background: var(--white-editorial, #FFFFFF);
+  border: 1px solid var(--grey-editorial, #E5E7EB);
+}
+
+
+.cover.nia-editorial-cover .series,.cover.nia-editorial-cover .phase,.cover.nia-editorial-cover .signature,.cover.nia-editorial-cover .source,.cover.nia-editorial-cover .subtitle,.cover.nia-editorial-cover .caption{font-weight:400}
+.cover.nia-editorial-cover .no-photo{color:#AE879B;font-weight:300;background:#F4EDF1}

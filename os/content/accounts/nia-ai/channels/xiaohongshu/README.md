@@ -59,3 +59,8 @@
 ## 研究与解释深度
 
 视觉方案获用户认可，现有工具链案例的内容深度仍需补证。新稿按报道问题、证据矩阵、研究备忘录、完整解释稿与逐页映射制作。深度验收及既有样例的后续任务已归档。[深度标准](../../../../skills/xiaohongshu/nia-content-production/references/editorial-depth-standard.md) · [现稿审查](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/editorial-depth-audit.md)
+
+
+## 当前 HTML 样板
+
+新正文和封面使用轻量编辑视觉。各栏目分别保留事件证据、机制解释与真实过程的阅读重点。可先看 [当前样稿输入](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/publication-soft.json)，早期 HFE 和三栏样稿留作制作记录。

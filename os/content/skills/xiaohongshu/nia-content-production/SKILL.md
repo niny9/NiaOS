@@ -75,7 +75,7 @@ metadata:
 
 ## 视觉偏硬时的接续
 
-用户反馈粗黑标题、封闭表格或报告感太强时，按 [四页视觉返修](examples/toolchain-depth/visual-soft.md) 选择 soft-editorial。该 profile 用轻字重、开放对照、轻线关系图、柔和批注与分步短笺保留信息密度；通过每页 visual_profile 显式选择，不能只换配色。事实、来源、条件、计划状态必须保留，修改后看实际手机与原尺寸画面。已选猫型按节点参与解释，主题不适合时省略。
+用户反馈粗黑标题、封闭表格或报告感太强时，按 [四页视觉返修](examples/toolchain-depth/visual-soft.md) 选择 soft-editorial。该 profile 用轻字重、开放对照、轻线关系图、柔和批注与分步短笺保留信息密度；当前正文默认采用编辑视觉，证据图、矩阵、泳道与行动页使用已确认的 soft-editorial 组件。复现旧版时才显式设 `visual_profile: legacy`。事实、来源、条件、计划状态必须保留，修改后看实际手机与原尺寸画面。已选猫型按节点参与解释，主题不适合时省略。
 
 
 ## 报道与解释深度（2026-12-12）

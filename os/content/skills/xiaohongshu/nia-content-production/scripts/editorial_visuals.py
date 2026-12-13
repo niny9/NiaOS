@@ -533,7 +533,7 @@ def render_page(p, index, series, phase, input_dir):
     
     return f"""
     <section class="wrapper">
-        <article class="publication-page soft-editorial" data-page="{index}">
+        <article class="publication-page soft-editorial" data-page="{index}" data-layout="{layout}" data-series="{series}">
             <div class="page-header">
                 <div class="series-info">{series_info}</div>
                 <div class="page-count">{page_count}</div>
@@ -544,6 +544,7 @@ def render_page(p, index, series, phase, input_dir):
 
             
             {content_html}
+            {_render_ip_soft(p.get("ip"), input_dir)}
             
             {footer_html}
         </article>
@@ -581,9 +582,9 @@ def _render_comparison_matrix(p):
                 """)
         
         story_html = f"""
-        <div class="story-item">
+        <div class="story-item" data-node-id="{base._escape(row["id"])}">
             <div class="criterion-label">{criterion}</div>
-            <div class="story-columns">
+            <div class="story-columns" data-count="{len(columns)}">
                 {"".join(columns_html)}
             </div>
             <div class="story-implication">{implication}</div>
@@ -596,8 +597,6 @@ def _render_comparison_matrix(p):
 def _render_evidence_graph_soft(p, input_dir):
     nodes = p.get("nodes", [])
     edges = p.get("edges", [])
-    ip = p.get("ip", {})
-    note = p.get("note", "")
     
     import json
     encoded = html.escape(json.dumps(edges, ensure_ascii=False), quote=True)
@@ -625,30 +624,25 @@ def _render_evidence_graph_soft(p, input_dir):
     parts.append('</div>')
     parts.append(f'<div class="graph-legend">实线：有来源的关系　虚线：待验证假设；箭头旁标明关系与来源。</div>')
     
-    if ip:
-        image_path = ip.get("image", "")
-        says = base._escape(ip.get("says", ""))
-        
-        if image_path:
-            full_path = Path(input_dir) / image_path if input_dir else Path(image_path)
-            if not full_path.is_file():raise ValueError("missing selected IP image")
-            if full_path.is_file():
-                img_data_uri = base._image_to_datauri(str(full_path), input_dir)
-                parts.append(f"""
-                <div class="ip-integration" data-ip-target="{base._escape(ip["target"])}">
-                    <img src="{img_data_uri}" alt="IP角色" class="ip-cat">
-                    <div class="ip-annotation">{says}</div>
-                </div>
-                """)
-    
     return ''.join(parts)
+
+
+def _render_ip_soft(ip, input_dir):
+    if not ip:
+        return ''
+    image = base._image_to_datauri(ip['image'], input_dir)
+    role = {'guide': '讲解', 'question': '追问', 'reviewer': '核验'}[ip['role']]
+    return (f'<aside class="ip-integration" data-ip-target="{base._escape(ip["target"])}">'
+            f'<img src="{image}" alt="{role}角色" class="ip-cat">'
+            f'<div class="ip-annotation">{base._escape(ip["says"])}</div></aside>')
+
 
 def _render_swimlane(p):
     stages = p.get("stages", [])
     lanes = p.get("lanes", [])
     dependencies = p.get("dependencies", [])
     
-    stage_headers_html = '<div class="stage-headers">'
+    stage_headers_html = f'<div class="stage-headers" data-count="{len(stages)}">'
     for stage in stages:
         stage_headers_html += f'<div class="stage-header">{base._escape(stage)}</div>'
     stage_headers_html += '</div>'
@@ -682,9 +676,9 @@ def _render_swimlane(p):
             """)
         
         lane_html = f"""
-        <div class="lane-row">
+        <div class="lane-row" data-node-id="{base._escape(lane["id"])}">
             <div class="actor-label">{actor}</div>
-            <div class="lane-cells">
+            <div class="lane-cells" data-count="{len(stages)}">
                 {"".join(cells_html)}
             </div>
         </div>
@@ -838,4 +832,24 @@ STYLE += """
 .publication-page.soft-editorial .experiment-brief{background:#F6F0F4;border-radius:0 32px 4px 4px}
 .publication-page.soft-editorial .brief-paragraph:first-child{font-weight:400}
 .publication-page.soft-editorial .experiment-question{font-weight:400}
+"""
+
+STYLE += """
+.publication-page.soft-editorial .story-columns[data-count="3"],
+.publication-page.soft-editorial .stage-headers[data-count="3"],
+.publication-page.soft-editorial .lane-cells[data-count="3"] {grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+.publication-page.soft-editorial .story-item:has([data-count="3"]) {padding-bottom:16px;gap:10px 20px}
+.publication-page.soft-editorial .story-columns[data-count="3"] .cell-text {font-size:26px}
+.publication-page.soft-editorial .story-columns[data-count="3"] .column-label {font-size:20px}
+.publication-page.soft-editorial[data-layout="comparison-matrix"] .ip-integration,
+.publication-page.soft-editorial[data-layout="research-swimlane"] .ip-integration {margin:4px 0 10px}
+.publication-page.soft-editorial[data-layout="comparison-matrix"] .ip-cat,
+.publication-page.soft-editorial[data-layout="research-swimlane"] .ip-cat {width:88px;height:68px}
+.publication-page.soft-editorial[data-series="surf"] .page-header {margin-bottom:18px}
+.publication-page.soft-editorial[data-series="surf"] .page-answer {margin-bottom:20px}
+.publication-page.soft-editorial[data-series="surf"] .argument-graph:not(.fan-in) {gap:80px 32px;margin-top:4px}
+.publication-page.soft-editorial[data-series="surf"] .argument-graph .node-card {padding:12px 18px}
+.publication-page.soft-editorial[data-series="surf"] .ip-integration {margin:2px 0 6px}
+.publication-page.soft-editorial[data-series="surf"] .ip-cat {height:80px}
+.publication-page.soft-editorial[data-series="build"] .lane-row {border-bottom-color:#E7CCD9}
 """

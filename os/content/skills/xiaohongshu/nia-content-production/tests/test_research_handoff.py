@@ -83,8 +83,13 @@ class ResearchHandoff(unittest.TestCase):
             render.validate(data)
             results[series] = render.page_html(data['pages'][0], 1, series, data['phase'], source.parent)
         self.assertIn('argument-graph', results['surf'])
-        self.assertIn('table class="comparison"', results['explain'])
-        self.assertIn('table class="swimlane"', results['build'])
+        self.assertIn('class="comparison-stories"', results['explain'])
+        self.assertIn('class="swimlane-container"', results['build'])
+        self.assertTrue(all('class="publication-page soft-editorial"' in page for page in results.values()))
+        source = ROOT / "examples/research-upgrade/explain.json"
+        data = json.loads(source.read_text())
+        legacy = render.page_html(data["pages"][0], 1, "explain", data["phase"], source.parent, "legacy")
+        self.assertIn('table class="comparison"', legacy)
         self.assertIn('计划中', results['build'])
 
     def test_cat_must_point_to_visible_element_and_causality_needs_basis(self):

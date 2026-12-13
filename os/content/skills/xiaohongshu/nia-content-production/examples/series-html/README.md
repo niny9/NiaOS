@@ -1,4 +1,6 @@
-# 栏目 HTML 案例
+# 栏目 HTML 历史档案
+
+这里保留早期 HFE 与三栏工程验证。当前出图以 [新版样稿输入](../toolchain-depth/publication-soft.json) 和 [发布画面输入](../../references/publication-input.md) 为准。
 
 这组样稿展示同一 Nia 品牌基底如何按栏目场景改变画面结构。它们是制作案例，不是已发布的小红书内容，也不声称有真实受众或模型实验结果。
 

@@ -93,6 +93,7 @@ else{const w=document.querySelector('.preview'),p=document.querySelector('.cover
 '''
 
 def render(spec):
+    style = STYLE + (Path(__file__).resolve().parents[1] / "assets/editorial-cover.css").read_text()
     series, phase = spec['series'], PHASE[spec['phase']]
     title = ''.join('<span class="line">' + esc(x) + '</span>' for x in spec['title'])
     photo = spec.get('photo') or (spec.get('evidence') if series == 'build' else None)
@@ -111,7 +112,7 @@ def render(spec):
         url=spec.get('source_url','')
         source='<p class="source">'+esc(notice)+(('<br><a href="'+esc(url)+'">'+esc(url)+'</a>') if url else '')+'</p>'
         content=badge+label+'<h1>'+title+'</h1>'+subtitle+evidence+'<p class="caption">'+esc(spec.get('evidence_caption',''))+'</p>'+source
-    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(' '.join(spec['title']))+'</title><style>'+STYLE+'</style></head><body><main class="preview"><article class="cover '+series+'">'+content+'</article></main><script>'+SCRIPT+'</script></body></html>'
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(' '.join(spec['title']))+'</title><style>'+style+'</style></head><body><main class="preview"><article class="cover nia-editorial-cover '+series+'">'+content+'</article></main><script>'+SCRIPT+'</script></body></html>'
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--input',required=True);ap.add_argument('--output',required=True);args=ap.parse_args()
@@ -134,7 +135,7 @@ def main():
         clean[key]='assets/'+name
     (out/'cover.html').write_text(render(clean))
     (out/'spec.json').write_text(json.dumps(clean,ensure_ascii=False,indent=2))
-    manifest={'series':spec['series'],'phase':spec['phase'],'dimensions':{'width':1080,'height':1440},'canvas_width':1080,'canvas_height':1440,'medium':'image','thumbnail_dimensions':{'width':270,'height':360},'input_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'source_url':spec.get('source_url'),'local_only_photo':bool(assets),'status':'html_generated_not_browser_verified','public_release':'unverified','expected_outputs':['cover.html','cover.png','thumbnail.png','browser-qa.json']}
+    manifest={'series':spec['series'],'phase':spec['phase'],'dimensions':{'width':1080,'height':1440},'canvas_width':1080,'canvas_height':1440,'medium':'image','visual_profile':'nia-editorial-cover','thumbnail_dimensions':{'width':270,'height':360},'input_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'source_url':spec.get('source_url'),'local_only_photo':bool(assets),'status':'html_generated_not_browser_verified','public_release':'unverified','expected_outputs':['cover.html','cover.png','thumbnail.png','browser-qa.json']}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print(json.dumps({'html':str(out/'cover.html'),'status':manifest['status']},ensure_ascii=False))
 

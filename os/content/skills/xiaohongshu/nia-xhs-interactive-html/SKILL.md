@@ -225,3 +225,6 @@ Publish only within the user's requested scope. When a hosting connector require
 ## 模型调用
 
 内容判断、稿件、脚本、视觉方案和返修走 Content OS 的 `scripts/run_fable.py`，以 `claude-fable-5-2` 回执确认实际运行。渲染、转写、试听和发布交接使用对应工具，记录实际完成范围。
+
+
+小红书新发布画面默认使用 Content OS 的 Nia 编辑视觉。先读 [发布画面输入](../nia-content-production/references/publication-input.md)。自定义 HTML 参考已确认的柔和样稿与该话题的画面需求，早期 HFE 文件留作历史档案。

@@ -1,0 +1,344 @@
+/* ============================================
+   Nia Editorial Compat - Soft Editorial Visual Profile
+   Scope: .publication-page.nia-editorial-compat
+   Cover Scope: .cover.nia-editorial-cover
+   ============================================ */
+
+/* --- Editorial Color Palette --- */
+.publication-page.nia-editorial-compat {
+  --paper-editorial: #FAFBFC;
+  --ink-editorial: #1A1D21;
+  --muted-editorial: #6B7280;
+  --grey-editorial: #E5E7EB;
+  --pink-editorial: #D1C4CD;
+  --white-editorial: #FFFFFF;
+  --accent-editorial: #C8BEC7;
+  
+  background: var(--paper-editorial);
+  color: var(--ink-editorial);
+}
+
+/* --- Typography Refinements --- */
+.publication-page.nia-editorial-compat .main-title,
+.publication-page.nia-editorial-compat h1 {
+  font-weight: 350;
+  letter-spacing: -1.5px;
+  color: var(--ink-editorial);
+}
+
+.publication-page.nia-editorial-compat .page-header {
+  color: var(--muted-editorial);
+  border-bottom: 1px solid var(--grey-editorial);
+  padding-bottom: 20px;
+}
+
+.publication-page.nia-editorial-compat .page-footer {
+  color: var(--muted-editorial);
+  border-top: 1px solid var(--grey-editorial);
+  padding-top: 20px;
+}
+
+.publication-page.nia-editorial-compat .lead {
+  color: var(--ink-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat .body {
+  font-weight: 300;
+  color: var(--ink-editorial);
+}
+
+/* --- Generic Layout Enhancements --- */
+.publication-page.nia-editorial-compat .content {
+  gap: 28px;
+}
+
+.publication-page.nia-editorial-compat img {
+  background: var(--white-editorial);
+  border: 1px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat ol {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat table {
+  background: var(--white-editorial);
+  border: 1px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat td {
+  border-bottom: 1px solid var(--grey-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat tr:first-child td {
+  border-top: 2px solid var(--accent-editorial);
+  font-weight: 400;
+}
+
+/* --- Sources & Attribution --- */
+.publication-page.nia-editorial-compat .sources {
+  color: var(--muted-editorial);
+  font-size: 22px;
+}
+
+.publication-page.nia-editorial-compat .sources a {
+  color: var(--muted-editorial);
+  text-decoration: underline;
+  text-decoration-color: var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat .sources a:hover {
+  text-decoration-color: var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat .note {
+  color: var(--muted-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat .bridge {
+  border-left: 4px solid var(--accent-editorial);
+  color: var(--ink-editorial);
+  font-weight: 300;
+  padding-left: 16px;
+}
+
+/* --- Hero Layout --- */
+.publication-page.nia-editorial-compat.layout-hero .main-title {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-hero .lead {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-hero .product-item {
+  border-bottom: 1px solid var(--grey-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-hero .product-item strong {
+  font-weight: 400;
+}
+
+.publication-page.nia-editorial-compat.layout-hero .bottomline {
+  font-weight: 300;
+  color: var(--muted-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-hero .photo-right img {
+  border: 1px solid var(--grey-editorial);
+}
+
+/* --- Evidence Map Layout --- */
+.publication-page.nia-editorial-compat.layout-evidence-map .main-title {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel {
+  border-bottom: 1px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel-left img {
+  background: var(--white-editorial);
+  border: 1px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .quote {
+  background: var(--white-editorial);
+  border-left: 3px solid var(--accent-editorial);
+  font-weight: 300;
+  font-style: italic;
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel-name {
+  font-weight: 400;
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel-entry {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel-role {
+  color: var(--muted-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-evidence-map .panel-insight {
+  font-weight: 300;
+  color: var(--ink-editorial);
+}
+
+/* --- Task Flow Layout --- */
+.publication-page.nia-editorial-compat.layout-task-flow .main-title {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .request {
+  border: 1px solid var(--grey-editorial);
+  background: var(--white-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .step {
+  border-left: 2px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .step::before {
+  background: var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .step-action {
+  font-weight: 400;
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .step-detail {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .step-owner {
+  color: var(--muted-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-task-flow .stop {
+  border-left: 4px solid var(--accent-editorial);
+  background: var(--white-editorial);
+  font-weight: 300;
+}
+
+/* --- Decision Layout --- */
+.publication-page.nia-editorial-compat.layout-decision .main-title {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.layout-decision .branch {
+  border-bottom: 1px solid var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-decision .condition {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-decision .product {
+  font-weight: 400;
+}
+
+.publication-page.nia-editorial-compat.layout-decision .reason {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-decision .check {
+  border-left: 3px solid var(--accent-editorial);
+  color: var(--muted-editorial);
+  font-weight: 300;
+}
+
+/* --- Contrast Layout --- */
+.publication-page.nia-editorial-compat.layout-contrast .main-title {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .request {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .before {
+  background: var(--grey-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .after {
+  background: var(--white-editorial);
+  border: 1px solid var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .panel-label {
+  font-weight: 400;
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .panel-line {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-contrast .verdict {
+  border-left: 4px solid var(--accent-editorial);
+  font-weight: 300;
+}
+
+/* --- Action Sheet Layout --- */
+.publication-page.nia-editorial-compat.layout-action-sheet .main-title {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.layout-action-sheet .prompt-box {
+  background: var(--white-editorial);
+  border-top: 3px solid var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat.layout-action-sheet .prompt {
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-action-sheet .check-item {
+  border-top: 3px solid var(--accent-editorial);
+  font-weight: 300;
+}
+
+.publication-page.nia-editorial-compat.layout-action-sheet .question {
+  font-weight: 400;
+}
+
+/* --- Series-Specific Adjustments --- */
+
+/* Surf: 速报优先事件证据 */
+.publication-page.nia-editorial-compat.surf h1 {
+  font-weight: 350;
+}
+
+.publication-page.nia-editorial-compat.surf .header {
+  border-bottom: 2px solid var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat.surf .content {
+  border-left: 4px solid var(--accent-editorial);
+}
+
+/* Explain: 解释优先机制 */
+.publication-page.nia-editorial-compat.explain h1 {
+  border-left: 4px solid var(--accent-editorial);
+}
+
+.publication-page.nia-editorial-compat.explain table {
+  background: var(--white-editorial);
+}
+
+/* Build: 优先过程产物 */
+.publication-page.nia-editorial-compat.build .stage {
+  border-top: 3px solid var(--accent-editorial);
+  font-weight: 300;
+  color: var(--muted-editorial);
+}
+
+.publication-page.nia-editorial-compat.build h1 {
+  font-weight: 350;
+}
+
+
+.publication-page.nia-editorial-compat h1,
+.publication-page.nia-editorial-compat.surf h1,
+.publication-page.nia-editorial-compat.build h1 {font-size:68px;line-height:1.2;overflow-wrap:anywhere}
+.publication-page.nia-editorial-compat .main-title {font-size:68px;line-height:1.18}
+.publication-page.nia-editorial-compat .content {overflow-wrap:anywhere}
+.publication-page.nia-editorial-compat .body {font-size:34px;font-weight:400;line-height:1.55}
+.publication-page.nia-editorial-compat ol {font-size:32px;font-weight:400}
+.publication-page.nia-editorial-compat table {font-size:28px;border:0;background:transparent}
+.publication-page.nia-editorial-compat .lead {font-weight:400}
+.publication-page.nia-editorial-compat .note {font-weight:400}
+.publication-page.nia-editorial-compat.surf .header {border-bottom-width:1px}
+.publication-page.nia-editorial-compat.surf .content {border-left:0;padding-left:0}
+.publication-page.nia-editorial-compat.explain h1 {border-left:0;padding-left:0}
+.publication-page.nia-editorial-compat.build .stage {font-weight:400;font-size:24px;border-top-width:2px}
+.publication-page.nia-editorial-compat .decision-row,
+.publication-page.nia-editorial-compat .card {box-shadow:none}

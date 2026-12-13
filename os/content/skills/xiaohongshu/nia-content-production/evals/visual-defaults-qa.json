@@ -1,0 +1,163 @@
+{
+  "visual_defaults": "nia-editorial",
+  "browser_checks": {
+    "build-image": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "build-video": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "compat": {
+      "pages": 6,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "cover-build": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "cover-explain": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "cover-surf": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "explain-image": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "explain-video": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "reference": {
+      "pages": 4,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "surf-image": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    },
+    "surf-video": {
+      "pages": 1,
+      "widths": [
+        270,
+        320,
+        375,
+        414,
+        768,
+        1280,
+        1440,
+        1920
+      ],
+      "status": "PASS"
+    }
+  },
+  "pages_total": 19,
+  "regression_tests": 36,
+  "release_approval": "unverified",
+  "archives": "retained as historical artifacts"
+}
