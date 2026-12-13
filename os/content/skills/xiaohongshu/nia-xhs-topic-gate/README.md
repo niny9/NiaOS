@@ -24,7 +24,7 @@
 
 ## HTML 协同
 
-用户原称 `nia-xhs-html`；本机正式 Skill 为 `nia-xhs-interactive-html`。本 Skill 负责内容基准和证据，HTML Skill 负责浅粉品牌、页面设计、交互和浏览器验收。两者共享人群、问题、承诺、证据、边界和行动。保留 HTML Skill 的视觉规则，不复制或覆盖整套设计 Skill。
+用户原称 `nia-xhs-html`；本机正式 Skill 为 `nia-xhs-interactive-html`。本 Skill 负责内容基准和证据，HTML Skill 负责中文排版、中性底色与内容配色、页面设计、交互和浏览器验收。两者共享人群、问题、承诺、证据、边界和行动。保留 HTML Skill 的视觉规则，不复制或覆盖整套设计 Skill。
 
 在已选定材料的 HTML 请求中，先做简短内容校验，不强行启动选题池。没有 HTML Skill 时，仍可交付选题与内容 brief，并说明尚未完成视觉验收。
 
@@ -43,6 +43,8 @@ os/content/skills/xiaohongshu/
 
 `.skill.md` 是兼容旧 Content OS 文本执行器的相对符号链接，与 Codex 使用同一份规则，避免双份正文漂移。执行器的 `load_skill("nia-xhs-topic-gate")` 可发现此入口；该执行器只生成文本，不等于已经做过实验、制作 HTML 或完成发布。
 
-Codex 发现入口可指向上述 Skill 文件夹，例如本机 `~/.codex/skills/nia-xhs-topic-gate` 的链接。安装前应检查同名入口，已有不同内容时保留并合并，不直接覆盖。当前机器 Content OS 根目录为 `/Users/niny/NiaOS/os/content`；旧 `/Users/niny/content-os` 已标为废弃，不作为新产物目标。
+Codex 发现入口可指向上述 Skill 文件夹，例如本机 `~/.codex/skills/nia-xhs-topic-gate` 的链接。安装前应检查同名入口，已有不同内容时保留并合并，不直接覆盖。Content OS 根目录为本仓库的 `os/content`。
 
 GitHub 内容仅包含本次 Skill 与接入文档。不要把本地 Content OS 的素材、账号配置、客户信息或其他未跟踪文件一起提交。
+
+Skill 设置与视觉验版不自动产生发布选题；已否定的样稿不得作为既有题目继续扩写。

@@ -1,0 +1,33 @@
+/* NIA: cool-neutral structure, restrained cool-pink detail, original evidence colours. 2026-11-30 user correction. */
+:root {
+  --color-paper: oklch(98% 0.002 260);
+  --color-paper-raised: oklch(99% 0.002 260);
+  --color-paper-deep: oklch(90% 0.006 260);
+  --color-ink: oklch(23% 0.004 260);
+  --color-ink-muted: oklch(46% 0.018 260);
+  --color-rule: oklch(81% 0.012 260);
+  --color-brand: oklch(23% 0.004 260);
+  --color-brand-surface: #E7CCD9; /* User's low-saturation cool-pink detail */
+  --color-info: oklch(46% 0.11 255);
+  --color-success: oklch(43% 0.085 155);
+  --color-caution: oklch(47% 0.095 70);
+  --color-info-surface: oklch(95% 0.022 255);
+  --color-success-surface: oklch(95% 0.022 155);
+  --color-caution-surface: oklch(96% 0.028 80);
+  --color-accent: var(--color-brand-surface);
+  --color-accent-deep: var(--color-brand);
+  --color-accent-ink: var(--color-ink);
+  --color-focus: var(--color-brand);
+  --color-backdrop: oklch(20% 0.01 260 / 0.72);
+}
+/* Select one content accent; these presets do not recolor evidence. */
+[data-nia-palette="build"] {
+  --color-accent: var(--color-brand-surface);
+  --color-accent-deep: var(--color-brand);
+  --color-focus: var(--color-brand);
+}
+[data-nia-palette="editorial"] {
+  --color-accent: var(--color-brand-surface);
+  --color-accent-deep: var(--color-brand);
+  --color-focus: var(--color-brand);
+}

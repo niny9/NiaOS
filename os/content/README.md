@@ -1,5 +1,23 @@
 # NIA Content OS
 
+从 [NIA Content Production](skills/xiaohongshu/nia-content-production/SKILL.md) 进入。用户提供已有选题、稿件、HTML 或视频时，从对应阶段接续。工作流覆盖小红书、视频、品牌合作、播客和公众号。各渠道沿用自己的受众、媒介和交付规则。
+
+- [制作流程和交接](workflows/production.md)
+- [能力目录](skills/catalog.json)
+- [小红书栏目与制作入口](skills/xiaohongshu/nia-content-production/README.md)
+
+从仓库根目录验证：
+
+```sh
+python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py route --input-kind html --series explain
+python3 os/content/skills/xiaohongshu/nia-content-production/scripts/control.py dependency-inventory
+python3 -m unittest discover -s os/content/skills/xiaohongshu/nia-content-production/tests -v
+```
+
+将自有 Skill 目录注册到本机助手时，使用 `skills/catalog.json` 中的 `bundled` 路径。保留本地账号配置和素材目录。安装外部工具后再执行需要该工具的阶段。
+
+## 小红书账号的制作规则
+
 截至2026-12-03：可运行的工程迁移版，尚未正式稳定发布。当前已实现的三栏目制作与 HTML 能力，归属于 **AI 小红书账号的小红书渠道**，不能代表 Content OS 所有账号和渠道。
 
 ```text

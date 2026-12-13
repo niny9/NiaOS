@@ -1,0 +1,41 @@
+{
+  "library_root": null,
+  "rotation_policy": {
+    "review_every_episodes": 3,
+    "maximum_consecutive_uses": 3,
+    "default_outro_tail_seconds": 5,
+    "default_outro_fade_seconds": 5
+  },
+  "tracks": [],
+  "track_schema": {
+    "id": "stable-short-id",
+    "file": "relative/path/to/instrumental.mp3",
+    "status": "active|hold|retired",
+    "scenes": [
+      "young-light",
+      "research-academic",
+      "founder-builder",
+      "corporate-career",
+      "reflective-heavy",
+      "neutral-brand"
+    ],
+    "moods": [
+      "warm",
+      "curious"
+    ],
+    "energy": 3,
+    "bpm": 96,
+    "vocals": false,
+    "intro_cue_seconds": 0,
+    "outro_cue_seconds": 0,
+    "voice_bed_score": 5,
+    "license": {
+      "source": "provider",
+      "track_url": "https://example.com/track",
+      "license_url": "https://example.com/license",
+      "proof_file": "licenses/stable-short-id.pdf",
+      "attribution": ""
+    },
+    "usage": []
+  }
+}

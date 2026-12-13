@@ -9,27 +9,32 @@
 → NIA Gate（已有结论时复用；局部任务简短校验）
 → 主支柱、用户题、内容契约
 → 真实 Build / Eval / Case 与证据
-→ 按请求制作 HTML／封面／标题／正文／口播
+→ 文案与内容结构
+→ 需要 HTML 时自动调用 nia-xhs-interactive-html 制作并验收
+→ 按本次范围继续封面／标题／正文／逐页口播或视频素材
 → 五项内容校验
 → 可复用资产与周坑位建议
 ```
 
 每周最多 1 篇，每月围绕 1 个主 Case；此文档不创建自动排期或平台发布任务。已知材料足够时直接推进，缺失实测或截图时先交付可完成部分，并准确标明待补项。
 
-## HTML 双向协同
+## HTML 是整体内容生产中的一个 Skill 环节
 
-`nia-xhs-html` 对应现有 `nia-xhs-interactive-html`。Gate 交出人群、问题、承诺、证据、边界、行动和请求范围；HTML Skill 处理视觉与浏览器验证后，按同一内容契约复查标题、封面、前三秒、正文和结果。
+正式入口：[nia-xhs-interactive-html](../skills/xiaohongshu/nia-xhs-interactive-html/SKILL.md)，历史简称 `nia-xhs-html`。它负责产出 HTML，不是要求用户另行启动的设置工具。
 
-在现有 HTML Skill 中接入以下入口规则即可，不需要复制其设计系统：
+- **自动进入**：用户在 NIA 内容任务中说“生成 HTML”“把这篇做成网页”“按这个出一版”，或整体任务已经进入 HTML 制作阶段，Codex 自动读取并执行此 Skill，无需用户点名、运行命令或确认调用。
+- **输入**：复用当前已确定的选题、人群与问题、内容契约、文案／结构、真实图片及来源、实验状态和交付范围。已有结论不重跑选题，已有素材不要求重填。
+- **制作**：先用适合内容的成熟设计基础，再适配 NIA 排版、内容配色与交互；完成实际文件与浏览器验收。
+- **输出与后续**：交回可预览 HTML、素材、页面顺序／标识、来源、验收结果和待补证据。按原任务继续逐页口播、录屏、视频或发布素材；仅要 HTML 时交付到这里。
+- **避免循环**：Gate 已交出的内容结论由 HTML 环节直接使用，不在两个 Skill 之间反复调用。缺少真实证据时保留准确状态，不编造结果。
+- **设置请求**：仅在用户要求修改 Skill 或默认交互／视觉时进入维护模式；不因此制造新选题。
 
-> For Nia account content, load the installed `nia-xhs-topic-gate/SKILL.md` when available. Apply its account positioning, content contract, practical evidence, and cross-format checks. For material-led or partial requests, reuse the existing Gate or keep the content check concise; do not add a topic pool or force a scoring dialogue. Keep this HTML skill's visual, interaction, and browser QA rules. If the Gate skill is unavailable, state that and use the verified user brief; do not claim that it ran.
-
-配套 `references/content-workflow.md` 的 Material-led 入口保留直接处理原材料，只补充简短的定位、承诺、实操与证据校验，不强加额外选题阶段。
+此处规定 Codex 的内容生产衔接。旧文本执行器可以发现 Skill 正文，但不具备生成文件、截图与浏览器验收能力，不能把一次文本调用记为 HTML 已完成。
 
 ## 使用状态
 
 - 仓库文件：规则可版本化、可迁移。
-- 本机 Content OS：分类目录中的 `.skill.md` 相对链接供原文本执行器发现。
+- Content OS 的分类目录保存自有 Skill，兼容 .skill.md 使用相对链接。
 - Codex：将 Skill 文件夹注册到本机可发现目录，相关新会话可按描述匹配。
 - GitHub 上传、Codex 发现、内容生成、浏览器验收、社交平台发布分别核实；完成其中一步不能代替其他步骤。
 

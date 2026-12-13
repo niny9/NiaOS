@@ -1,0 +1,233 @@
+{
+  "mode": "vlog",
+  "sources": {
+    "4794533.mp4": {
+      "origin": "https://www.pexels.com/video/4794533/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4795016.mp4": {
+      "origin": "https://www.pexels.com/video/4795016/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4795017.mp4": {
+      "origin": "https://www.pexels.com/video/4795017/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4795018.mp4": {
+      "origin": "https://www.pexels.com/video/4795018/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4796394.mp4": {
+      "origin": "https://www.pexels.com/video/4796394/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4796945.mp4": {
+      "origin": "https://www.pexels.com/video/4796945/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4796946.mp4": {
+      "origin": "https://www.pexels.com/video/4796946/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "4796953.mp4": {
+      "origin": "https://www.pexels.com/video/4796953/",
+      "permission": "cottonbro studio · Pexels License"
+    },
+    "field-recording.mp3": {
+      "origin": "https://freesound.org/people/iainmccurdy/sounds/575935/",
+      "permission": "iainmccurdy · CC BY 4.0; excerpted, mixed and faded"
+    },
+    "4796949.mp4": {
+      "origin": "https://www.pexels.com/video/4796949/",
+      "permission": "cottonbro studio · Pexels License"
+    }
+  },
+  "vlog_edits": {
+    "vlog_portrait": {
+      "shots": [
+        {
+          "file": "4795017.mp4",
+          "in": 3.12,
+          "out": 5.8,
+          "focus_x": 0.415,
+          "reason": "原片同一视轴，先看柜台左边的咖啡师向客人伸手。"
+        },
+        {
+          "file": "4795017.mp4",
+          "in": 5.8,
+          "out": 7.8,
+          "focus_x": 0.82,
+          "reason": "沿同一段原片时间切近柜台右边的顾客，接回她的回应。"
+        },
+        {
+          "file": "4794533.mp4",
+          "in": 3.8,
+          "out": 5.4,
+          "focus_x": 0.5,
+          "reason": "由顾客的等待，跳到落下的咖啡豆。"
+        },
+        {
+          "file": "4795018.mp4",
+          "in": 11.2,
+          "out": 13.48,
+          "focus_x": 0.49,
+          "reason": "从豆子回到磨豆机旁的脸，留住她低头工作的片刻。"
+        },
+        {
+          "file": "4796394.mp4",
+          "in": 2.32,
+          "out": 4.04,
+          "focus_x": 0.5,
+          "reason": "顺着向下的视线，切到压粉的手。"
+        },
+        {
+          "file": "4796945.mp4",
+          "in": 0.72,
+          "out": 3.12,
+          "focus_x": 0.5,
+          "reason": "手腕向下的重音接两股咖啡液，机器声略早于画面。"
+        },
+        {
+          "file": "4796953.mp4",
+          "in": 17.6,
+          "out": 20.4,
+          "focus_x": 0.54,
+          "reason": "流向延续到牛奶画出的花纹，杯口占据画面中心。"
+        },
+        {
+          "file": "4796946.mp4",
+          "in": 2.92,
+          "out": 6.52,
+          "focus_x": 0.46,
+          "reason": "从杯口退到手与台面，让杯子真正放稳以后再收。"
+        }
+      ],
+      "sound": [
+        {
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 19.08,
+          "gain_db": 7
+        },
+        {
+          "file": "field-recording.mp3",
+          "in": 122,
+          "at": 9.96,
+          "duration": 3.64,
+          "gain_db": 6
+        },
+        {
+          "file": "field-recording.mp3",
+          "in": 285,
+          "at": 12.36,
+          "duration": 3.2,
+          "gain_db": 6
+        }
+      ]
+    },
+    "vlog_process": {
+      "shots": [
+        {
+          "file": "4796946.mp4",
+          "in": 1.52,
+          "out": 2.52,
+          "focus_x": 0.46,
+          "reason": "递杯的手还没松开就切走，留到结尾看手怎样松开。"
+        },
+        {
+          "file": "4794533.mp4",
+          "in": 3.8,
+          "out": 5.4,
+          "focus_x": 0.5,
+          "reason": "从成品倒回豆子，断在一次豆粒落入钢杯后。"
+        },
+        {
+          "file": "4796394.mp4",
+          "in": 1.2,
+          "out": 4.04,
+          "focus_x": 0.5,
+          "reason": "从手接近粉面留到压实，按手的动作定出点。"
+        },
+        {
+          "file": "4796945.mp4",
+          "in": 0.72,
+          "out": 3.28,
+          "focus_x": 0.5,
+          "reason": "压下的动势接到向下的两股咖啡液，让第一段机器声跨过剪点。"
+        },
+        {
+          "file": "4796949.mp4",
+          "in": 6.4,
+          "out": 8.28,
+          "focus_x": 0.5,
+          "reason": "保留握奶缸的手和管口，提前听见第二道工序。"
+        },
+        {
+          "file": "4796953.mp4",
+          "in": 17.6,
+          "out": 20.8,
+          "focus_x": 0.54,
+          "reason": "靠近杯口看牛奶改写咖啡表面，保持流向。"
+        },
+        {
+          "file": "4796946.mp4",
+          "in": 2.52,
+          "out": 7.2,
+          "focus_x": 0.46,
+          "reason": "接回片头递杯的后半程，手离杯后仍停留。"
+        }
+      ],
+      "sound": [
+        {
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 17.76,
+          "gain_db": 7
+        },
+        {
+          "file": "field-recording.mp3",
+          "in": 122.0,
+          "at": 4.96,
+          "duration": 3.5,
+          "gain_db": 6
+        },
+        {
+          "file": "field-recording.mp3",
+          "in": 285.0,
+          "at": 7.72,
+          "duration": 4.36,
+          "gain_db": 6
+        }
+      ]
+    },
+    "vlog_observe": {
+      "shots": [
+        {
+          "file": "4795016.mp4",
+          "in": 0.64,
+          "out": 13.6,
+          "focus_x": 0.41,
+          "reason": "陪她完成手上的工序，等到她放下手中东西并抬起头，再离开这个机位。"
+        }
+      ],
+      "sound": [
+        {
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 12.96,
+          "gain_db": 7
+        }
+      ]
+    }
+  },
+  "references": [
+    "https://www.instagram.com/reel/De13ofcPs56/",
+    "https://www.instagram.com/p/DfMmUlNE9ND/",
+    "https://www.youtube.com/watch?v=CiyMBczCAww",
+    "https://www.youtube.com/watch?v=gsFHC01cpzc",
+    "https://www.youtube.com/watch?v=2MNgltryAIs"
+  ]
+}

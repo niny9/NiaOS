@@ -1,0 +1,24 @@
+/* Mechanics only. Let the chosen template own composition and typography. */
+[data-nia-deck] [hidden] { display: none !important; }
+[data-nia-deck] button, [data-nia-deck] a { touch-action: manipulation; }
+[data-nia-deck] :is(button,a,input,textarea,select):focus-visible {
+  outline: 3px solid var(--color-focus); outline-offset: 4px;
+}
+[data-nia-deck] button { cursor: pointer; }
+[data-nia-deck] button:disabled { opacity: .45; cursor: not-allowed; }
+[data-nia-deck] button[aria-busy="true"] { cursor: progress; }
+[data-nia-deck] [data-nia-count] { font-variant-numeric: tabular-nums; }
+[data-nia-deck] [data-nia-status] { min-height: 1.6em; }
+[data-nia-deck] dialog {
+  max-width: min(94vw, 1440px); max-height: 92svh; overflow: auto;
+  padding: 24px; border: 1px solid var(--color-rule);
+  color: var(--color-ink); background: var(--color-paper-raised);
+}
+[data-nia-deck] dialog::backdrop { background: var(--color-backdrop); }
+[data-nia-viewer] img { display: block; max-width: 100%; max-height: 74svh; width: auto; height: auto; object-fit: contain; }
+[data-nia-deck] [data-nia-image-caption] { margin-top: 16px; color: var(--color-ink-muted); }
+@media (prefers-reduced-motion: reduce) {
+  [data-nia-deck], [data-nia-deck] *, [data-nia-deck] *::before, [data-nia-deck] *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}

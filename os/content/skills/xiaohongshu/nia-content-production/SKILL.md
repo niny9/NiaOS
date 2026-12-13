@@ -1,6 +1,6 @@
 ---
 name: nia-content-production
-description: 接续 Nia AI 内容的选题、研究、完整口播、真实素材、视觉和剪辑；也负责 Content OS 工程维护。按当前材料进入相应阶段，统一调用历史选题、HTML 和视频能力。
+description: 接续 NIA Content OS 的内容生产，包括选题、研究、写作、小红书图文和视频、商单、播客与公众号。根据账号、交付物和当前材料自动调用对应 Skill，也用于维护生产系统。
 metadata:
   status: migration-work-in-progress
 ---
@@ -8,6 +8,12 @@ metadata:
 # NIA Content Production
 
 唯一主入口；工程迁移中，不是正式发布版本。用户当前要求 → 真实性与素材许可 → 内容主线 → DESIGN.md / VOICE.md → 主设计引擎 → 辅助 Skill。
+
+## 统一调用入口
+
+先从上下文取账号、媒介、已完成阶段和用户要的交付物。能力清单见 [Skill 目录](../../catalog.json)，各渠道交接见 [统一工作流](../../../workflows/production.md)。在检出内优先读取目录所列的自有 Skill；外部工具按实际安装或已连接插件读取相应入口。确认已有选题、文案和证据后直接接续制作。
+
+小红书栏目走下文分流。商单进 `nia-xhs-brand-collab`，承接已确认 Brief 和审批稿。技术播客进 `the-z-prompt-solo-workflow`，研究口播进 `research-podcast-tts`；已有语音或拍摄素材交视频 Skill。公众号进 [文章与草稿](../../wechat/wechat-draft/SKILL.md)。独立视频按素材和交付类型选用 `nia-video-editing-os` 或 `content-os-video-edit`。发布和数据回收按相应平台的真实回执与内容授权执行。
 
 ## 账号与渠道范围
 

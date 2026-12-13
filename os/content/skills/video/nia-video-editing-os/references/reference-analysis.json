@@ -1,0 +1,166 @@
+{
+  "schema": "nia-reference-analysis/v1",
+  "reviewed_at": "2026-11-18",
+  "references": [
+    {
+      "id": "ref-robin",
+      "url": "https://xhslink.cn/o/5vU8kVWE7SR",
+      "file_sha256": "7549cc38a3ac5f520ca83a772ae4cbaf3fb84af87801fe2f4a0788397d7f088c",
+      "duration": 265.471995,
+      "method": "PySceneDetect ContentDetector, threshold 24, full fps at 384 px width",
+      "candidate_segments": 75,
+      "candidate_median_seconds": 2.433,
+      "reviewed": [
+        {
+          "phase": "opening",
+          "start": 0,
+          "end": 13.467,
+          "observation": "手机时间、正脸、猫、拉帘、电脑与清单组成当天预告；前 12 个候选镜头约 0.73–1.67 秒。"
+        },
+        {
+          "phase": "middle",
+          "start": 128.3,
+          "end": 153.033,
+          "observation": "中段厨房从人物侧背到俯拍碗，再回产品与人；142.867–153.033 保留约 10 秒的调制动作。"
+        },
+        {
+          "phase": "ending",
+          "start": 248.333,
+          "end": 265.467,
+          "observation": "回到熟悉的沙发，食物举近镜头、吃、最后双手挥向镜头；261.967 起告别约 3.5 秒。"
+        }
+      ],
+      "audio_review": "full_file_energy_only; listening and beat/onset identification pending",
+      "limits": "Cut candidates include graphics, flashes and possible missed same-camera cuts. Selected phase frames were visually reviewed; not every cut was watched in motion.",
+      "adaptation": "工作日可用工位、咖啡、换鞋预告，重复回到同一个人；不照搬做饭与私密日常。"
+    },
+    {
+      "id": "ref-xiaoyu",
+      "url": "https://xhslink.cn/o/63OfW6vhTP",
+      "file_sha256": "d919f78d9a32a20d161a92d46e3e5782502aca8805389aa651b3e7f98a3e7d35",
+      "duration": 460.7,
+      "method": "PySceneDetect ContentDetector, threshold 24, full fps at 384 px width",
+      "candidate_segments": 126,
+      "candidate_median_seconds": 2.617,
+      "reviewed": [
+        {
+          "phase": "opening",
+          "start": 0,
+          "end": 16.8,
+          "observation": "0–10.433 依次预告超市、洗漱、健身、食物、咖啡等；大多数候选小段约 0.6–0.93 秒，10.433–16.8 转正面床边镜头。"
+        },
+        {
+          "phase": "middle",
+          "start": 224.467,
+          "end": 246.667,
+          "observation": "从盘中食物、收盒、打印纸、超市到扎头发；手部接物件，动作交代下一场的目的。"
+        },
+        {
+          "phase": "ending",
+          "start": 448.4,
+          "end": 460.7,
+          "observation": "最后坐在桌前吃东西，455.067 起面向观众挥手；458.133 起约 2.57 秒黑底小字尾卡。"
+        }
+      ],
+      "audio_review": "full_file_energy_only; listening and beat/onset identification pending",
+      "limits": "Cut candidates include graphics, flashes and possible missed same-camera cuts. Selected phase frames were visually reviewed; not every cut was watched in motion.",
+      "adaptation": "保留运动前扎发、拿包这类可理解的动作；不借用博主期末身份。"
+    },
+    {
+      "id": "ref-jieun",
+      "url": "https://xhslink.cn/o/2nwMu8qHWoY",
+      "file_sha256": "13508f436910fb71d365b594c4d82b28aaf1ad6c0a009204817fdb84648c2148",
+      "duration": 152.85,
+      "method": "PySceneDetect ContentDetector, threshold 24, full fps at 384 px width",
+      "candidate_segments": 70,
+      "candidate_median_seconds": 1.833,
+      "reviewed": [
+        {
+          "phase": "opening",
+          "start": 0,
+          "end": 8.967,
+          "observation": "开头吃饭、健身、电脑、普拉提、猫与日落快闪；1.72–1.98 秒白闪为效果，不能作为新增机位。6.567 秒回晨间。"
+        },
+        {
+          "phase": "middle",
+          "start": 74.833,
+          "end": 100.933,
+          "observation": "普拉提全身、健身房、产品近景，再回完整发力，90.467 起切回桌前工作；中段有 4–5.6 秒动作和人物镜头。"
+        },
+        {
+          "phase": "ending",
+          "start": 130.167,
+          "end": 152.85,
+          "observation": "步行自拍到晚餐人像，再到举相机的个人画面；150.767 后黑底晚安。0.15 秒和 0.2 秒候选边界需要合并复核。"
+        }
+      ],
+      "audio_review": "full_file_energy_only; listening and beat/onset identification pending",
+      "limits": "Cut candidates include graphics, flashes and possible missed same-camera cuts. Selected phase frames were visually reviewed; not every cut was watched in motion.",
+      "adaptation": "适合工作→运动状态变化；不必复制护肤产品和饮食细节。"
+    },
+    {
+      "id": "ref-mindy",
+      "url": "https://xhslink.cn/o/GCKoY4CfTR",
+      "file_sha256": "3b619f21f65eb282e12e18d77e6a43473d9e54aefbb9b6921d7dd32da7534e1b",
+      "duration": 142.94059,
+      "method": "PySceneDetect ContentDetector, threshold 24, full fps at 384 px width",
+      "candidate_segments": 48,
+      "candidate_median_seconds": 1.75,
+      "reviewed": [
+        {
+          "phase": "opening",
+          "start": 0,
+          "end": 16.2,
+          "observation": "学习、食物、键盘与图书馆交替预告；4.5–6.3 侧面键盘，6.3–9.167 正面书写配标题，后续仍是预告。"
+        },
+        {
+          "phase": "middle",
+          "start": 70.867,
+          "end": 94.033,
+          "observation": "图书馆全景后回正脸、整理帽子、拉帽绳、低头学习；80.1–89.8 为约 9.7 秒同场专注。"
+        },
+        {
+          "phase": "ending",
+          "start": 105.533,
+          "end": 142.933,
+          "observation": "105.533–140.5 检测为约 34.97 秒长段，抽帧均为侧面工作；140.5 处变化可能来自尾部叠字，不能机械算成新机位。"
+        }
+      ],
+      "audio_review": "full_file_energy_only; listening and beat/onset identification pending",
+      "limits": "Cut candidates include graphics, flashes and possible missed same-camera cuts. Selected phase frames were visually reviewed; not every cut was watched in motion.",
+      "adaptation": "工作内容只呈现动作与时间；使用屏幕侧面或脱敏画面，避免无意展示业务细节。"
+    },
+    {
+      "id": "ref-ivy",
+      "url": "https://xhslink.cn/o/6AcfoHxMOon",
+      "file_sha256": "78b05a3720f4c4832256317ee3331f43e38bfbcf3dc73304917d1145bcbaa9e2",
+      "duration": 638.432653,
+      "method": "PySceneDetect ContentDetector, threshold 24, full fps at 384 px width",
+      "candidate_segments": 281,
+      "candidate_median_seconds": 1.7,
+      "reviewed": [
+        {
+          "phase": "opening",
+          "start": 0,
+          "end": 9.3,
+          "observation": "夜色正脸、吃饭、衣服、树下人像、俯拍鞋、镜子、城市、走路构成季节预告；约 0.57–1.1 秒一个片刻。"
+        },
+        {
+          "phase": "middle",
+          "start": 307.033,
+          "end": 330.3,
+          "observation": "夜间散步与宠物回到室内；316.6 起手伸向镜头造成遮挡和失焦，随后回到宠物与人的日常。"
+        },
+        {
+          "phase": "ending",
+          "start": 613.7,
+          "end": 638.367,
+          "observation": "先完成晚间护理；629.7 起切成左照片右文字，约 0.93 秒换一张当日照片，至 638 秒结束。"
+        }
+      ],
+      "audio_review": "full_file_energy_only; listening and beat/onset identification pending",
+      "limits": "Cut candidates include graphics, flashes and possible missed same-camera cuts. Selected phase frames were visually reviewed; not every cut was watched in motion.",
+      "adaptation": "可保留同套穿搭、街道、运动后的回看；结尾选本期的 3–5 张现场图，避免用素材库照片伪装当天经历。"
+    }
+  ]
+}

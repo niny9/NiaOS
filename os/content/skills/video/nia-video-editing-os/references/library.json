@@ -1,0 +1,1572 @@
+{
+  "schema": "nia-edit-library/v1",
+  "audited_at": "2026-11-19",
+  "entries": [
+    {
+      "id": "recipe-穿搭",
+      "kind": "recipe",
+      "title": "通勤穿搭，今天要去哪里",
+      "scenes": [
+        "穿搭"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "正在穿的全身先进镜头。若在两件衣服之间犹豫，把两件都带入同一机位。",
+      "middle": "保持机位和脚下位置，在转身或抬手的同一动作切换两套。选定后拍一次坐下、抬手或走楼梯，让衣服的版型在动作里显出来。",
+      "ending": "回到早晨相近的全身构图，让观众看见穿了一天的样子；有真实感受再说一句。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-arin",
+        "ref-ivy"
+      ],
+      "owner_score": null,
+      "shot_grammar": "完整身形建立版型 → 同机位看细节 → 穿上后的走动；换装跳切需真实对应姿态。",
+      "sound_proposal": "穿衣摩擦、鞋落地可作切点；室内有回响脚步不能假装户外同期声。",
+      "personal_fit": "173 的身形优势通过比例与活动表现；不强制显化体重，不照搬学生肖像。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-6342221"
+      ]
+    },
+    {
+      "id": "recipe-工作",
+      "kind": "recipe",
+      "title": "工作日，从忙碌到收工",
+      "scenes": [
+        "工作"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "工作中的侧面或一个停下来的手势先进画。",
+      "middle": "同一机位从窗边还有光切到桌灯亮起，或从敲键盘切到人靠回椅背。屏幕侧向镜头，用动作表现时间。",
+      "ending": "听到椅子推回去，看到外套拿起来，工作这场就结束了。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-mindy",
+        "ref-robin"
+      ],
+      "owner_score": null,
+      "shot_grammar": "侧面工作 → 姿态变化 → 结束动作；避免每句字幕强制换镜。",
+      "sound_proposal": "可以在离开工位前先引入下一场真实脚步，声音提前 0.15–0.4 秒为试剪值。",
+      "personal_fit": "重点是专注和自主安排工作的感觉；不给镜头可识别的客户、聊天或业务屏幕。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-5082032"
+      ]
+    },
+    {
+      "id": "recipe-独处",
+      "kind": "recipe",
+      "title": "长时间专注、独处",
+      "scenes": [
+        "独处"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "从一个进行中的动作进去。要陪伴感可以从正面看向镜头，再带观众到侧后的工位。",
+      "middle": "固定机位跳过重复劳动，保留姿态或桌面的变化。动作转折值得看时，让镜头继续。杯子、桌面、窗光须交代经过的时间或变化。",
+      "ending": "想让人陪你，用侧面继续工作和房间底声；想让人记住你，回正面说一句当天才会说的话。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-mindy"
+      ],
+      "owner_score": null,
+      "shot_grammar": "正面建立关系 → 侧面专注长段 → 继续做事或回头；长短由可见变化决定。",
+      "sound_proposal": "保留房间底声；原声有清晰动作时给它独立空间，别把音乐始终压满。",
+      "personal_fit": "安静是表达选择，INTJ 不是自动选择冷淡表情或特定音乐的依据。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-5082032"
+      ]
+    },
+    {
+      "id": "recipe-运动",
+      "kind": "recipe",
+      "title": "运动、下班换状态",
+      "scenes": [
+        "运动"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "在工位下方看见运动包，或先听到脚步再见人。只选当天确实发生的动作。",
+      "middle": "拉上包的动作可以接下一场拉紧鞋带；固定全身镜头留完整的一次发力、落地或伸展。动作的重音可以落在脚步或呼气上。",
+      "ending": "留下运动后第一口水、放松的肩膀或走回家的步速。如果临时没去，拍包回到家时还没打开。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-xiaoyu",
+        "ref-jieun"
+      ],
+      "owner_score": null,
+      "shot_grammar": "准备动作 → 一次完整发力 → 呼吸恢复；身体关节完整，避免为了竖屏裁掉手脚。",
+      "sound_proposal": "优先本人呼气、落地声；公开素材音轨未经试听时不当作现场声。",
+      "personal_fit": "工作转入运动，呈现状态变化；不将自律表现夸张为持续高强度训练。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-4057407"
+      ]
+    },
+    {
+      "id": "recipe-咖啡",
+      "kind": "recipe",
+      "title": "做咖啡、一天的停顿",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "先听见研磨声，下一镜交代是谁在做。杯子是否值得特写，取决于今天为什么要做它。",
+      "middle": "保留一次有变化的细节，如液面抬升；跳过持续相同的出液。声音可以从上一个镜头延续到新镜头。",
+      "ending": "镜头从杯口回到人。喝第一口以后坐回工位和站在窗边喝完，是两个不同的结尾。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-doyeong",
+        "ref-doyeong-carousel"
+      ],
+      "owner_score": null,
+      "shot_grammar": "成品或正在变化的动作 → 原料与流程 → 人的第一口；保留一次液面变化。",
+      "sound_proposal": "研磨/出液按真实动作对齐，可用独立音轨做 L cut；署名环境音不等于本人现场录音。",
+      "personal_fit": "会做咖啡即可；不把做饭能力或居家精致程度作为必备人设。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-4794533",
+        "source-4795016",
+        "source-4795017",
+        "source-4795018",
+        "source-4796394",
+        "source-4796945",
+        "source-4796946",
+        "source-4796953",
+        "source-4796949"
+      ]
+    },
+    {
+      "id": "recipe-散步",
+      "kind": "recipe",
+      "title": "出门散步、季节与城市",
+      "scenes": [
+        "散步"
+      ],
+      "line": "vlog",
+      "status": "editorial_proposal",
+      "opening": "用衣摆被风吹起、实际穿上的外套、光落在脸上等细节交代天气。",
+      "middle": "从大环境回到一个人看见的东西，再回她的反应。保留一处完整的环境声。",
+      "ending": "回到同件衣服、同一条街或相册里的当晚一张照片，给当天的时间感一个落点。",
+      "evidence": "references/vlog-scene-direction.md",
+      "references": [
+        "ref-ivy",
+        "ref-arin"
+      ],
+      "owner_score": null,
+      "shot_grammar": "衣着与天气 → 人看见什么 → 反应 → 回看本次现场照片。",
+      "sound_proposal": "留一次干净环境声作停顿，风噪过载则单独处理；照片尾卡可慢于开场。",
+      "personal_fit": "生活线可以展现下班后的节奏；地点和住址是否暴露由本人决定。",
+      "validation": "editorial_proposal_pending_owner_rating",
+      "ready_source_ids": [
+        "source-5823111"
+      ]
+    },
+    {
+      "id": "ref-robin",
+      "kind": "reference",
+      "title": "RRobin《i人独居vlog》小红书",
+      "scenes": [
+        "工作",
+        "独处",
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/5vU8kVWE7SR",
+      "opening": "手机时间、正脸、猫、拉帘、电脑与清单组成当天预告；前 12 个候选镜头约 0.73–1.67 秒。",
+      "middle": "中段厨房从人物侧背到俯拍碗，再回产品与人；142.867–153.033 保留约 10 秒的调制动作。",
+      "ending": "回到熟悉的沙发，食物举近镜头、吃、最后双手挥向镜头；261.967 起告别约 3.5 秒。",
+      "technique": "固定空间串联不同事件；开场速度不必延续到动作过程。",
+      "review": "full_file_phase_frames",
+      "timing": "candidate_cuts_at_source_seconds",
+      "evidence": "references/reference-analysis.json",
+      "local_preview": "work/profilecuts/x1-phases.jpg",
+      "reuse": "reference_only",
+      "personal_adaptation": "工作日可用工位、咖啡、换鞋预告，重复回到同一个人；不照搬做饭与私密日常。",
+      "study_previews": [
+        "work/library/references/x1/opening.jpg",
+        "work/library/references/x1/middle.jpg",
+        "work/library/references/x1/ending.jpg"
+      ],
+      "research_file": "work/library/references/x1/source.mp4"
+    },
+    {
+      "id": "ref-xiaoyu",
+      "kind": "reference",
+      "title": "小于日记《又开始忙期末喽》小红书",
+      "scenes": [
+        "运动",
+        "工作"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/63OfW6vhTP",
+      "opening": "0–10.433 依次预告超市、洗漱、健身、食物、咖啡等；大多数候选小段约 0.6–0.93 秒，10.433–16.8 转正面床边镜头。",
+      "middle": "从盘中食物、收盒、打印纸、超市到扎头发；手部接物件，动作交代下一场的目的。",
+      "ending": "最后坐在桌前吃东西，455.067 起面向观众挥手；458.133 起约 2.57 秒黑底小字尾卡。",
+      "technique": "短预告后放慢，转场用动作完成点而非堆叠特效。",
+      "review": "full_file_phase_frames",
+      "timing": "candidate_cuts_at_source_seconds",
+      "evidence": "references/reference-analysis.json",
+      "local_preview": "work/profilecuts/x2-phases.jpg",
+      "reuse": "reference_only",
+      "personal_adaptation": "保留运动前扎发、拿包这类可理解的动作；不借用博主期末身份。",
+      "study_previews": [
+        "work/library/references/x2/opening.jpg",
+        "work/library/references/x2/middle.jpg",
+        "work/library/references/x2/ending.jpg"
+      ],
+      "research_file": "work/library/references/x2/source.mp4"
+    },
+    {
+      "id": "ref-jieun",
+      "kind": "reference",
+      "title": "小野智恩《学30➕韩女自律保养的天》小红书",
+      "scenes": [
+        "运动"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/2nwMu8qHWoY",
+      "opening": "开头吃饭、健身、电脑、普拉提、猫与日落快闪；1.72–1.98 秒白闪为效果，不能作为新增机位。6.567 秒回晨间。",
+      "middle": "普拉提全身、健身房、产品近景，再回完整发力，90.467 起切回桌前工作；中段有 4–5.6 秒动作和人物镜头。",
+      "ending": "步行自拍到晚餐人像，再到举相机的个人画面；150.767 后黑底晚安。0.15 秒和 0.2 秒候选边界需要合并复核。",
+      "technique": "运动靠完整身体动作成立，产品插入后回到人；尾卡收束晚间。",
+      "review": "full_file_phase_frames",
+      "timing": "candidate_cuts_at_source_seconds",
+      "evidence": "references/reference-analysis.json",
+      "local_preview": "work/profilecuts/x3-phases.jpg",
+      "reuse": "reference_only",
+      "personal_adaptation": "适合工作→运动状态变化；不必复制护肤产品和饮食细节。",
+      "study_previews": [
+        "work/library/references/x3/opening.jpg",
+        "work/library/references/x3/middle.jpg",
+        "work/library/references/x3/ending.jpg"
+      ],
+      "research_file": "work/library/references/x3/source.mp4"
+    },
+    {
+      "id": "ref-keyframe",
+      "kind": "reference",
+      "title": "啦啦啦啦《网感vlog必学关键帧动画》小红书",
+      "scenes": [
+        "动画",
+        "穿搭"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/9NQiJL5DspL",
+      "opening": "约 0:01 展示带轮廓和标题的成品，0:11 单独展示主体弹出的效果。",
+      "middle": "约 0:18 选择人物，0:24 看描边，0:32 回抠像图层做关键帧，0:38 调大数值。",
+      "ending": "约 1:01 仍在编辑器里补充操作，随后回看效果。",
+      "technique": "一期只在需要指向一个选择时试用弹出，例如圈出选中的鞋。屏幕证据要可读，让观众看清后再动。",
+      "review": "sampled_frames",
+      "timing": "approximate",
+      "evidence": "references/vlog-scene-direction.md",
+      "local_preview": "work/profilecuts/x4-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-mindy",
+      "kind": "reference",
+      "title": "Mindyyy_🐖《全英vLoG · Study with me》小红书",
+      "scenes": [
+        "独处",
+        "咖啡",
+        "工作"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/GCKoY4CfTR",
+      "opening": "学习、食物、键盘与图书馆交替预告；4.5–6.3 侧面键盘，6.3–9.167 正面书写配标题，后续仍是预告。",
+      "middle": "图书馆全景后回正脸、整理帽子、拉帽绳、低头学习；80.1–89.8 为约 9.7 秒同场专注。",
+      "ending": "105.533–140.5 检测为约 34.97 秒长段，抽帧均为侧面工作；140.5 处变化可能来自尾部叠字，不能机械算成新机位。",
+      "technique": "同一场景通过正面建立关系、侧面保留持续感；结束可停在工作仍继续。",
+      "review": "full_file_phase_frames",
+      "timing": "candidate_cuts_at_source_seconds",
+      "evidence": "references/reference-analysis.json",
+      "local_preview": "work/profilecuts/x5-phases.jpg",
+      "reuse": "reference_only",
+      "personal_adaptation": "工作内容只呈现动作与时间；使用屏幕侧面或脱敏画面，避免无意展示业务细节。",
+      "study_previews": [
+        "work/library/references/x5/opening.jpg",
+        "work/library/references/x5/middle.jpg",
+        "work/library/references/x5/ending.jpg"
+      ],
+      "research_file": "work/library/references/x5/source.mp4"
+    },
+    {
+      "id": "ref-ivy",
+      "kind": "reference",
+      "title": "Ivy de fancy《在上海度过的我最爱的季节》小红书",
+      "scenes": [
+        "散步",
+        "穿搭"
+      ],
+      "line": "vlog",
+      "source": "https://xhslink.cn/o/6AcfoHxMOon",
+      "opening": "夜色正脸、吃饭、衣服、树下人像、俯拍鞋、镜子、城市、走路构成季节预告；约 0.57–1.1 秒一个片刻。",
+      "middle": "夜间散步与宠物回到室内；316.6 起手伸向镜头造成遮挡和失焦，随后回到宠物与人的日常。",
+      "ending": "先完成晚间护理；629.7 起切成左照片右文字，约 0.93 秒换一张当日照片，至 638 秒结束。",
+      "technique": "片头衣着和城市建立季节感；结尾照片回看可串起当天，但大量私生活不是必要条件。",
+      "review": "full_file_phase_frames",
+      "timing": "candidate_cuts_at_source_seconds",
+      "evidence": "references/reference-analysis.json",
+      "local_preview": "work/profilecuts/x6-phases.jpg",
+      "reuse": "reference_only",
+      "personal_adaptation": "可保留同套穿搭、街道、运动后的回看；结尾选本期的 3–5 张现场图，避免用素材库照片伪装当天经历。",
+      "study_previews": [
+        "work/library/references/x6/opening.jpg",
+        "work/library/references/x6/middle.jpg",
+        "work/library/references/x6/ending.jpg"
+      ],
+      "research_file": "work/library/references/x6/source.mp4"
+    },
+    {
+      "id": "ref-arin",
+      "kind": "reference",
+      "title": "Arin @arinkimarin 假期 Vlog",
+      "scenes": [
+        "穿搭",
+        "散步"
+      ],
+      "line": "vlog",
+      "source": "https://www.youtube.com/watch?v=CiyMBczCAww",
+      "opening": "0:00 灰外套镜前自拍，约 0:10 同件衣服出现在街上，0:20 见餐盘。",
+      "middle": "5:06 人与盒子同框，随后把包装举近，5:31 附近切到墙面物件。",
+      "ending": "10:12 夜路，10:22 食物，10:27–10:32 人把食物送到嘴边。",
+      "technique": "从穿在身上接到穿出门，从食物接回尝第一口的人。",
+      "review": "storyboard_samples",
+      "timing": "approximate",
+      "evidence": "references/vlog-scene-direction.md",
+      "local_preview": "work/profilecuts/arin-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-seoyeon",
+      "kind": "reference",
+      "title": "Seoyeon @_sxxyeon_ 镰仓 Vlog",
+      "scenes": [
+        "散步",
+        "独处"
+      ],
+      "line": "vlog",
+      "source": "https://www.youtube.com/watch?v=gsFHC01cpzc",
+      "opening": "在原机位整理自己，约 0:10 饮用，0:20 把瓶子送到镜头前。",
+      "middle": "5:45 桌面和碗，5:55 回上半身，6:00–6:10 留吃东西的动作。",
+      "ending": "11:30–11:35 夜里椅子上的远景，随后转黑底字。",
+      "technique": "举物靠近镜头即可换重心；收尾也可以把机位退远，让人留在环境里。",
+      "review": "storyboard_samples",
+      "timing": "approximate",
+      "evidence": "references/vlog-scene-direction.md",
+      "local_preview": "work/profilecuts/seoyeon-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-doyeong",
+      "kind": "reference",
+      "title": "Doyeong @doyeong__2 搬家后的日常",
+      "scenes": [
+        "咖啡",
+        "独处"
+      ],
+      "line": "vlog",
+      "source": "https://www.youtube.com/watch?v=2MNgltryAIs",
+      "opening": "前约 10 秒预告室内人物、桌边、室外浇水，约 0:15 窗外，0:20 宠物。",
+      "middle": "6:31 浇水，6:41 靠近叶片，6:46 手指入画，随后人和宠物回到草地。",
+      "ending": "13:06–13:16 正面对镜，以手碰脸，随后转浅色片尾。",
+      "technique": "从「做了什么」切到「她停下来看什么」。咖啡和训练都可以只保留这一处细节。",
+      "review": "storyboard_samples",
+      "timing": "approximate",
+      "evidence": "references/vlog-scene-direction.md",
+      "local_preview": "work/profilecuts/doyeong-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-seoyeon-reel",
+      "kind": "reference",
+      "title": "Seoyeon 生日 Reel",
+      "source": "https://www.instagram.com/reel/De13ofcPs56/",
+      "scenes": [
+        "独处"
+      ],
+      "line": "vlog",
+      "review": "video_frames",
+      "technique": "约 11 秒，同机位脸与烛火，短暂叠照片，吹烛后变暗。",
+      "evidence": "references/vlog-editing.md",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-doyeong-carousel",
+      "kind": "reference",
+      "title": "Doyeong 京都咖啡馆轮播",
+      "source": "https://www.instagram.com/p/DfMmUlNE9ND/",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "review": "photo_carousel",
+      "technique": "第 3 张桌边人物，第 4 张杯碟，第 8 张窗边，参考景别顺序。",
+      "evidence": "references/vlog-editing.md",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-simone",
+      "kind": "reference",
+      "title": "Simone Giertz 折叠衣架",
+      "source": "https://www.youtube.com/watch?v=vREokZa4dNU",
+      "scenes": [
+        "原型",
+        "演示"
+      ],
+      "line": "ai",
+      "opening": "先在工作间出镜，约 0:10 让人看见房间与衣架的空间关系。",
+      "middle": "2:11–2:37 手上换不同样件，2:21 特写交代结构。",
+      "ending": "约 4:32 给成品，4:36 后进入众筹信息。",
+      "technique": "工作片用同一问题串起不同版本，有原型就让观众看差别。",
+      "review": "storyboard_samples",
+      "timing": "approximate",
+      "local_preview": "work/profilecuts/simone-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-tina",
+      "kind": "reference",
+      "title": "Tina Huang 个人 AI 工作流",
+      "source": "https://www.youtube.com/watch?v=gdrPkpXuNks",
+      "scenes": [
+        "演示"
+      ],
+      "line": "ai",
+      "opening": "人物出镜，约 0:20 给真实界面，再展示本期内容。",
+      "middle": "约 7:22 屏幕带人像小窗，7:32 图示，7:51 回本人说明。",
+      "ending": "15:03 附近回镜头，随后挥手。",
+      "technique": "有东西要读时让界面占画面；要听取舍时，把镜头还给讲的人。",
+      "review": "storyboard_samples",
+      "timing": "approximate",
+      "local_preview": "work/profilecuts/tina-phases.jpg",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "ref-maitian",
+      "kind": "reference",
+      "title": "麦当 · 麦田发布流程",
+      "source": "https://x.com/czzzzzzJ_/status/2122267555133821359",
+      "scenes": [
+        "演示",
+        "发布"
+      ],
+      "line": "ai",
+      "review": "post_article_and_separate_47s_demo",
+      "technique": "同一期视频贯穿日历、平台表单与回执，专业片保留实际判断和修正。",
+      "limitations": "长视频流读取超时；47 秒配套演示中的平台页由作者标为示意。",
+      "evidence": "references/multi-platform.md",
+      "reuse": "reference_only"
+    },
+    {
+      "id": "source-4794533",
+      "kind": "footage",
+      "title": "由顾客的等待，跳到落下的咖啡豆。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4794533/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4794533.mp4",
+      "sha256": "2f7aa260ec3d09c0dbec35838f7f40a2d9b9c02b80cde871a8d6639f52f4cfe7",
+      "duration": 17.6,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 3,
+          "file": "4794533.mp4",
+          "in": 3.8,
+          "out": 5.4,
+          "focus_x": 0.5,
+          "reason": "由顾客的等待，跳到落下的咖啡豆。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 2,
+          "file": "4794533.mp4",
+          "in": 3.8,
+          "out": 5.4,
+          "focus_x": 0.5,
+          "reason": "从成品倒回豆子，断在一次豆粒落入钢杯后。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4795016",
+      "kind": "footage",
+      "title": "陪她完成手上的工序，等到她放下手中东西并抬起头，再离开这个机位。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4795016/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4795016.mp4",
+      "sha256": "c8b7f66011f9264a830253e4f3cda235bc4a413bbbef3dbe522ba32d5beedb45",
+      "duration": 21.56,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_observe",
+          "shot": 1,
+          "file": "4795016.mp4",
+          "in": 0.64,
+          "out": 13.6,
+          "focus_x": 0.41,
+          "reason": "陪她完成手上的工序，等到她放下手中东西并抬起头，再离开这个机位。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4795017",
+      "kind": "footage",
+      "title": "原片同一视轴，先看柜台左边的咖啡师向客人伸手。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4795017/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4795017.mp4",
+      "sha256": "bd0b3e0b03bdebafd49889b968f85a6ce8422e8abe886e2a70d93310ecfb8a83",
+      "duration": 24.88,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 1,
+          "file": "4795017.mp4",
+          "in": 3.12,
+          "out": 5.8,
+          "focus_x": 0.415,
+          "reason": "原片同一视轴，先看柜台左边的咖啡师向客人伸手。"
+        },
+        {
+          "style": "vlog_portrait",
+          "shot": 2,
+          "file": "4795017.mp4",
+          "in": 5.8,
+          "out": 7.8,
+          "focus_x": 0.82,
+          "reason": "沿同一段原片时间切近柜台右边的顾客，接回她的回应。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4795018",
+      "kind": "footage",
+      "title": "从豆子回到磨豆机旁的脸，留住她低头工作的片刻。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4795018/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4795018.mp4",
+      "sha256": "d862b5361b567ea9a7cadacf91cd2007dd732ed7db6d2e47818325c1040ca8c4",
+      "duration": 33.64,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 4,
+          "file": "4795018.mp4",
+          "in": 11.2,
+          "out": 13.48,
+          "focus_x": 0.49,
+          "reason": "从豆子回到磨豆机旁的脸，留住她低头工作的片刻。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4796394",
+      "kind": "footage",
+      "title": "顺着向下的视线，切到压粉的手。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4796394/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4796394.mp4",
+      "sha256": "a207a2f86c6fcddc5a8e8b4098edb2fce7635ba85ceedc01d3a1032a6b5e049e",
+      "duration": 18.64,
+      "size": [
+        720,
+        1366
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 5,
+          "file": "4796394.mp4",
+          "in": 2.32,
+          "out": 4.04,
+          "focus_x": 0.5,
+          "reason": "顺着向下的视线，切到压粉的手。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 3,
+          "file": "4796394.mp4",
+          "in": 1.2,
+          "out": 4.04,
+          "focus_x": 0.5,
+          "reason": "从手接近粉面留到压实，按手的动作定出点。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4796945",
+      "kind": "footage",
+      "title": "手腕向下的重音接两股咖啡液，机器声略早于画面。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4796945/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4796945.mp4",
+      "sha256": "2ff8e900f2f623450e4c81adb126bbc84cc7ec0c949eb32360eb57c53bb43da0",
+      "duration": 17.84,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 6,
+          "file": "4796945.mp4",
+          "in": 0.72,
+          "out": 3.12,
+          "focus_x": 0.5,
+          "reason": "手腕向下的重音接两股咖啡液，机器声略早于画面。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 4,
+          "file": "4796945.mp4",
+          "in": 0.72,
+          "out": 3.28,
+          "focus_x": 0.5,
+          "reason": "压下的动势接到向下的两股咖啡液，让第一段机器声跨过剪点。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4796946",
+      "kind": "footage",
+      "title": "从杯口退到手与台面，让杯子真正放稳以后再收。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4796946/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4796946.mp4",
+      "sha256": "8e2da55417de343f66a21f094b71fceb61a9270db073fe7d3db1df6bd37f9fde",
+      "duration": 13.0,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 8,
+          "file": "4796946.mp4",
+          "in": 2.92,
+          "out": 6.52,
+          "focus_x": 0.46,
+          "reason": "从杯口退到手与台面，让杯子真正放稳以后再收。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 1,
+          "file": "4796946.mp4",
+          "in": 1.52,
+          "out": 2.52,
+          "focus_x": 0.46,
+          "reason": "递杯的手还没松开就切走，留到结尾看手怎样松开。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 7,
+          "file": "4796946.mp4",
+          "in": 2.52,
+          "out": 7.2,
+          "focus_x": 0.46,
+          "reason": "接回片头递杯的后半程，手离杯后仍停留。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4796953",
+      "kind": "footage",
+      "title": "流向延续到牛奶画出的花纹，杯口占据画面中心。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4796953/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4796953.mp4",
+      "sha256": "ed581399b71ce4fdb0ffaa4910c1ab56802ac88ab348c10397ced1fc78e2022d",
+      "duration": 29.0,
+      "size": [
+        1366,
+        720
+      ],
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "shot": 7,
+          "file": "4796953.mp4",
+          "in": 17.6,
+          "out": 20.4,
+          "focus_x": 0.54,
+          "reason": "流向延续到牛奶画出的花纹，杯口占据画面中心。"
+        },
+        {
+          "style": "vlog_process",
+          "shot": 6,
+          "file": "4796953.mp4",
+          "in": 17.6,
+          "out": 20.8,
+          "focus_x": 0.54,
+          "reason": "靠近杯口看牛奶改写咖啡表面，保持流向。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-field-recording",
+      "kind": "audio",
+      "title": "咖啡机环境声",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://freesound.org/people/iainmccurdy/sounds/575935/",
+      "permission": "iainmccurdy · CC BY 4.0; excerpted, mixed and faded",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/field-recording.mp3",
+      "sha256": "e59ea325f10f1c787fb7288a9afdbaeab92a3b010c6525a7d22205238d94c3c8",
+      "duration": 383.246833,
+      "size": null,
+      "selections": [
+        {
+          "style": "vlog_portrait",
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 19.08,
+          "gain_db": 7
+        },
+        {
+          "style": "vlog_portrait",
+          "file": "field-recording.mp3",
+          "in": 122,
+          "at": 9.96,
+          "duration": 3.64,
+          "gain_db": 6
+        },
+        {
+          "style": "vlog_portrait",
+          "file": "field-recording.mp3",
+          "in": 285,
+          "at": 12.36,
+          "duration": 3.2,
+          "gain_db": 6
+        },
+        {
+          "style": "vlog_process",
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 17.76,
+          "gain_db": 7
+        },
+        {
+          "style": "vlog_process",
+          "file": "field-recording.mp3",
+          "in": 122.0,
+          "at": 4.96,
+          "duration": 3.5,
+          "gain_db": 6
+        },
+        {
+          "style": "vlog_process",
+          "file": "field-recording.mp3",
+          "in": 285.0,
+          "at": 7.72,
+          "duration": 4.36,
+          "gain_db": 6
+        },
+        {
+          "style": "vlog_observe",
+          "file": "field-recording.mp3",
+          "in": 21.0,
+          "at": 0,
+          "duration": 12.96,
+          "gain_db": 7
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "source-4796949",
+      "kind": "footage",
+      "title": "保留握奶缸的手和管口，提前听见第二道工序。",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4796949/",
+      "permission": "cottonbro studio · Pexels License",
+      "reuse": "licensed",
+      "local_file": "work/vlog/combined/4796949.mp4",
+      "sha256": "3072d320e8e00ee16424540fe466cd63e1d15869ad05690c10aec6a21f391613",
+      "duration": 21.76,
+      "size": [
+        720,
+        1366
+      ],
+      "selections": [
+        {
+          "style": "vlog_process",
+          "shot": 5,
+          "file": "4796949.mp4",
+          "in": 6.4,
+          "out": 8.28,
+          "focus_x": 0.5,
+          "reason": "保留握奶缸的手和管口，提前听见第二道工序。"
+        }
+      ],
+      "owner_score": null,
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "vlog_portrait",
+      "kind": "example",
+      "title": "柜台两边",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/vlog/柜台两边.mp4",
+      "sha256": "4790720efb21a172050765e386ad45a112b20bca1a353f211681d7def2172c4a",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "reuse": "practice_cut",
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "vlog_process",
+      "kind": "example",
+      "title": "一杯拿铁",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/vlog/一杯拿铁.mp4",
+      "sha256": "481774d1795dbf1b289a8599671040cde85f7577630eae1f4162c17e8ad670e9",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "reuse": "practice_cut",
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "vlog_observe",
+      "kind": "example",
+      "title": "等她抬头",
+      "scenes": [
+        "咖啡"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/vlog/等她抬头.mp4",
+      "sha256": "05a690c7fdb93d9ccc718949a79017bf506d9dc7d04342d75961b92fbd7faf86",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "reuse": "practice_cut",
+      "evidence": "references/cafe-brief.json"
+    },
+    {
+      "id": "template-recipe",
+      "kind": "template",
+      "title": "旋转文字与九宫格汇聚",
+      "scenes": [
+        "动画",
+        "开头"
+      ],
+      "line": "both",
+      "skill": "spiral-text-intro",
+      "skill_file": "assets/recipe.example.json",
+      "review": "recipe_and_renderer_inspected",
+      "owner_score": null,
+      "sha256": "652a425d33a51ea85c992d289b9c8ca5cd182a34dc3572c90ad56212934a7d5c"
+    },
+    {
+      "id": "template-xinjiang",
+      "kind": "template",
+      "title": "多行文字分组变色",
+      "scenes": [
+        "动画",
+        "开头"
+      ],
+      "line": "both",
+      "skill": "spiral-text-intro",
+      "skill_file": "assets/xinjiang.example.json",
+      "review": "recipe_and_renderer_inspected",
+      "owner_score": null,
+      "sha256": "d2778a2c952b09d96a67656670431e059cdf19e69b7342002ddbfbd925c8c3e0"
+    },
+    {
+      "id": "library:zoom:slow-push",
+      "kind": "editor-resource",
+      "category": "zoom",
+      "title": "缓慢推近",
+      "scenes": [
+        "工作",
+        "独处",
+        "演示"
+      ],
+      "line": "both",
+      "technique": "专业片强调一处界面，生活片靠近人物反应",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "builtin:tr-cross-dissolve",
+      "kind": "editor-resource",
+      "category": "transitions",
+      "title": "交叉叠化",
+      "scenes": [
+        "工作",
+        "散步"
+      ],
+      "line": "both",
+      "technique": "时间或光线过渡，片段两端需要留余量",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "library:sound:mouse-click",
+      "kind": "editor-resource",
+      "category": "sound-effects",
+      "title": "鼠标点击",
+      "scenes": [
+        "演示"
+      ],
+      "line": "both",
+      "technique": "在真实操作发生时补一次轻提示",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "builtin:fx-magnify",
+      "kind": "editor-resource",
+      "category": "effects",
+      "title": "局部放大镜",
+      "scenes": [
+        "演示"
+      ],
+      "line": "both",
+      "technique": "让录屏里的指定控件可读",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "builtin:fx-local-mosaic",
+      "kind": "editor-resource",
+      "category": "effects",
+      "title": "局部马赛克",
+      "scenes": [
+        "工作",
+        "演示"
+      ],
+      "line": "both",
+      "technique": "遮住工位屏幕中的局部私密内容，需复看运动过程",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "builtin:tr-soft-wipe",
+      "kind": "editor-resource",
+      "category": "transitions",
+      "title": "柔边擦拭",
+      "scenes": [
+        "演示"
+      ],
+      "line": "both",
+      "technique": "区分专业演示的两个章节",
+      "review": "discovered_via_live_library_2026-11-18",
+      "render_review": "pending",
+      "owner_score": null,
+      "provider": "ChatCut"
+    },
+    {
+      "id": "source-5082032",
+      "kind": "footage",
+      "title": "从桌前到膝上电脑，换姿势继续工作",
+      "scenes": [
+        "工作",
+        "独处"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/5082032/",
+      "permission": "cottonbro studio · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/5082032.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 3,
+          "out": 8,
+          "reason": "保留一段侧面工作，屏幕仅作环境。"
+        },
+        {
+          "in": 27,
+          "out": 33,
+          "reason": "从忙碌切到靠回椅背，停在姿态改变后。"
+        },
+        {
+          "in": 50,
+          "out": 57,
+          "reason": "电脑在膝上，双手继续操作；这是换姿势继续工作。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/5082032/5082032-hd_2048_1080_25fps.mp4",
+      "duration": 63.36,
+      "size": [
+        2048,
+        1080
+      ],
+      "streams": [
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 63.36,
+      "sha256": "1e97b1aca78e156eb36b2214185fd5893e7448ccc8501481acef46fdc4096bcf",
+      "owner_score": null
+    },
+    {
+      "id": "source-6342221",
+      "kind": "footage",
+      "title": "镜前挑选外套，保持完整身形",
+      "scenes": [
+        "穿搭"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/6342221/",
+      "permission": "Liza Summer · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/6342221.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 0.5,
+          "out": 4.5,
+          "reason": "全身与外套同框，保持机位便于比较版型。"
+        },
+        {
+          "in": 4.5,
+          "out": 9.4,
+          "reason": "外套展平后再停留，不在手臂中途切断。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/6342221/6342221-hd_1080_1920_24fps.mp4",
+      "duration": 10.01,
+      "size": [
+        720,
+        1280
+      ],
+      "streams": [
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 10.01,
+      "sha256": "65edbc1ca36eb788eececef38296ba58daa3fa5cde027b873ddb0cff6aa4a56f",
+      "owner_score": null
+    },
+    {
+      "id": "source-4057407",
+      "kind": "footage",
+      "title": "窗边伸展，完整的一次发力",
+      "scenes": [
+        "运动"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4057407/",
+      "permission": "cottonbro studio · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/4057407.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 2,
+          "out": 8,
+          "reason": "横向全身构图，保留脚掌与双手。"
+        },
+        {
+          "in": 10,
+          "out": 17,
+          "reason": "完整伸展，不为卡点裁断关节。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/4057407/4057407-hd_2048_1080_25fps.mp4",
+      "duration": 24.48,
+      "size": [
+        2048,
+        1080
+      ],
+      "streams": [
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 24.48,
+      "sha256": "2131e730f8cdae33daae19c06b21cc71be9ddf2f820db6d4ec1045dd883fee70",
+      "owner_score": null
+    },
+    {
+      "id": "source-4457545",
+      "kind": "footage",
+      "title": "低机位跑步，从靠近到出画",
+      "scenes": [
+        "运动"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4457545/",
+      "permission": "Ketut Subiyanto · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/4457545.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 2,
+          "out": 9,
+          "reason": "从远景跑入，按落脚和出画选切点。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/4457545/4457545-hd_1920_1080_25fps.mp4",
+      "duration": 13.08,
+      "size": [
+        1920,
+        1080
+      ],
+      "streams": [
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 13.08,
+      "sha256": "c0e0215b429743a503030ad8f6fdf48f4845de5e8cb305fce907fce9c4cb3e37",
+      "owner_score": null
+    },
+    {
+      "id": "source-5823111",
+      "kind": "footage",
+      "title": "草地散步，从肩背移到衣摆",
+      "scenes": [
+        "散步"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/5823111/",
+      "permission": "cottonbro studio · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/5823111.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 1,
+          "out": 6,
+          "reason": "背光肩背进入，顺着人物方向看。"
+        },
+        {
+          "in": 7,
+          "out": 13,
+          "reason": "下移到衣摆与脚步，保持运动方向。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/5823111/5823111-hd_1920_1080_25fps.mp4",
+      "duration": 17.72,
+      "size": [
+        1920,
+        1080
+      ],
+      "streams": [
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 17.72,
+      "sha256": "2a6fbb94f2edded70d1b5dcbd7b03c03319e1e3e9195fa22ebfa762cbc7293c9",
+      "owner_score": null
+    },
+    {
+      "id": "source-4351133",
+      "kind": "footage",
+      "title": "落叶路面上的裙摆与脚步",
+      "scenes": [
+        "散步",
+        "穿搭"
+      ],
+      "line": "vlog",
+      "source": "https://www.pexels.com/video/4351133/",
+      "permission": "Tianwang Xiao · Pexels License · https://www.pexels.com/license/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/4351133.mp4",
+      "review": "three_phase_frames",
+      "review_scope": "原片 10%、50%、85% 取帧；选段为候选，逐动作切点随成片复核。",
+      "selections": [
+        {
+          "in": 12,
+          "out": 20,
+          "reason": "人物向镜头靠近，用连续脚步交代质地。"
+        },
+        {
+          "in": 29,
+          "out": 37,
+          "reason": "裙摆近镜形成自然收尾。"
+        }
+      ],
+      "download_url": "https://videos.pexels.com/video-files/4351133/4351133-hd_1920_1080_30fps.mp4",
+      "duration": 42.281667,
+      "size": [
+        1920,
+        1080
+      ],
+      "streams": [
+        "audio",
+        "video"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 42.276,
+      "sha256": "c706525bad0a44f371cd012cbf410f42cee1406a184635da68861e31322ccade",
+      "owner_score": null
+    },
+    {
+      "id": "sound-door",
+      "kind": "audio",
+      "title": "开门：短促的场景转入",
+      "scenes": [
+        "工作",
+        "独处",
+        "散步"
+      ],
+      "line": "both",
+      "source": "https://freesound.org/people/Anthousai/sounds/398750/",
+      "permission": "Anthousai · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/door.mp3",
+      "format_note": "Freesound MP3 试听版，非 WAV 母带",
+      "review": "source_metadata_and_full_decode",
+      "listening_review": "pending",
+      "description": "按实际门动作或室内脚步同步；户外脚步另录，避免混用空间回声。",
+      "duration": 1.243,
+      "size": null,
+      "streams": [
+        "audio"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 1.243,
+      "sha256": "8cb51e969f952f916111d673c9fadfbd5ccf8cff341087e156b5c2393d64a4d6",
+      "owner_score": null
+    },
+    {
+      "id": "sound-footsteps",
+      "kind": "audio",
+      "title": "室内脚步：带回响的过道",
+      "scenes": [
+        "工作",
+        "穿搭"
+      ],
+      "line": "both",
+      "source": "https://freesound.org/people/vitoriabueno/sounds/475939/",
+      "permission": "vitoriabueno · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/footsteps.mp3",
+      "format_note": "Freesound MP3 试听版，非 WAV 母带",
+      "review": "source_metadata_and_full_decode",
+      "listening_review": "pending",
+      "description": "按实际门动作或室内脚步同步；户外脚步另录，避免混用空间回声。",
+      "duration": 17.0,
+      "size": null,
+      "streams": [
+        "audio"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 17.0,
+      "sha256": "a5870d8f1684cd0ed2754a75e88ad8f74adb9b14f2032e2fb4d31acd215be35d",
+      "owner_score": null
+    },
+    {
+      "id": "work-crisp",
+      "kind": "example",
+      "title": "短预告，再回工作",
+      "scenes": [
+        "工作",
+        "独处"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/library-work-crisp/preview.mp4",
+      "sha256": "8d0db9ca2602d1649b96707da00125879d1cf708c56e062ad90c7af201f8c760",
+      "duration": 17.0,
+      "size": [
+        960,
+        540
+      ],
+      "reuse": "practice_cut",
+      "source": "https://www.pexels.com/video/5082032/",
+      "permission": "cottonbro studio · Pexels License",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "description": "同一位人物、同一段授权工作实拍。17 秒无声节奏对照，横向构图保留人物动作；用于比较镜头停留和收尾，个人审美尚未评分。",
+      "strategy": "vlog_process",
+      "selections": [
+        {
+          "in": 54,
+          "out": 55.2,
+          "reason": "先展示靠回椅背、电脑放在膝上的状态。"
+        },
+        {
+          "in": 4,
+          "out": 6.4,
+          "reason": "回到侧面工作，完成预告到过程的切换。"
+        },
+        {
+          "in": 16,
+          "out": 19,
+          "reason": "第二段专注，跳过重复时间。"
+        },
+        {
+          "in": 27,
+          "out": 32,
+          "reason": "姿态改变后留一口气。"
+        },
+        {
+          "in": 50,
+          "out": 55.4,
+          "reason": "回到靠坐与膝上电脑，结尾回扣预告。"
+        }
+      ],
+      "evidence": "references/work-selections.json"
+    },
+    {
+      "id": "work-balanced",
+      "kind": "example",
+      "title": "跟随动作，留一口气",
+      "scenes": [
+        "工作",
+        "独处"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/library-work-balanced/preview.mp4",
+      "sha256": "b77c3b74226f3bda50f060a2d2a559b0f79b660fcd108e11ae551c19f1005347",
+      "duration": 18.0,
+      "size": [
+        960,
+        540
+      ],
+      "reuse": "practice_cut",
+      "source": "https://www.pexels.com/video/5082032/",
+      "permission": "cottonbro studio · Pexels License",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "description": "同一位人物、同一段授权工作实拍。18 秒无声节奏对照，横向构图保留人物动作；用于比较镜头停留和收尾，个人审美尚未评分。",
+      "strategy": "vlog_portrait",
+      "selections": [
+        {
+          "in": 4,
+          "out": 9,
+          "reason": "先交代人在什么环境里工作。"
+        },
+        {
+          "in": 16,
+          "out": 20,
+          "reason": "保留敲键盘的持续感。"
+        },
+        {
+          "in": 27,
+          "out": 32,
+          "reason": "在靠回椅背的变化后停留。"
+        },
+        {
+          "in": 51,
+          "out": 55,
+          "reason": "靠坐着继续使用膝上电脑，结束在新的工作姿态。"
+        }
+      ],
+      "evidence": "references/work-selections.json"
+    },
+    {
+      "id": "work-observe",
+      "kind": "example",
+      "title": "安静观察，让状态自己变化",
+      "scenes": [
+        "工作",
+        "独处"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/library-work-observe/preview.mp4",
+      "sha256": "a02f9c9db2f0f696ebdb42ae956a1e2b1187e7c3830f6e889de7a46fb7734827",
+      "duration": 18.0,
+      "size": [
+        960,
+        540
+      ],
+      "reuse": "practice_cut",
+      "source": "https://www.pexels.com/video/5082032/",
+      "permission": "cottonbro studio · Pexels License",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "description": "同一位人物、同一段授权工作实拍。18 秒无声节奏对照，横向构图保留人物动作；用于比较镜头停留和收尾，个人审美尚未评分。",
+      "strategy": "vlog_observe",
+      "selections": [
+        {
+          "in": 23,
+          "out": 36,
+          "reason": "保持同一机位，让前倾到靠回椅背的姿态变化完整发生。"
+        },
+        {
+          "in": 51,
+          "out": 56,
+          "reason": "时间跳过后仍回到同一个人，保留靠坐继续工作的状态。"
+        }
+      ],
+      "evidence": "references/work-selections.json"
+    },
+    {
+      "id": "music-childhood",
+      "kind": "audio",
+      "title": "Childhood · 钢琴与弦乐",
+      "scenes": [
+        "工作",
+        "独处",
+        "散步"
+      ],
+      "line": "vlog",
+      "source": "https://www.scottbuckley.com.au/library/childhood/",
+      "permission": "'Childhood' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au · https://creativecommons.org/licenses/by/4.0/",
+      "reuse": "licensed",
+      "local_file": "work/library/media/childhood.mp3",
+      "review": "author_description_and_full_decode",
+      "listening_review": "pending",
+      "description": "作者标注钢琴与弦乐。用于安静工作、散步的配乐候选，需署名；尚未得到本人听感评分。",
+      "duration": 137.079206,
+      "size": null,
+      "streams": [
+        "audio"
+      ],
+      "decode_review": "full_decode_passed",
+      "decoded_duration": 137.079,
+      "sha256": "7bc1a9bf1d57d1eb96dcfd9ead5d31371d378fa6c238fe7f59700cd6e5936460",
+      "owner_score": null
+    },
+    {
+      "id": "work-balanced-music",
+      "kind": "example",
+      "title": "跟随动作 · 配乐试放",
+      "scenes": [
+        "工作",
+        "独处"
+      ],
+      "line": "vlog",
+      "local_file": "outputs/library-work-balanced-music/preview.mp4",
+      "sha256": "1d5f16a3c9a6e47854d06a0c1308570dcb19b3b58834d71332f3f1ba76a7f911",
+      "duration": 18.0,
+      "size": [
+        960,
+        540
+      ],
+      "reuse": "practice_cut",
+      "source": "https://www.pexels.com/video/5082032/",
+      "permission": "cottonbro studio · Pexels License；'Childhood' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au；摘取、混音",
+      "status": "technical_qa_passed",
+      "owner_score": null,
+      "description": "同一条 18 秒工作版，加入 Childhood 钢琴弦乐候选，音量降低 18 dB。用于比较有声与无声的感受，音乐听感与个人适配待评分。",
+      "strategy": "vlog_portrait",
+      "selections": [
+        {
+          "in": 4,
+          "out": 9,
+          "reason": "先交代人在什么环境里工作。"
+        },
+        {
+          "in": 16,
+          "out": 20,
+          "reason": "保留敲键盘的持续感。"
+        },
+        {
+          "in": 27,
+          "out": 32,
+          "reason": "在靠回椅背的变化后停留。"
+        },
+        {
+          "in": 51,
+          "out": 55,
+          "reason": "靠坐着继续使用膝上电脑，结束在新的工作姿态。"
+        }
+      ],
+      "evidence": "references/work-selections.json",
+      "music_source": "https://www.scottbuckley.com.au/library/childhood/",
+      "music_license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

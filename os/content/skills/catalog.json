@@ -1,0 +1,338 @@
+{
+  "nia-content-production": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-content-production/SKILL.md"
+  },
+  "nia-xhs-topic-gate": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-xhs-topic-gate/SKILL.md"
+  },
+  "nia-xhs-interactive-html": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-xhs-interactive-html/SKILL.md"
+  },
+  "nia-xhs-html": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-xhs-html/SKILL.md"
+  },
+  "nia-xhs-cover": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-xhs-cover/SKILL.md"
+  },
+  "nia-xhs-brand-collab": {
+    "channel": "小红书",
+    "kind": "bundled",
+    "path": "xiaohongshu/nia-xhs-brand-collab/SKILL.md"
+  },
+  "content-os-video-edit": {
+    "channel": "视频",
+    "kind": "bundled",
+    "path": "video/content-os-video-edit/SKILL.md"
+  },
+  "nia-video-editing-os": {
+    "channel": "视频",
+    "kind": "bundled",
+    "path": "video/nia-video-editing-os/SKILL.md"
+  },
+  "spiral-text-intro": {
+    "channel": "视频",
+    "kind": "bundled",
+    "path": "video/spiral-text-intro/SKILL.md"
+  },
+  "the-z-prompt-solo-workflow": {
+    "channel": "播客",
+    "kind": "bundled",
+    "path": "podcast/the-z-prompt-solo-workflow/SKILL.md"
+  },
+  "research-podcast-tts": {
+    "channel": "播客",
+    "kind": "bundled",
+    "path": "podcast/research-podcast-tts/SKILL.md"
+  },
+  "wechat-publisher": {
+    "channel": "公众号",
+    "kind": "adapter",
+    "path": "wechat/wechat-draft/SKILL.md",
+    "provider": "wechat-publisher"
+  },
+  "market-os-decision-research": {
+    "kind": "dependency",
+    "use": "研究与证据；本库有共享校验器，完整研究使用 Market OS Skill"
+  },
+  "yichen-jianying-edit": {
+    "kind": "dependency",
+    "use": "剪映草稿；按 jianying-headless.lock.json 安装配套版本"
+  },
+  "video-use": {
+    "kind": "dependency",
+    "use": "视频合成与动效；browser-use/video-use"
+  },
+  "manim-video": {
+    "kind": "dependency",
+    "use": "数学与技术动效；video-use 配套 Skill"
+  },
+  "remotion-best-practices": {
+    "kind": "dependency",
+    "use": "Remotion 动效"
+  },
+  "hallmark": {
+    "kind": "dependency",
+    "use": "HTML 可访问性与渲染审查"
+  },
+  "playwright": {
+    "kind": "dependency",
+    "use": "浏览器验收"
+  },
+  "imagegen": {
+    "kind": "dependency",
+    "use": "生成示意视觉"
+  },
+  "huashu-design": {
+    "kind": "dependency",
+    "use": "视觉设计"
+  },
+  "frontend-slides": {
+    "kind": "dependency",
+    "use": "HTML 演示"
+  },
+  "guizang-ppt-skill": {
+    "kind": "dependency",
+    "use": "图文与幻灯片"
+  },
+  "taste-skill": {
+    "kind": "dependency",
+    "use": "视觉审查"
+  },
+  "frontend-design": {
+    "kind": "dependency",
+    "use": "界面设计"
+  },
+  "answer-me-with-html": {
+    "kind": "dependency",
+    "use": "HTML 参考"
+  },
+  "humanizer-zh": {
+    "kind": "dependency",
+    "use": "中文审稿"
+  },
+  "shuorenhua": {
+    "kind": "dependency",
+    "use": "中文改写"
+  },
+  "humanizer": {
+    "kind": "dependency",
+    "use": "英文审稿"
+  },
+  "stop-slop": {
+    "kind": "dependency",
+    "use": "文字审查"
+  },
+  "chatcut": {
+    "kind": "dependency",
+    "use": "插件中的素材、时间线、转写、动效、配音和导出能力"
+  },
+  "video-tool": {
+    "kind": "dependency",
+    "use": "插件中的视频理解"
+  },
+  "account-positioning": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/account-positioning.skill.md"
+  },
+  "content-style": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/content-style.skill.md"
+  },
+  "data-review": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/data-review.skill.md"
+  },
+  "deai-polish": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/deai-polish.skill.md"
+  },
+  "hotspot-explanation": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/hotspot-explanation.skill.md"
+  },
+  "rejection-memory": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/rejection-memory.skill.md"
+  },
+  "tag-generation": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/tag-generation.skill.md"
+  },
+  "topic-scoring": {
+    "channel": "common",
+    "kind": "legacy",
+    "path": "common/topic-scoring.skill.md"
+  },
+  "guest-feedback-absorb": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/guest-feedback-absorb.skill.md"
+  },
+  "highlight-detection": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/highlight-detection.skill.md"
+  },
+  "host-material": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/host-material.skill.md"
+  },
+  "interview-outline": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/interview-outline.skill.md"
+  },
+  "podcast-auto-edit": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/podcast-auto-edit.skill.md"
+  },
+  "podcast-edl": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/podcast-edl.skill.md"
+  },
+  "podcast-episode-publish": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/podcast-episode-publish.skill.md"
+  },
+  "podcast-publish-copy": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/podcast-publish-copy.skill.md"
+  },
+  "podcast-workflow": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/podcast-workflow.skill.md"
+  },
+  "questionnaire-parser": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/questionnaire-parser.skill.md"
+  },
+  "video-auto-edit": {
+    "channel": "podcast",
+    "kind": "legacy",
+    "path": "podcast/video-auto-edit.skill.md"
+  },
+  "live-stream-clip": {
+    "channel": "video",
+    "kind": "legacy",
+    "path": "video/live-stream-clip.skill.md"
+  },
+  "podcast-highlight-extract": {
+    "channel": "video",
+    "kind": "legacy",
+    "path": "video/podcast-highlight-extract.skill.md"
+  },
+  "short-video-script": {
+    "channel": "video",
+    "kind": "legacy",
+    "path": "video/short-video-script.skill.md"
+  },
+  "article-format-fix": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/article-format-fix.skill.md"
+  },
+  "article-structure": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/article-structure.skill.md"
+  },
+  "cover-prompt": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/cover-prompt.skill.md"
+  },
+  "evidence-material": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/evidence-material.skill.md"
+  },
+  "hotspot-filter": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/hotspot-filter.skill.md"
+  },
+  "humanistic-tech-expression": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/humanistic-tech-expression.skill.md"
+  },
+  "wechat-formatter": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/wechat-formatter.skill.md"
+  },
+  "wechat-image-strategy": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/wechat-image-strategy.skill.md"
+  },
+  "wechat-title": {
+    "channel": "wechat",
+    "kind": "legacy",
+    "path": "wechat/wechat-title.skill.md"
+  },
+  "cover-copy": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/cover-copy.skill.md"
+  },
+  "editing-params": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/editing-params.skill.md"
+  },
+  "narration-script": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/narration-script.skill.md"
+  },
+  "ppt-outline": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/ppt-outline.skill.md"
+  },
+  "topic-recommendation": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/topic-recommendation.skill.md"
+  },
+  "viral-title-copy": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/viral-title-copy.skill.md"
+  },
+  "xiaohongshu-subtitle-generation": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/xiaohongshu-subtitle-generation.skill.md"
+  },
+  "xiaohongshu-video-edit": {
+    "channel": "xiaohongshu",
+    "kind": "legacy",
+    "path": "xiaohongshu/xiaohongshu-video-edit.skill.md"
+  }
+}

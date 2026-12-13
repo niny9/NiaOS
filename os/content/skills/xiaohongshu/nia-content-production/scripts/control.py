@@ -447,7 +447,14 @@ class DependencyInventory:
     """Track external dependencies without executing them."""
 
     def __init__(self):
+        self.registry_root = Path(__file__).resolve().parents[3]
+        catalog_path = self.registry_root / "catalog.json"
+        self.catalog = (
+            json.loads(catalog_path.read_text(encoding="utf-8"))
+            if catalog_path.is_file() else {}
+        )
         self.skills_dirs = [
+            self.registry_root,
             Path.home() / ".codex" / "skills",
             Path.home() / ".codex" / "skills" / "external",
             Path.home() / "NiaOS" / "os" / "content" / "skills",
@@ -457,6 +464,11 @@ class DependencyInventory:
 
     def discover_skill(self, skill_name: str) -> Optional[Dict[str, str]]:
         """Discover installed skill in nested categories."""
+        entry = self.catalog.get(skill_name, {})
+        if entry.get("kind") == "bundled":
+            skill_path = self.registry_root / entry["path"]
+            if skill_path.is_file():
+                return self._skill_info(skill_name, skill_path.parent)
         for base in self.skills_dirs:
             direct = base / skill_name
             if direct.exists() and (direct / "SKILL.md").exists():
@@ -518,22 +530,19 @@ class DependencyInventory:
 
     def report(self) -> List[Dict[str, str]]:
         """Generate dependency inventory."""
-        skills = [
-            "nia-xhs-topic-gate", "nia-xhs-interactive-html", "nia-xhs-cover", "market-os-decision-research",
-            "content-os-video-edit", "huashu-design",
-            "frontend-slides", "guizang-ppt-skill",
-            "taste-skill", "humanizer-zh", "shuorenhua", "humanizer", "stop-slop", "answer-me-with-html", "frontend-design",
-        ]
-
         inventory = []
-        for skill in skills:
+        for skill, entry in self.catalog.items():
             info = self.discover_skill(skill)
-            path = Path(info["path"]) if info["path"] != "N/A" else None
+            entry_path = self.registry_root / entry["path"] if "path" in entry else None
+            if entry["kind"] == "legacy" and entry_path.is_file():
+                info = {"path": str(entry_path), "discovered": "yes"}
+            path = Path(info["path"]) if info["discovered"] == "yes" else None
             git_info = self.get_git_info(path) if path else {"git_sha": "N/A", "git_remote": "N/A"}
-
             inventory.append({
                 "skill": skill,
                 "discovered": info["discovered"],
+                "kind": entry["kind"],
+                "entry": entry.get("path"),
                 "path": info["path"],
                 "git_sha": git_info["git_sha"],
                 "git_remote": git_info["git_remote"],
@@ -620,8 +629,10 @@ def cmd_route(args):
         required_skills.append("nia-xhs-interactive-html" if medium == "image" else "content-os-video-edit")
     elif args.input_kind == "html":
         required_skills.append("nia-xhs-interactive-html")
-    elif args.input_kind in ["raw_video", "reference_video"]:
-        required_skills.append("content-os-video-edit")
+    elif args.input_kind in ("raw_video", "reference_video", "mixed", "final_video"):
+        required_skills.append("nia-video-editing-os")
+        if args.input_kind != "final_video":
+            required_skills.append("content-os-video-edit")
 
     # Check dependencies
     supporting = []
@@ -693,9 +704,11 @@ def market_provider_path():
     if info['discovered']=='yes':
         path=Path(info['path'])/'scripts/content_handoff.py'
         if path.is_file():return path
-    for parent in Path(__file__).resolve().parents:
-        path=parent/'os/market/content-research/content_handoff.py'
-        if path.is_file():return path
+    content_root = Path(__file__).resolve().parents[4]
+    for parent in content_root.parents:
+        sibling = parent / "os/market/content-research/content_handoff.py"
+        if sibling.is_file():
+            return sibling
     raise FileNotFoundError('Market research handoff provider is not installed')
 
 def check_research_file(path):

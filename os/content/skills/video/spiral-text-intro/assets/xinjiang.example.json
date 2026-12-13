@@ -1,0 +1,19 @@
+{
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "lines": [
+    {"text": "你好", "font_size": 166, "color": "#FF82B2", "color_end": "#FFCF72", "initial_rotation_deg": 360},
+    {"text": "欢迎大家", "font_size": 86, "color": "#FFFFFF", "color_end": "#9DECCB", "initial_rotation_deg": -360},
+    {"text": "来到新疆", "font_size": 132, "color": "#FFCE69", "color_end": "#9CCCFF", "initial_rotation_deg": 360}
+  ],
+  "line_gap": 38,
+  "background": "#15171F",
+  "duration_s": 1.3,
+  "grid": false,
+  "stagger_s": 0.2,
+  "fade_s": 0.08,
+  "hold_s": 2.3,
+  "color_start_s": 0.9,
+  "color_duration_s": 1.5
+}

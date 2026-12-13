@@ -1,0 +1,18 @@
+{
+  "schema": "content-os-video-install/v1",
+  "integrated_at": "2026-09-27",
+  "source_post": "https://x.com/bbkirstry/status/2104030018544566539",
+  "original_skill_url": "https://github.com/mcncarl/yichen-skills/tree/main/yichen-jianying-edit",
+  "original_skill_commit_inspected": "8a380d99270bef9f6e4d82cda0a33370d0dc5345",
+  "installed_repository": "https://github.com/mcncarl/jianying-headless",
+  "installed_commit": "42b3d75b15bd9f3a9bb4c11b2f5205f7b4312252",
+  "installed_skill_path": "skills/yichen-jianying-edit",
+  "selection_reason": "The original collection's skill pins mismatch nine components in the current core. Use the author's matching bundled skill and core from the same commit without changing any pins.",
+  "core_version": "0.2.0-preview",
+  "primary_app_version": "11.5.0",
+  "compatible_app_versions": ["11.4.2"],
+  "license": "Personal Learning and Non-Commercial Use License",
+  "commercial_use_requires_written_authorization": true,
+  "sop_basis": "Upstream skill and references, adapted for Content OS; source video not transcribed.",
+  "asr": "Optional separate executor; no service or credentials provisioned by this integration."
+}

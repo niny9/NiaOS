@@ -1,0 +1,7 @@
+interface:
+  display_name: "NIA 小红书互动 HTML"
+  short_description: "NIA Content OS 的 HTML 制作环节，自动承接内容并完成排版、交互与验收"
+  brand_color: "#D889A2"
+  default_prompt: "用 $nia-xhs-interactive-html 承接当前 Content OS 内容任务，沿用已确定的选题、文案和证据，生成并验收可预览的 HTML。"
+policy:
+  allow_implicit_invocation: true

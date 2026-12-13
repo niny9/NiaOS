@@ -1,0 +1,11 @@
+{
+  "default_profile": "nia-native",
+  "profiles": {
+    "nia-native": {
+      "display_name": "nia原生",
+      "provider": "minimax",
+      "voice_id_env": "MINIMAX_VOICE_ID",
+      "usage": "The Z Prompt 当期片头与片尾默认主播音色"
+    }
+  }
+}

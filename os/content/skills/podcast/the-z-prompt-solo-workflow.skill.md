@@ -1,0 +1,1 @@
+the-z-prompt-solo-workflow/SKILL.md

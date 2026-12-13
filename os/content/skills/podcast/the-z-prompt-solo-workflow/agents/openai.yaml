@@ -1,0 +1,4 @@
+interface:
+  display_name: "The Z Prompt Solo Workflow"
+  short_description: "自动完成单口播客剪辑、高光、Show Notes 与发布归档"
+  default_prompt: "Use $the-z-prompt-solo-workflow to complete this The Z Prompt Solo episode from audio editing through publishing and archiving."

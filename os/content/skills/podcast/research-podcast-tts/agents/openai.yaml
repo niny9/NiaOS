@@ -1,0 +1,4 @@
+interface:
+  display_name: "深度研究口播与AI配音"
+  short_description: "将深度研究改写成自然、连贯、可直接配音的单人口播稿"
+  default_prompt: "使用 $research-podcast-tts 把这份研究改写成自然连贯、可直接交给AI配音的单人口播稿。"

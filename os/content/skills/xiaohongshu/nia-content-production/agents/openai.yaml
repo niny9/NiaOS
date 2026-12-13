@@ -1,0 +1,6 @@
+interface:
+  display_name: "NIA Content OS"
+  short_description: "接续 NIA 的选题、研究、写作、封面、网页、视频、播客和发布素材制作"
+  default_prompt: "用 $nia-content-production 从当前材料接续制作，并按账号、媒介与阶段调用相应 Skill。"
+policy:
+  allow_implicit_invocation: true

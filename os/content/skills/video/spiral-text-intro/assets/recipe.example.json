@@ -1,0 +1,19 @@
+{
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "lines": [
+    {"text": "让文字", "color": "#F4F5F7"},
+    {"text": "旋转入场", "color": "#D8FF76"}
+  ],
+  "font_size": 106,
+  "line_gap": 36,
+  "background": "#11151D",
+  "duration_s": 1.1,
+  "initial_rotation_deg": 720,
+  "grid": true,
+  "scatter_ratio": 0.22,
+  "stagger_s": 0.15,
+  "fade_s": 0.08,
+  "hold_s": 1.0
+}

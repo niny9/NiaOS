@@ -1,0 +1,4 @@
+interface:
+  display_name: "螺旋文字开场"
+  short_description: "用分组旋转、动态变色、多行错峰和可选九宫格制作可重复生成的个性文字开场"
+  default_prompt: "使用 $spiral-text-intro，把我提供的文字制作成旋转变色开场，生成预览并保留可修改配方。"

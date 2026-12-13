@@ -1,0 +1,184 @@
+{
+  "crisp": {
+    "schema": "nia-library-selection/v1",
+    "line": "vlog",
+    "channel": "xiaohongshu",
+    "size": [
+      960,
+      540
+    ],
+    "fps": 25,
+    "vlog_style": "vlog_process",
+    "shots": [
+      {
+        "id": "source-5082032",
+        "in": 54,
+        "out": 55.2,
+        "reason": "先展示靠回椅背、电脑放在膝上的状态。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 4,
+        "out": 6.4,
+        "reason": "回到侧面工作，完成预告到过程的切换。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 16,
+        "out": 19,
+        "reason": "第二段专注，跳过重复时间。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 27,
+        "out": 32,
+        "reason": "姿态改变后留一口气。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 50,
+        "out": 55.4,
+        "reason": "回到靠坐与膝上电脑，结尾回扣预告。",
+        "natural_audio": false
+      }
+    ],
+    "references": [
+      "ref-mindy",
+      "ref-xiaoyu"
+    ]
+  },
+  "balanced": {
+    "schema": "nia-library-selection/v1",
+    "line": "vlog",
+    "channel": "xiaohongshu",
+    "size": [
+      960,
+      540
+    ],
+    "fps": 25,
+    "vlog_style": "vlog_portrait",
+    "shots": [
+      {
+        "id": "source-5082032",
+        "in": 4,
+        "out": 9,
+        "reason": "先交代人在什么环境里工作。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 16,
+        "out": 20,
+        "reason": "保留敲键盘的持续感。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 27,
+        "out": 32,
+        "reason": "在靠回椅背的变化后停留。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 51,
+        "out": 55,
+        "reason": "靠坐着继续使用膝上电脑，结束在新的工作姿态。",
+        "natural_audio": false
+      }
+    ],
+    "references": [
+      "ref-mindy",
+      "ref-xiaoyu"
+    ]
+  },
+  "observe": {
+    "schema": "nia-library-selection/v1",
+    "line": "vlog",
+    "channel": "xiaohongshu",
+    "size": [
+      960,
+      540
+    ],
+    "fps": 25,
+    "vlog_style": "vlog_observe",
+    "shots": [
+      {
+        "id": "source-5082032",
+        "in": 23,
+        "out": 36,
+        "reason": "保持同一机位，让前倾到靠回椅背的姿态变化完整发生。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 51,
+        "out": 56,
+        "reason": "时间跳过后仍回到同一个人，保留靠坐继续工作的状态。",
+        "natural_audio": false
+      }
+    ],
+    "references": [
+      "ref-mindy",
+      "ref-xiaoyu"
+    ]
+  },
+  "balanced-music": {
+    "schema": "nia-library-selection/v1",
+    "line": "vlog",
+    "channel": "xiaohongshu",
+    "size": [
+      960,
+      540
+    ],
+    "fps": 25,
+    "vlog_style": "vlog_portrait",
+    "shots": [
+      {
+        "id": "source-5082032",
+        "in": 4,
+        "out": 9,
+        "reason": "先交代人在什么环境里工作。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 16,
+        "out": 20,
+        "reason": "保留敲键盘的持续感。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 27,
+        "out": 32,
+        "reason": "在靠回椅背的变化后停留。",
+        "natural_audio": false
+      },
+      {
+        "id": "source-5082032",
+        "in": 51,
+        "out": 55,
+        "reason": "靠坐着继续使用膝上电脑，结束在新的工作姿态。",
+        "natural_audio": false
+      }
+    ],
+    "references": [
+      "ref-mindy",
+      "ref-xiaoyu"
+    ],
+    "sound": [
+      {
+        "id": "music-childhood",
+        "in": 25,
+        "at": 0,
+        "duration": 18,
+        "gain_db": -18
+      }
+    ]
+  }
+}
