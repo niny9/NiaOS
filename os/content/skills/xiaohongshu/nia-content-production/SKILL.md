@@ -87,3 +87,8 @@ metadata:
 
 内容判断、脚本、设计方案和返修显式调用 `claude-fable-5-2`。按当前任务选取获准的上下文，使用 `os/content/scripts/run_fable.py` 并保留回执。检索、截图、渲染、转写、格式检查与 Git 同步由对应工具执行。模型异常或回执型号不符时保留未完成状态。
 跨账号任务从 [Content OS](../../content-os/SKILL.md) 进入。
+
+
+## 从读者任务确定打法
+
+小红书新选题及重写先读 [读者任务与内容打法](references/reader-task-strategy.md)。先说明谁此刻卡在哪里、读者能带走什么，再定栏目、主打法和首帧的可核对证据。HTML只承担有用的对照、步骤或可保存清单。[同稿改图卡案例](examples/reader-task-card/editorial.md)展示一次完整交接。

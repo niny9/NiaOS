@@ -42,6 +42,13 @@ def validate(data):
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password:raise ValueError('invalid source URL')
         if p.get('layout') in analysis.LAYOUTS:analysis.validate_page(p)
         elif p.get('layout'):layouts.validate_layout(p)
+        if 'proof_pair' in p:
+            pair = p['proof_pair']
+            if p.get('layout') != 'comparison-matrix' or not isinstance(pair, list) or len(pair) != 2:
+                raise ValueError('proof_pair requires two images on a comparison matrix')
+            for proof in pair:
+                if not isinstance(proof, dict) or any(not isinstance(proof.get(key), str) or not proof[key].strip() for key in ('image', 'label', 'alt')):
+                    raise ValueError('proof_pair requires image, label and alt text')
         if p.get('source_url'):
             u=urlsplit(p['source_url'])
             if u.scheme not in ('http','https') or not u.hostname or u.username or u.password or any(c.isspace() for c in p['source_url']):raise ValueError('source requires credential-free HTTP(S) URL')
@@ -147,6 +154,8 @@ def main():
     if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
     profiles = [visual_profile(p, data.get('visual_profile', 'nia-editorial')) for p in data['pages']]
     skin_style = ''
+    if any(p.get('proof_pair') and profile != 'soft-editorial' for p, profile in zip(data['pages'], profiles)):
+        raise ValueError('proof_pair requires editorial rendering')
     if 'soft-editorial' in profiles:
         from editorial_visuals import STYLE as skin_style
     if 'editorial-compat' in profiles:
@@ -156,7 +165,7 @@ def main():
                   for i,(p,profile) in enumerate(zip(data['pages'],profiles)))
     document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE+analysis.STYLE+skin_style).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
     out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
-    manifest={'series':data['series'],'phase':data['phase'],'visual_profile':data.get('visual_profile','nia-editorial'),'rendered_profiles':profiles,'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
+    manifest={'series':data['series'],'phase':data['phase'],'visual_profile':data.get('visual_profile','nia-editorial'),'rendered_profiles':profiles,'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or p.get('proof_pair') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
 
 if __name__=='__main__':main()

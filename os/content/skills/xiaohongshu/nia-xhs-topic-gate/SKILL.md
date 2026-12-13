@@ -8,15 +8,6 @@ metadata:
 
 # NIA 小红书 AI 选题与内容校验
 
-## 内部系统与对外内容边界
-
-用户明确规则（2026-10-09）：NiaOS 是用户自用的内部系统，与小红书对外发布是两件事。不得把它当作公开产品、账号名称、案例或设计建议编入内容。
-
-- 所有对外 HTML、标题、封面、目录、正文、口播、图片说明、元数据和下载素材都不得出现 NiaOS、NIA Content OS 等内部系统名称。
-- 可以在后台使用内部工作流组织制作，但不得写“如果做 NiaOS”“放进 NIA Content OS”等引流、案例或架构段落。Nia 的公开账号定位不等于授权公开自用系统。
-- 需要实例时使用公开产品证据或通用任务示例，并如实区分官方资料、已实测案例和拟议工作流。
-- 输出前扫描所有可发布文件及隐藏页面、目录标签；内部制作说明与对外发布产物分开。
-
 ## 账号基准
 
 **Nia | AI Product Builder**：测试前沿 AI，把它做成真实产品、Workflow 和业务结果。
@@ -35,11 +26,6 @@ AI Product 是专业主轴；Build / Case 是表达方式；Eval 是专业壁垒
 每题选一个主支柱，可附一个次支柱。比例按季度或年度观察，不强行凑齐每月四类。“邪修”指有证据的巧用方法，不使用误导、违规或伪造效果的噱头。
 
 ## 触发与工作范围
-
-“设定交互 Skill / 调配色 / 找 HTML 基础模板 / 验版”属于制作设置，不是选题规划：不打选题分，不把模板制作过程编成发布主题。该模式交给 `nia-xhs-interactive-html` 更新实际 Skill 与组件。
-
-正式文章的题目必须能追溯到用户确认的选题或材料。助手为排版临时编写的教学例句、内部样稿以及用户已经否定的文章，都不能作为“既有选题”继续扩写。若用户只确认了视觉参考，先复用该视觉设置；缺失的内容方向单独确认。
-
 
 - “用 NIA 选题 Gate 判断这个题：……”／“这个选题适不适合我的小红书账号？”：完整评估并纠偏。
 - “按 NIA Content OS 判断／生成”／“用小红书 Skill 校正一下”：依据当前请求选择评估或内容校验。
@@ -136,9 +122,8 @@ AI Product 是专业主轴；Build / Case 是表达方式；Eval 是专业壁垒
 `nia-xhs-html` 是用户的历史简称；本机已存在的正式入口为 `nia-xhs-interactive-html`。
 
 - 本 Skill 管选题、用户切口、内容契约、证据与表达校验。
-- 在整体内容流程进入 HTML 制作环节，或用户直接要求生成／修改 HTML 时，自动读取实际可用的 `nia-xhs-interactive-html/SKILL.md`（若环境只有 `nia-xhs-html` 则读取该入口），由其处理品牌、中性底色与内容配色、交互、排版和浏览器检查；口播按当前任务需要逐页对应。用户无需再次点名 Skill 或确认调用。
-- 交接：已有 Gate 结论、主支柱、人群与问题、内容契约、实验状态、证据表、文案／内容骨架、本次交付范围。直接复用当前会话和项目材料，不要求用户重填。HTML Skill 收到已有结论后直接制作，不循环回调 Gate 或重新选题。
-- HTML 交回：可预览文件、素材路径、页面顺序与标识、来源和验收结果、仍缺少的证据。后续文案、口播、录屏或视频制作按原任务范围继续，单纯要 HTML 时不强行追加整条链路。
+- 需要 HTML 时读取实际可用的 `nia-xhs-interactive-html/SKILL.md`（若环境只有 `nia-xhs-html` 则读取该入口），由其处理品牌、浅粉视觉、交互、排版、浏览器检查与页面对应口播。
+- 交接：Gate 结论、主支柱、人群与问题、内容契约、实验状态、证据表、内容骨架、本次交付范围。
 - 沿用 HTML Skill 的既有视觉标准与所需依赖；局部文案任务不启动整套页面制作。已有用户素材先轻量校验，除非请求选题规划，不另造选题池或强制完整评分问答。
 - HTML 完成后回到统一校验，检查标题、封面、前三秒、证据和结论是否兑现同一承诺。未安装 HTML Skill 时仍完成选题／文案与交接说明，如实报告缺失，不声称跑过视觉或浏览器验收。
 
@@ -206,19 +191,7 @@ Content OS 文本执行器的最小输入如下；可另附受众、现有证据
 
 `assessment` 包含逐项分数与理由、六层 Gate、热点调整、用户题、内容契约、证据、标题建议、内容骨架、五项校验、三重资产及产能。`artifacts` 只填本次真实产出的路径或内容；`next` 按实际选 `build_case`、`revise_topic`、`collect_evidence`、`handoff_html`、`review_content` 或 `archive_topic`。文本执行器没有文件／浏览器工具时只能提供计划，不能宣称采集了截图、运行了实验或完成了 HTML 验收。
 
-## 内容上下文隔离与证据状态（2026-11-08）
 
-- 账号定位不是调用全部个人项目背景的许可。默认案例仅使用本次用户材料、公开产品资料或明确标注的通用任务。跨业务、雇主、客户或私人项目必须有本次明确指示，不得因为“记得用户做过”而自行写入。
-- 交接 HTML 前给出简短内容契约：受众、任务、兑现承诺、证据编号、实验状态、复现产物。保持现有品牌系统，不另造简化版 HTML 工作流。
-- 对证据使用独立状态：官方资料已核验／示意／实验协议／人工构造样例／校验器已验证／模型已实测。每个数字附适用对象与样本口径；校验项数量不能充当独立任务样本量。
-- “发布方法教程”与“发布模型排名”分开验收。没有模型调用记录、版本、输入、运行配置、失败样本和成本记录，不得使用第一人称实测收益或候选模型胜负结论。
-- 对外产物扫描覆盖可见与隐藏 HTML、目录、元数据、图片说明、下载模板与嵌入文件；内部制作记录和 Skill 补丁单独交付。补丁里的禁止示例不能泄漏为发布素材。
-- 若旧文件无法取得，只做基于已知材料的审查；不得把“前次说完成”当作已存在的截图、测试或 GitHub 提交证据。
+## 读者任务与内容打法
 
-## Plain language and baseline-first production (2026-11-10)
-
-- Name the speaker's perspective, the concrete topic, and the reader's next action in one sentence before drafting. Keep the user's selected comparison or domain across turns.
-- Write the result before its label: “把表格放大，先看到能做出的结果” is more useful than “强化信息层级与结果导向表达”. Explain an essential technical term at first use; delete it if the action stays clear without it.
-- A screen needs an observable example. Do not fill it with promises, workflow descriptions, repeated conclusions, or praise of the design.
-- Preserve supported facts and the user's natural voice when removing AI phrasing. Never add a personal test, audience reaction, result, or preference as if the user had supplied it.
-- HTML production follows the canonical skill's baseline-first order. Styling cannot repair an unclear subject or a weak composition. Repository stars are a discovery filter, not evidence of a skill's output quality.
+用现有六层 Gate 校验读者角色、触发时刻、任务阻塞与可带走的成果。按 [小红书打法](../nia-content-production/references/reader-task-strategy.md)决定场景教程、审美测评、真实经历或长尾搜索入口。用同题真实成果或过程证据决定首帧承诺，保留账号支柱和原有评分。

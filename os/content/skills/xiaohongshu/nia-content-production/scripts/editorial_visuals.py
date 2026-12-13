@@ -499,6 +499,8 @@ def render_page(p, index, series, phase, input_dir):
     
     if layout == "comparison-matrix":
         content_html = _render_comparison_matrix(p)
+        if p.get("proof_pair"):
+            content_html = _render_proof_pair(p["proof_pair"], input_dir) + content_html
     elif layout == "evidence-graph":
         content_html = _render_evidence_graph_soft(p, input_dir)
     elif layout == "research-swimlane":
@@ -550,6 +552,22 @@ def render_page(p, index, series, phase, input_dir):
         </article>
     </section>
     """
+
+def _render_proof_pair(pair, input_dir):
+    """Embed two real, comparable output images with their captions."""
+    figures = []
+    root = Path(input_dir).resolve()
+    for item in pair:
+        path = (root / item['image']).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError('proof_pair image must stay in the input folder')
+        uri = base._image_to_datauri(path, root)
+        figures.append(
+            f'<figure><img src="{uri}" alt="{base._escape(item["alt"])}">'
+            f'<figcaption>{base._escape(item["label"])}</figcaption></figure>'
+        )
+    return '<div class="proof-pair">' + ''.join(figures) + '</div>'
+
 
 def _render_comparison_matrix(p):
     rows = p.get("rows", [])
@@ -852,4 +870,11 @@ STYLE += """
 .publication-page.soft-editorial[data-series="surf"] .ip-integration {margin:2px 0 6px}
 .publication-page.soft-editorial[data-series="surf"] .ip-cat {height:80px}
 .publication-page.soft-editorial[data-series="build"] .lane-row {border-bottom-color:#E7CCD9}
+"""
+
+STYLE += """
+.publication-page.soft-editorial .proof-pair {display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:5px 0 30px}
+.publication-page.soft-editorial .proof-pair figure {margin:0;min-width:0}
+.publication-page.soft-editorial .proof-pair img {width:100%;height:550px;object-fit:contain;background:#f5eff3;border:1px solid #e7dce3}
+.publication-page.soft-editorial .proof-pair figcaption {font-size:24px;color:#64535f;margin-top:12px;line-height:1.4}
 """

@@ -1,0 +1,9 @@
+{
+  "model_requested": "claude-fable-5-2",
+  "model_reported": "claude-fable-5-2",
+  "timestamp": "2026-12-13T08:02:36.859235+00:00",
+  "prompt_sha256": "1b6924dd06dc7cb7dad0498e68d00c6e505469a9981b5890100a98e61270e05b",
+  "status": "success",
+  "elapsed_seconds": 102.60425800000667,
+  "cost_usd": 0.13239735
+}

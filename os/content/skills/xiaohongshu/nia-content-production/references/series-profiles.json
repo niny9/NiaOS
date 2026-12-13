@@ -397,7 +397,9 @@
     "required_before_new_html": [
       "topic_decision_and_reason",
       "audience_and_task",
+      "reader_trigger_blocker_takeaway_and_failure_condition",
       "primary_series_and_reason",
+      "primary_content_approach_and_first_frame_proof",
       "reader_promise",
       "evidence_state",
       "publication_medium",
@@ -411,7 +413,8 @@
     "missing_action": "补齐编辑方案，暂不生成新的发布HTML；字段完整不等于内容真实或发布通过",
     "policy": "references/editorial-policy.md",
     "effect_status": "编辑假设；无账号同类基线，不声称最佳效果",
-    "capacity": "每周最多1篇，每月1主Case；栏目不是追加配额"
+    "capacity": "每周最多1篇，每月1主Case；栏目不是追加配额",
+    "reader_task_strategy": "references/reader-task-strategy.md"
   },
   "channel_scope": {
     "account_id": "nia-ai",

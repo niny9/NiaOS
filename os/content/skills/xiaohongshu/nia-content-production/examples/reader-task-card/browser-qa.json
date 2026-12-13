@@ -1,0 +1,96 @@
+{
+  "browser": "Playwright Chromium",
+  "kind": "publication",
+  "technical_status": "PASS",
+  "editorial_approval": "UNVERIFIED",
+  "responsive": [
+    {
+      "width": 270,
+      "scrollWidth": 270,
+      "overflow": false,
+      "scale": 270
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "scale": 320
+    },
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "scale": 375
+    },
+    {
+      "width": 414,
+      "scrollWidth": 414,
+      "overflow": false,
+      "scale": 414
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "scale": 768
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "scale": 1080
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "scale": 1080
+    },
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "scale": 1080
+    }
+  ],
+  "pages": [
+    {
+      "width": 1080,
+      "height": 1440,
+      "overflow": [],
+      "images": [
+        {
+          "ok": true,
+          "alt": "旧版页面，三列内容用封闭网格呈现"
+        },
+        {
+          "ok": true,
+          "alt": "新版页面，三组内容用开放分栏呈现"
+        }
+      ],
+      "file": "page-01.png"
+    },
+    {
+      "width": 1080,
+      "height": 1440,
+      "overflow": [],
+      "images": [],
+      "file": "page-02.png"
+    },
+    {
+      "width": 1080,
+      "height": 1440,
+      "overflow": [],
+      "images": [],
+      "file": "page-03.png"
+    },
+    {
+      "width": 1080,
+      "height": 1440,
+      "overflow": [],
+      "images": [],
+      "file": "page-04.png"
+    }
+  ],
+  "errors": []
+}

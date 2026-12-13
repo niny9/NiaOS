@@ -1,0 +1,24 @@
+{
+  "same_content_spec": true,
+  "screenshots": {
+    "before": {
+      "sha256": "538ecab99fdd4cd657f6e1f0449c01e47302a1485faab05cce6d3478d07aca0c",
+      "links": 3,
+      "title_fact_and_note_retained": true,
+      "width": 1080,
+      "height": 1440
+    },
+    "after": {
+      "sha256": "c05d9dd8e2cf754d5690562fb0b6030c33769c404fd01403cd9ae05854189200",
+      "links": 3,
+      "title_fact_and_note_retained": true,
+      "width": 1080,
+      "height": 1440
+    }
+  },
+  "not_measured": [
+    "readability effect",
+    "publishing performance",
+    "production time"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "series": "explain",
+  "phase": "template",
+  "external_cover_pages": 0,
+  "visual_profile": "nia-editorial",
+  "story": {
+    "audience": "已有 AI 对照稿、要在手机上发表小红书图文的创作者",
+    "thesis": "先让读者扫到结论，再让每个判断能回查原文",
+    "promise": "看同一张图的前后变化，带走一条可复用提示词",
+    "evidence_basis": "同一输入渲染两个视觉方案，核对正文、限定和三个来源链接"
+  },
+  "pages": [
+    {
+      "layout": "comparison-matrix",
+      "title": "把 AI 图解改成小红书图卡",
+      "answer": "同一份稿对照两版。三步改排版，留下事实和来源。",
+      "columns": [
+        "改造前",
+        "改造后"
+      ],
+      "rows": [
+        {
+          "id": "C1",
+          "criterion": "本次比什么",
+          "cells": [
+            {
+              "text": "满格边线",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "细线分隔",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "两版使用同一份内容。"
+        },
+        {
+          "id": "C2",
+          "criterion": "内容核对",
+          "cells": [
+            {
+              "text": "三组职责都在",
+              "source_ids": []
+            },
+            {
+              "text": "三个来源链接都在",
+              "source_ids": []
+            }
+          ],
+          "implication": "下面三张演示改法，最后可复制提示词。"
+        }
+      ],
+      "note": "只比较样页的排版。两版均通过画布边界检查。",
+      "sources": [
+        {
+          "id": "P",
+          "label": "对照使用的原始内容",
+          "url": "https://github.com/niny9/NiaOS/blob/a8de524855f60613f8553959a3ac83e6c4e72b83/os/content/skills/xiaohongshu/nia-content-production/examples/toolchain-depth/publication.json"
+        }
+      ],
+      "evidence_label": "同稿版式案例，发布效果待观察",
+      "page_contract": {
+        "question": "把 AI 图解改成小红书图卡",
+        "takeaway": "同一份稿对照两版。三步改排版，留下事实和来源。",
+        "new_information": "只比较样页的排版。两版均通过画布边界检查。"
+      },
+      "proof_pair": [
+        {
+          "image": "before.png",
+          "label": "改造前 · 表格网线与通栏标题",
+          "alt": "旧版页面，三列内容用封闭网格呈现"
+        },
+        {
+          "image": "after.png",
+          "label": "改造后 · 留白、分隔线、字重层次",
+          "alt": "新版页面，三组内容用开放分栏呈现"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-matrix",
+      "title": "先改读者第一眼看到什么",
+      "answer": "先给结论，再让人比职责和待验证项。",
+      "columns": [
+        "需要读者找",
+        "替读者排好"
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "criterion": "第一眼",
+          "cells": [
+            {
+              "text": "粗横线和封闭网格占据视线",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "小标题先说组合后的可靠性仍需验收",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "把主判断放在表格前，适用于同一题多方案。"
+        },
+        {
+          "id": "R2",
+          "criterion": "第二眼",
+          "cells": [
+            {
+              "text": "每格都有完整边界",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "固定左右位置，用留白分出不同问题",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "两列含义固定，读者不必每行重新找列。"
+        },
+        {
+          "id": "R3",
+          "criterion": "回头查",
+          "cells": [
+            {
+              "text": "来源随正文和脚注呈现",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "仍保留原文链接与核验限制",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "两个版本都保留三个来源链接。"
+        }
+      ],
+      "note": "这是可见的排版差异。尚未测量真实读者扫读耗时。",
+      "sources": [
+        {
+          "id": "P",
+          "label": "对照使用的原始内容",
+          "url": "https://github.com/niny9/NiaOS/blob/a8de524855f60613f8553959a3ac83e6c4e72b83/os/content/skills/xiaohongshu/nia-content-production/examples/toolchain-depth/publication.json"
+        }
+      ],
+      "evidence_label": "同稿版式案例，发布效果待观察",
+      "page_contract": {
+        "question": "先改读者第一眼看到什么",
+        "takeaway": "先给结论，再让人比职责和待验证项。",
+        "new_information": "这是可见的排版差异。尚未测量真实读者扫读耗时。"
+      }
+    },
+    {
+      "layout": "comparison-matrix",
+      "title": "拿一条资料现场改",
+      "answer": "公开职责放左，自己的验收问题放右。",
+      "columns": [
+        "资料原意",
+        "图卡写法"
+      ],
+      "rows": [
+        {
+          "id": "E1",
+          "criterion": "可查的事实",
+          "cells": [
+            {
+              "text": "项目将结构规划、风格判断和逐页方案列为职责",
+              "source_ids": [
+                "V"
+              ]
+            },
+            {
+              "text": "视觉工具：按页规划结构和风格，并提供自检",
+              "source_ids": [
+                "V"
+              ]
+            }
+          ],
+          "implication": "留下项目来源。删掉重复的工具介绍。"
+        },
+        {
+          "id": "E2",
+          "criterion": "我的问题",
+          "cells": [
+            {
+              "text": "职责说明无法回答我这张图交付后的阅读效果",
+              "source_ids": [
+                "P"
+              ]
+            },
+            {
+              "text": "验收：缩小到手机宽度，还能找到结论和原文吗？",
+              "source_ids": [
+                "P"
+              ]
+            }
+          ],
+          "implication": "右列写作验收条件，等真实试读才能判断效果。"
+        }
+      ],
+      "note": "公开文档描述职责。这里演示引用和编辑判断如何同页呈现。",
+      "sources": [
+        {
+          "id": "V",
+          "label": "视觉规划工具的公开说明",
+          "url": "https://github.com/ziguishian/xhs-visual-director-skill"
+        },
+        {
+          "id": "P",
+          "label": "对照使用的原始内容",
+          "url": "https://github.com/niny9/NiaOS/blob/a8de524855f60613f8553959a3ac83e6c4e72b83/os/content/skills/xiaohongshu/nia-content-production/examples/toolchain-depth/publication.json"
+        }
+      ],
+      "evidence_label": "同稿版式案例，发布效果待观察",
+      "page_contract": {
+        "question": "拿一条资料现场改",
+        "takeaway": "公开职责放左，自己的验收问题放右。",
+        "new_information": "公开文档描述职责。这里演示引用和编辑判断如何同页呈现。"
+      }
+    },
+    {
+      "layout": "action-sheet",
+      "page_contract": {
+        "question": "怎样改自己的图？",
+        "takeaway": "先锁定论点和引用，再压缩成手机上的一页。",
+        "new_information": "把这页改成 1080×1440 小红书图卡。\n先写一句有来源的结论，剩余内容按事实、比较和边界排序。\n留住关键数字和每条引用，删重复术语与装饰边框。\n给我原稿对照，逐项标出保留与删减；放到手机宽度检查。"
+      },
+      "title": "复制这段改图提示词",
+      "question": "检查通过后，这一页能帮读者做什么？",
+      "prompt": "把这页改成 1080×1440 小红书图卡。\n先写一句有来源的结论，剩余内容按事实、比较和边界排序。\n留住关键数字和每条引用，删重复术语与装饰边框。\n给我原稿对照，逐项标出保留与删减；放到手机宽度检查。",
+      "checks": [
+        "结论与原稿一致",
+        "来源能点开核对",
+        "手机宽度字未越边"
+      ],
+      "evidence_label": "可复制提示词",
+      "sources": [],
+      "answer": "先锁定论点和引用，再压缩成手机上的一页。",
+      "note": "这是改图与验收提示。真实理解速度和发布效果需另看记录。"
+    }
+  ],
+  "artifact_maturity": "scenario_draft",
+  "content_depth_status": "AWAITING_REVIEW"
+}

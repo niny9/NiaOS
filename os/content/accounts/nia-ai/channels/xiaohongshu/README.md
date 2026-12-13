@@ -64,3 +64,8 @@
 ## 当前 HTML 样板
 
 新正文和封面使用轻量编辑视觉。各栏目分别保留事件证据、机制解释与真实过程的阅读重点。可先看 [当前样稿输入](../../../../skills/xiaohongshu/nia-content-production/examples/toolchain-depth/publication-soft.json)，早期 HFE 和三栏样稿留作制作记录。
+
+
+## 读者任务与内容打法
+
+从读者的具体任务出发，先选栏目与主打法，再定首帧承诺、证据和 HTML 的用途。60/20/10/10 作为试排建议，后续用账号数据修订。[做法与复盘](../../../../skills/xiaohongshu/nia-content-production/references/reader-task-strategy.md) · [同稿图卡完整案例](../../../../skills/xiaohongshu/nia-content-production/examples/reader-task-card/editorial.md)
