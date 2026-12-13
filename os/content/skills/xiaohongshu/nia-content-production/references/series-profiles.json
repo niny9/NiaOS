@@ -2,7 +2,7 @@
   "series_profiles": {
     "surf": {
       "name": "AI冲浪速报",
-      "duration_range": "图文按论证需要2–5张，含封面；视频30–45s可选",
+      "duration_range": "单题图文2–5张，含封面；多条速报另走刊物流程；视频30–45s可选",
       "production_profile": {
         "narration": "图文默认无口播；视频可本人配音，不要求露脸",
         "visual_primary": [
@@ -92,6 +92,13 @@
         "publish-feedback"
       ],
       "html_profile_source": "series-html-profiles.json:profiles.surf",
+      "digest_profile": {
+        "entry_condition": "有5–7条可独立核查且回答同一读者问题的近期新闻",
+        "page_structure": "一张封面、一张可跳读目录、一则新闻一页；常用8张",
+        "canvas": "1080x1440",
+        "reference": "references/surf-digest.md",
+        "renderer": "scripts/render_surf_digest.py"
+      },
       "cover_profile": {
         "skill": "nia-xhs-cover",
         "canvas": {

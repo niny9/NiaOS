@@ -1,0 +1,20 @@
+# AI 冲浪速报刊物流程
+
+适用场景是一组近期公开更新能共同回答一个具体的读者问题。典型为 8 张，封面和目录之后放 6 条可独立阅读的报道。单题速报沿用原有研究与正文入口。
+
+1. 用 Market 原文交接核发布时间、产品范围、版本、数值单位、可用条件、信源角色和反证。每条有可追溯证据，挑够有编辑价值的事件才用周末版。日期无法定位时标窗口。发迟了重新核对。
+2. Fable 5.2 按完整笔记起稿。封面只承诺一个读者问题。目录按工作任务写短标题、理由、日期、发布方与目标图页。新闻页分为事实陈述、适用范围、署名判断。发布日和当前可用状态分别检查。
+3. 证据区优先官方画面、短幅发布截图或据原文绘制的统计、流程、条件对照。只为报道所需保留图面，署名并链回原文。自制图注明重绘。证据区的数字和正文适用范围使用同一口径。
+4. 复用已选 A 折耳猫和 B 趴猫资产。A 从封面提一个问题，B 在目录指页；每则正文 A 只出现在固定的粉色批注中。固定签名是「值班猫批注」。话语承担决策建议、反例或下一步，事实按正文来源回查。
+5. 用 270 × 360 验证钩子和跳读入口，用 1080 × 1440 验证完整事实、配图和批注。检查每张 PNG 与正文链接，组成按序发布包。以同账号同栏目图文的实际阅读、收藏、关注与可识别的任务评论回收 24 小时及 7 天表现。万赞是编辑目标，数据采集后才能确认达到多少。
+
+## 输入与运行
+
+输入 issue.json 顶层字段为 date（ISO 中国日期）、date_label、window、title、headline（两行）、deck、tags、cover_note、index_deck、index_note 和 stories。每则的 product、category、date、publisher、tone（rose、apricot、sage）、headline（两行）、deck、menu、menu_deck、fact、limit、note、footer 和 sources（label、url）用于排版。figure 要有 credit，可以用同级素材路径 image 加 alt，也可以用 value、unit 和 panels（含 name 和 detail）绘制原文证据。两者同页时会左右并排。来源须为公开 HTTPS 链接。
+
+从主生产 Skill 目录运行。
+
+    python3 scripts/render_surf_digest.py --input issue.json --output render
+    python3 ../nia-xhs-cover/scripts/export_cover.py --kind publication --directory render
+
+产物为独立 HTML、按序 PNG、缩略图和技术验收报告。作者选稿、真图使用范围和实际发布在渠道验收时执行。
