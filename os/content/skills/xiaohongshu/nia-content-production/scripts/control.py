@@ -467,6 +467,18 @@ class DependencyInventory:
 
     def discover_skill(self, skill_name: str) -> Optional[Dict[str, str]]:
         """Discover installed skill in nested categories."""
+        if skill_name == "chatcut" or skill_name.startswith("chatcut:"):
+            base = self.registry_root.parent
+            spec = importlib.util.spec_from_file_location("nia_registry", base / "scripts/skill_registry.py")
+            router = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(router)
+            registry = router.load_registry(base / "skill-registry.json")
+            key = "chatcut:chatcut-plugin-basics" if skill_name == "chatcut" else skill_name
+            if key in {s["id"] for s in registry["skills"]}:
+                doc = router.resolve_skill(registry, key, base)["resolved_path"]
+                if doc:
+                    return self._skill_info(skill_name, Path(doc).parent)
+            return {"name": skill_name, "path": "N/A", "discovered": "no"}
         entry = self.catalog.get(skill_name, {})
         if entry.get("kind") == "bundled":
             skill_path = self.registry_root / entry["path"]

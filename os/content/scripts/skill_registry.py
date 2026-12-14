@@ -214,7 +214,16 @@ def resolve_skill(registry, skill_id, content_root, skill_roots=None):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
         raise ValueError(f"Invalid provider name: {name}")
     codex = Path.home() / ".codex"
-    roots = skill_roots if skill_roots is not None else [codex / "skills", Path.home() / ".agents/skills"]
+    if skill_id.startswith("chatcut:"):
+        # Generic names such as export and voice belong to this plugin only.
+        caches = ([codex / "plugins/cache"] if skill_roots is None else skill_roots)
+        for base in caches:
+            paths = base.glob(f"chatcut-inc/chatcut/*/skills/{name}/SKILL.md")
+            for doc in sorted(paths, key=lambda p: tuple(map(int, re.findall(r"\d+", p.parents[2].name))), reverse=True):
+                if doc.is_file():
+                    return {**entry, "availability": "skill_document_found", "resolved_path": str(doc.resolve())}
+        return {**entry, "availability": "runtime_or_install_required", "resolved_path": None}
+    roots = skill_roots if skill_roots is not None else [codex / "skills", Path.home() / ".agents/skills", Path.home() / ".claude/skills"]
     for root in roots:
         candidates = [root / name / "SKILL.md", root / ".system" / name / "SKILL.md"]
         candidates.extend(sorted(root.glob(f"external/*/skills/{name}/SKILL.md")))
@@ -228,6 +237,28 @@ def resolve_skill(registry, skill_id, content_root, skill_roots=None):
             if candidate.is_file():
                 return {**entry, "availability": "skill_document_found", "resolved_path": str(candidate.resolve())}
     return {**entry, "availability": "runtime_or_install_required", "resolved_path": None}
+
+
+def provider_audit(registry, root):
+    """Local, non-executing inventory. Never infer sign-in or editor readiness."""
+    from hashlib import sha256
+    adapters = {
+        "market-os-decision-research": root.parent / "market/content-research/content_handoff.py",
+        "wechat-publisher": root / "skills/wechat/wechat-draft/SKILL.md",
+        "yichen-jianying-edit": root / "skills/video/content-os-video-edit/scripts/run.py",
+    }
+    rows = []
+    for entry in registry["skills"]:
+        if entry["mode"] != "provider":
+            continue
+        name = entry["id"]
+        doc = resolve_skill(registry, name, root)["resolved_path"]
+        adapter = adapters.get(name)
+        rows.append(dict(id=name, workflows=entry["workflows"], entry_found=bool(doc),
+                         sha256=sha256(Path(doc).read_bytes()).hexdigest() if doc else None,
+                         alternate_entry=adapter.name if adapter and adapter.is_file() else None,
+                         runtime_verified=False))
+    return rows
 
 
 def main():
@@ -246,6 +277,7 @@ def main():
         action="store_true",
         help="Validate registry and exit"
     )
+    parser.add_argument("--provider-audit", action="store_true", help="Inspect provider documents and fallback paths only")
     parser.add_argument("--resolve", help="Find the bundled or installed Skill document by ID")
     parser.add_argument(
         "--registry",
@@ -282,6 +314,10 @@ def main():
                     raise ValueError("Check Content OS production route")
                 result["production"] = json.loads(run.stdout)
             print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.provider_audit:
+            print(json.dumps(provider_audit(registry, registry_path.parent), indent=2, ensure_ascii=False))
             return 0
 
         if args.resolve:

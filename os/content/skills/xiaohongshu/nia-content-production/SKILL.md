@@ -99,3 +99,14 @@ metadata:
 
 自有 Skill 更新默认在 niny9/NiaOS 的 os/content 对应路径完成，按本目录树 AGENTS.md 测试并复核可公开内容，提交后用 scripts/sync_verified.py 核验远端 main。
 跨渠道输入由 `python3 scripts/skill_registry.py --material "材料名称或简述"` 分流。命令在 os/content 下运行，仅输出已有入口和后续步骤。
+
+### 公开来源与本机复核
+
+从仓库根目录运行 `python3 os/content/scripts/skill_registry.py --provider-audit`。同名入口、替代工具、实际授权和结果验收分别核对。ChatCut 的子命令只从对应插件解析。工程版本或授权不满足时，原版视频 Skill 可先生成本机试剪，保留字幕、解码回执与待审状态。
+
+以下命令从本 Skill 目录运行。每项只在本机处理，不传原材料。
+
+- 研究补充包用 `scripts/research_desk.py` 的 `bind` 绑定原文位置，用 `validate` 核对 Market 交接、来源分组、反证和逐页判断。保持未批准状态，结构检查通过不代表事实已获审核。
+- `python3 scripts/label_audit.py <公开数据压缩包>` 复算 UCI Bank Marketing 标签分布，仅返回聚合值。数据出处与授权见脚本。
+- `python3 scripts/replay_evidence.py` 复跑同样本成本示例和 Git 补丁交接实验。模拟成本不能作为实际损失，补丁实验不评估模型能力。
+- `scripts/copy_review.py` 的 `inspect_copy` 在原有语言和事实检查之外标记可疑措辞。参考 humanizer-zh 和 shuorenhua 保留原有事实与语气。不要据此推断作者、替换引文或自动放行。
