@@ -20,7 +20,6 @@ def validate(data):
     if not isinstance(pages,list) or not pages:raise ValueError('pages must be nonempty array')
     external=data.get('external_cover_pages',0)
     if type(external) is not int or external not in (0,1):raise ValueError('external_cover_pages must be 0 or 1')
-    if data['series']=='surf' and len(pages)+external>5:raise ValueError('surf supports at most 5 pages including cover')
     if any(p.get('layout') for p in pages if isinstance(p,dict)):
         story=data.get('story')
         if not isinstance(story,dict) or any(not isinstance(story.get(k),str) or not story[k].strip() for k in ('audience','thesis','promise','evidence_basis')):

@@ -45,7 +45,7 @@ AI 账号自动选题走 `scripts/external_topics.py`。只从近七天可追溯
 
 新的快报与拆 AI 研究调用 `market-os-decision-research`，先读 [Market 研究交接](references/market-research-handoff.md)，以同一份 research-bundle.json 把来源、论点、数值口径、反证和关系交给编辑；`research-check --input 文件` 调用 Market 的共享检查器。Build 优先本人过程证据，涉及外部能力判断时使用同一交接。检查器 PASS 只说明结构可读，不表示论点属实或内容可发布。
 
-返修信息密度与整体表述时读 [分析与编辑](references/analysis-editorial.md)，再选 `evidence-graph` / `comparison-matrix` / `research-swimlane`。单题快报最多5页含封面。多条独立新闻汇编时走 [速报刊物流程](references/surf-digest.md)，用封面、目录和逐条新闻页单独验收；其他栏目按承诺。新闻时效按事件及原文核对。猫型 A、B 均保留，按 [IP 使用](references/ip-usage.md) 指向实际节点、矩阵行或泳道；HTML 承载可编辑的论点、关系、来源和注释，生成猫图不作为实验证据。
+返修信息密度与整体表述时读 [分析与编辑](references/analysis-editorial.md)，再选 `evidence-graph` / `comparison-matrix` / `research-swimlane`。单题快报按证据决定篇幅。研究交接按 [阅读任务](references/page-logic.md) 核对事实、推论和读者决策。多条独立新闻汇编时走 [速报刊物流程](references/surf-digest.md)，用封面、目录和逐条新闻页单独验收；其他栏目按承诺。新闻时效按事件及原文核对。猫型 A、B 均保留，按 [IP 使用](references/ip-usage.md) 指向实际节点、矩阵行或泳道；HTML 承载可编辑的论点、关系、来源和注释，生成猫图不作为实验证据。
 
 ## 模块选择与先后
 

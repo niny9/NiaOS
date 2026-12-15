@@ -28,7 +28,7 @@
 
 可选 ip{variant:A/B,image:本地位图路径,role:guide/question/reviewer,says,target}。target 必须是当前图的节点、行或泳道 ID。两种已选猫图位于 assets/ip，文字与批注在 HTML 内；不把生成 IP 当作证据。无助于理解时省略。
 
-正式制作前完成 Market 的 research-bundle 交接与人工论证审查。顶层若提供 research_bundle 相对路径，渲染会校验其结构并核对栏目；结构失败不能继续。单独封面与正文导出时，正文输入设 external_cover_pages:1，检查器据此合计总页数；封面已在 pages 中则设0。快报总数不得超过5。技术验收不评判内容深度或发布效果。
+正式制作前完成 Market 的 research-bundle 交接与人工论证审查。顶层若提供 research_bundle 相对路径，渲染会校验其结构并核对栏目；结构失败不能继续。单独封面与正文导出时，正文输入设 external_cover_pages:1，检查器据此合计总页数；封面已在 pages 中则设0。快报按实际输出计数。技术验收不评判内容深度或发布效果。
 
 
 ## 当前发布视觉

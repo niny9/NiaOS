@@ -2,7 +2,7 @@
   "series_profiles": {
     "surf": {
       "name": "AI冲浪速报",
-      "duration_range": "单题图文2–5张，含封面；多条速报另走刊物流程；视频30–45s可选",
+      "duration_range": "单题按有效信息拆页，含封面；多条速报另走刊物流程；视频30–45s可选",
       "production_profile": {
         "narration": "图文默认无口播；视频可本人配音，不要求露脸",
         "visual_primary": [
@@ -11,7 +11,7 @@
           "动态字幕"
         ],
         "html_policy": "由发布媒介决定图文画面/视频插片；档案须显式请求",
-        "shooting_style": "5页以内；事件→证据关系→机制或替代解释→条件影响，按主题选择页职责",
+        "shooting_style": "事件→证据关系→机制或替代解释→条件影响，按主题选择页职责",
         "evidence_tier": "按论点选择官方新闻、论文、数据、独立实测与相关专家；标明来源和局限",
         "visual_style": "冷白灰黑快讯板式，冷粉新闻标记，短句与真实官方图"
       },
@@ -72,10 +72,10 @@
         "image_canvas": "1080x1440",
         "face": "不要求露脸",
         "alternative": "30–45秒配音新闻视频；只在动态操作本身是新闻时选择",
-        "html_role": "最多5个独立静态发布画面，含封面；优先证据关系图/可比矩阵，视频按需插片",
+        "html_role": "静态画面按证据与决策需要拆分；优先证据关系图/可比矩阵，视频按需插片",
         "primary_metric": "有效曝光口径一致时的笔记阅读数/曝光数；无曝光字段则null",
         "guardrail": "每千阅读新增关注和有具体任务的评论；不以点击掩盖无后续收益",
-        "image_count_max": 5
+        "image_count_max": null
       },
       "image_stage_sequence": [
         "intake",

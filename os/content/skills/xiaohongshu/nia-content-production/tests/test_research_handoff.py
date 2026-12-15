@@ -101,16 +101,44 @@ class ResearchHandoff(unittest.TestCase):
         page['edges'][0]['type'] = 'causes'
         with self.assertRaises(ValueError): layouts.validate_page(page)
 
-    def test_surf_total_excludes_six_page_template(self):
+    def test_surf_page_count_follows_content_without_skipping_last_page(self):
         data = json.loads((ROOT / 'examples/research-upgrade/surf.json').read_text())
-        data['pages'] *= 5
-        data['external_cover_pages'] = 1
-        with self.assertRaises(ValueError): render.validate(data)
-        data['external_cover_pages'] = 0
-        render.validate(data)
-        data['pages'] = data['pages'][:1]
-        data['pages'] *= 6
-        with self.assertRaises(ValueError): render.validate(data)
+        data['pages'] = [copy.deepcopy(data['pages'][0]) for _ in range(9)]
+        for i, page in enumerate(data['pages']):
+            page['title'] = f'独立阅读任务 {i}'
+        for cover in (0, 1):
+            data['external_cover_pages'] = cover
+            render.validate(data)
+        data['pages'][-1]['title'] = ''
+        with self.assertRaises(ValueError):
+            render.validate(data)
+        b = fixture()
+        b['pages'] = [dict(role=p['title'], claim_ids=['C1'], diagram_type='other')
+                      for p in data['pages'][:-1]]
+        self.assertEqual(market.validate_bundle(b)['status'], 'PASS')
+        b['pages'][-1]['claim_ids'] = ['missing']
+        self.assertEqual(market.validate_bundle(b)['status'], 'FAIL')
+
+    def test_news_needs_dated_evidence_and_distinct_reasoning(self):
+        import research_desk
+        b = fixture()
+        b['sources'][0]['published_at'] = '2026-12-02T15:00:00+08:00'
+        b['claims'].append(dict(id='C2', kind='inference', core=True,
+            text='先比较两条草案', source_ids=['S1'], reasoning='对象重名会误改',
+            counterevidence=dict(source_ids=['S1'], description='若已锁定对象则可省略'),
+            limitations='模拟任务'))
+        b['pages'] = [dict(claim_ids=[c['id']]) for c in b['claims']]
+        research_desk.validate_surf_argument(b)
+        for field, value in [('reasoning', '合成断言。'), ('text', '合成断言'),
+                             ('counterevidence', {}), ('core', False)]:
+            bad = copy.deepcopy(b)
+            bad['claims'][1][field] = value
+            with self.assertRaises(ValueError):
+                research_desk.validate_surf_argument(bad)
+        for stamp in (None, '2026-12-04T10:00:00+08:00'):
+            b['sources'][0]['published_at'] = stamp
+            with self.assertRaises(ValueError):
+                research_desk.validate_surf_argument(b)
 
 
 if __name__ == '__main__':

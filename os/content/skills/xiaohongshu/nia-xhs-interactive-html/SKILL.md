@@ -219,7 +219,7 @@ Publish only within the user's requested scope. When a hosting connector require
 
 ## 分析图与 IP 接续（2026-12-03）
 
-当 Nia 要求增强页面结构、研究深度、信息密度或加入已选猫型 IP 时，先读取 `../nia-content-production/references/analysis-editorial.md`、`market-research-handoff.md` 和 `ip-usage.md`。使用其同源 renderer 中的证据关系图、可比矩阵或分工泳道；按主题阅读任务选结构，不能把三个栏目套同一正文骨架。新快报最多5页含封面，旧帖不包装成新热点。IP 可省略；使用时 target 指当前图内的真实节点/行/泳道，A/B 不设永久主副关系。发布前仍做真实浏览器验收和编辑审查。
+当 Nia 要求增强页面结构、研究深度、信息密度或加入已选猫型 IP 时，先读取 `../nia-content-production/references/analysis-editorial.md`、`market-research-handoff.md` 和 `ip-usage.md`。使用其同源 renderer 中的证据关系图、可比矩阵或分工泳道；按主题阅读任务选结构，不能把三个栏目套同一正文骨架。新快报按实际论证拆页，旧帖不包装成新热点。IP 可省略；使用时 target 指当前图内的真实节点/行/泳道，A/B 不设永久主副关系。发布前仍做真实浏览器验收和编辑审查。
 
 
 ## 模型调用

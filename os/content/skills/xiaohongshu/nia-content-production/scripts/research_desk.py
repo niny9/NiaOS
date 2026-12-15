@@ -61,3 +61,43 @@ def bind(item, selected, column):
         obj['source_ids'] = [new if v == old else v for v in obj['source_ids']]
     validate(pack, post)
     return post, pack, data['case']
+
+
+def validate_surf_argument(bundle):
+    """Check new single-story news packets after source and page binding, never approve them."""
+    from datetime import date, datetime
+
+    if bundle.get('series') != 'surf':
+        raise ValueError('wrong_news_series')
+    claims = {c['id']: c for c in bundle['claims']}
+    sources = {s['id']: s for s in bundle['sources']}
+    as_of = date.fromisoformat(bundle['as_of'])
+    seen, facts, judgments = set(), set(), []
+    for page in bundle['pages']:
+        claim = claims[page['claim_ids'][0]]
+        text = ''.join(claim['text'].casefold().split()).strip('。！？!?')
+        if not text or text in seen:
+            raise ValueError('repeated_news_claim')
+        seen.add(text)
+        if claim['kind'] == 'fact' and claim['status'] in ('reported', 'verified'):
+            facts.update(claim['source_ids'])
+        if claim.get('core') and claim['kind'] == 'inference':
+            judgments.append(claim)
+    if not any(sources[s]['kind'] == 'official' for s in facts):
+        raise ValueError('news_primary_fact_missing')
+    dates = [datetime.fromisoformat(sources[s]['published_at'].replace('Z', '+00:00')).date()
+             for s in facts if sources[s].get('published_at')]
+    if not dates or any(d > as_of for d in dates):
+        raise ValueError('news_dated_source_missing')
+    if not judgments:
+        raise ValueError('news_decision_missing')
+    for claim in judgments:
+        counter = claim.get('counterevidence') or {}
+        parts = [claim.get('reasoning'), counter.get('description'), claim.get('limitations')]
+        if not facts.intersection(claim['source_ids']) or not counter.get('source_ids'):
+            raise ValueError('news_evidence_unlinked')
+        if not all(isinstance(x, str) and x.strip() for x in parts):
+            raise ValueError('news_reasoning_missing')
+        normalized = {''.join(x.casefold().split()).strip('。！？!?') for x in parts}
+        if len(normalized) != len(parts) or seen.intersection(normalized):
+            raise ValueError('news_recycled_explanation')
