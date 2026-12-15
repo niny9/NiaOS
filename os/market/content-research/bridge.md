@@ -13,7 +13,7 @@
 - 论点：`id/text/kind/status/source_ids/limitations`；kind 为 fact/inference/opinion/plan。推断补 reasoning；核心事实不能为 hypothesis/unverified。保留官方声称 reported，不能自动升级为独立实证。
 - 核心论点记录 `counter_search`（searched/found/not_searched），反证用 `counterevidence:{source_ids:[...]}`；未搜索会警告。`independent_required:true` 至少两组原始来源；这只检查标记，不鉴定其真实独立性。
 - `relations`：from/to 指论点 ID，type 为 supports/contradicts/enables/constrains/sequence/hypothesis/causes，附 label/source_ids；causes 还须 causal_basis，人工审查研究设计是否足以支持因果。
-- `pages`：claim_ids/role/diagram_type（evidence_graph/matrix/swimlane/other）；快报总页数至多5，含封面。正文与独立封面分目录时，合计仍受此约束。
+- `pages`：claim_ids/role/diagram_type（evidence_graph/matrix/swimlane/other）；快报按实际论证拆页，逐页核对来源。
 - Build 的计划不能带已核验成果；observed 的 outcome 需 artifact_refs。结构检查不读取或鉴定产物真实性，原件另行核验。
 
 PASS 仅说明结构完整，`publication_ready` 永远为 false。它不证明来源可靠、作者资历、论点属实、研究深度、图片许可或传播效果。审核者仍须阅读原文、核对数据、比较解释并判断哪些证据改变了读者行动。

@@ -456,9 +456,6 @@ def validate_bundle(bundle: Any) -> Dict[str, Any]:
         if not isinstance(pages, list):
             errors.append("pages must be array")
         else:
-            if series == 'surf' and len(pages) > 5:
-                errors.append(f"surf series pages cannot exceed 5, got {len(pages)}")
-
             for idx, page in enumerate(pages):
                 if not isinstance(page, dict):
                     errors.append(f"page[{idx}] must be object")
