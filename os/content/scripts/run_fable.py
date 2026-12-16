@@ -144,6 +144,11 @@ def main():
         "status": "success",
         "elapsed_seconds": elapsed,
     }
+    usage = model_usage[model_requested]
+    for key, field in [("inputTokens", "input_tokens"), ("outputTokens", "output_tokens"),
+                       ("cacheReadInputTokens", "cache_read_tokens"), ("cacheCreationInputTokens", "cache_write_tokens")]:
+        value = usage.get(key) if isinstance(usage, dict) else None
+        receipt[field] = value if type(value) is int and value >= 0 else None
     if cost is not None:
         receipt["cost_usd"] = cost
 

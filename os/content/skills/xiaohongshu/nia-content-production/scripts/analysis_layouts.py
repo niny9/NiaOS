@@ -87,8 +87,8 @@ def validate_page(p):
             if f not in ip:
                 raise ValueError(f"ip missing: {f}")
         if ip['role'] not in ('guide','question','reviewer'):raise ValueError('invalid IP role')
-        if ip['variant'] not in ['A', 'B']:
-            raise ValueError("ip variant must be A or B")
+        if ip['variant'] not in ['A', 'B', 'NeoOS2']:
+            raise ValueError("unknown IP variant")
         if not ip['says'] or len(ip['says']) > 55:
             raise ValueError("ip says must be 1-55 chars")
         if not ip['target']:
@@ -339,7 +339,7 @@ def _render_ip(ip, input_dir):
     if not ip:
         return ''
     img = _embed_image(ip['image'], input_dir)
-    return f'<div class="ip-callout" data-ip-target="{html.escape(ip["target"])}"><img src="{img}" alt="猫型讲解角色" class="ip-image"><div class="ip-bubble"><div class="ip-says">{html.escape(ip["says"])}</div><div class="ip-target">{ {"guide":"看这里", "question":"追问这一处", "reviewer":"核验这一处"}[ip["role"]] }</div></div></div>'
+    return f'<div class="ip-callout" data-ip-target="{html.escape(ip["target"])}"><img src="{img}" alt="讲解角色" class="ip-image"><div class="ip-bubble"><div class="ip-says">{html.escape(ip["says"])}</div><div class="ip-target">{ {"guide":"看这里", "question":"追问这一处", "reviewer":"核验这一处"}[ip["role"]] }</div></div></div>'
 
 def render_page(p, index, series, phase, input_dir):
     validate_page(p)

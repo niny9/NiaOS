@@ -129,7 +129,7 @@ def story_markup(story, n, total, cat, input_dir):
             + figure_markup(story["figure"], story["sources"], input_dir)
             + f'<section class="facts"><h2>发生了什么</h2><p>{field(story, "fact")}</p>'
             f'<p class="scope">{field(story, "limit")}</p></section>'
-            f'<aside class="editor-note">{cat}<div class="comment"><small>值班猫批注</small>'
+            f'<aside class="editor-note">{cat}<div class="comment"><small>Nia 批注</small>'
             f'<p>{field(story, "note")}</p></div></aside>'
             + footer("公开资料整理", field(story, "footer")))
 
@@ -143,15 +143,38 @@ def wrap(content, classes, n, anchor=""):
 def render(spec, input_dir):
     date.fromisoformat(spec["date"])
     stories = spec["stories"]
-    if not 5 <= len(stories) <= 7:
-        raise ValueError("Digest requires five to seven verified stories")
+    if not stories:
+        raise ValueError("Digest needs verified stories")
+    from research_desk import check_copy
+    seen = set()
+    for story in stories:
+        fact = ''.join(story['fact'].casefold().split())
+        if not fact or fact in seen:
+            raise ValueError("Duplicate or missing story")
+        seen.add(fact)
+        links(story['sources'])
+        for ref in story['sources']:
+            for key in ('locator','summary','origin_group'):
+                field(ref,key)
+        groups = {ref['origin_group'].strip().casefold() for ref in story['sources']}
+        originals = {ref['url'].split('#')[0].split('?')[0] for ref in story['sources']}
+        if min(len(groups),len(originals)) < 2 or not any(ref.get('kind')=='official' for ref in story['sources']):
+            raise ValueError("Primary and independent evidence required")
+        for key in ('fact','limit','note'):
+            field(story,key)
+        if len({story[k].strip() for k in ('fact','limit','note')}) != 3:
+            raise ValueError("Separate fact, limitation and judgment required")
+        check_copy(json.dumps({k:v for k,v in story.items() if k!='sources'},ensure_ascii=False),
+                   ' '.join(ref['summary'] for ref in story['sources']))
     if not 1 <= len(spec["tags"]) <= 3:
         raise ValueError("The cover needs one to three topic tags")
     if any(story.get("tone") not in TONES for story in stories):
         raise ValueError("Invalid story tone")
     total = len(stories) + 2
-    cat = image(SKILL / "assets/ip/cat-a.png", "Nia 值班折耳猫")
-    rest = image(SKILL / "assets/ip/cat-b.png", "Nia 值班趴猫")
+    from control import surf_identity
+    identity, asset = surf_identity(review=spec.get("review_only") is True)
+    cat = image(asset, "NeoOS 2.0 · " + identity["asset_status"]) if asset else ""
+    rest = cat
     pages = [wrap(cover(spec, total, cat), "cover", 1), wrap(directory(spec, total, rest), "index", 2)]
     for i, story in enumerate(stories, 1):
         content = story_markup(story, i + 2, total, cat, input_dir)
@@ -177,6 +200,8 @@ def main():
     (target / "publication.html").write_text(html)
     manifest = {"series": "surf", "format": "digest", "page_count": 2 + len(doc["stories"]),
                 "canvas_width": WIDTH, "canvas_height": HEIGHT, "status": "html_generated_not_browser_verified"}
+    from control import surf_identity
+    manifest["neoos"], _ = surf_identity(review=doc.get("review_only") is True)
     (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 
 

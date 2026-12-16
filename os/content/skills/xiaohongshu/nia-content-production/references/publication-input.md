@@ -26,7 +26,7 @@
 
 矩阵：columns、rows[{id,criterion,cells:[{text,source_ids}],implication}]，同一维度同口径比较。泳道：stages、lanes[{id,actor,cells:[{action,artifact,status,source_ids}]}]，status 为 done/planned/unknown；dependencies 指向 laneID/stageIndex，用于交接关系，不冒充因果。
 
-可选 ip{variant:A/B,image:本地位图路径,role:guide/question/reviewer,says,target}。target 必须是当前图的节点、行或泳道 ID。两种已选猫图位于 assets/ip，文字与批注在 HTML 内；不把生成 IP 当作证据。无助于理解时省略。
+速报按账号规范读取 NeoOS 2.0，模板预览可使用已登记候选图。历史输入仍可解析。可选 ip{variant:NeoOS2/A/B,image:本地位图路径,role:guide/question/reviewer,says,target}。target 必须是当前图的节点、行或泳道 ID。两种已选猫图位于 assets/ip，文字与批注在 HTML 内；不把生成 IP 当作证据。无助于理解时省略。
 
 正式制作前完成 Market 的 research-bundle 交接与人工论证审查。顶层若提供 research_bundle 相对路径，渲染会校验其结构并核对栏目；结构失败不能继续。单独封面与正文导出时，正文输入设 external_cover_pages:1，检查器据此合计总页数；封面已在 pages 中则设0。快报按实际输出计数。技术验收不评判内容深度或发布效果。
 
@@ -34,3 +34,5 @@
 ## 当前发布视觉
 
 省略 `visual_profile` 时，正文默认使用 Nia 编辑视觉。证据图、对照矩阵、泳道、行动页调用柔和编辑组件。其他已有结构保留内容和构图，使用同一套较轻的字体、边线和来源样式。图文与视频插片仍各用原定画幅。显式 `visual_profile: legacy` 用于复现历史正文。独立封面默认使用更新后的编辑视觉。案例档案只用于复盘。
+
+非模板排版前提供 research_bundle。逐页标题对应 role，保留绑定的论点原文，数字及单位对应本页证据。未通过预检时保留文稿和缺项，不启动 HTML 或截图。模板仅供版式测试。

@@ -107,6 +107,10 @@ def visual_profile(page, default):
 
 
 def page_html(p,index,series,phase,input_dir,profile=None):
+    if series == "surf" and p.get("ip"):
+        from control import surf_identity
+        _, asset = surf_identity(review=phase == "template")
+        p = dict(p, ip=dict(p["ip"], variant="NeoOS2", image=str(asset)) if asset else None)
     if profile is None:
         profile = visual_profile(p, 'nia-editorial')
     if profile == 'soft-editorial':
@@ -144,11 +148,33 @@ def base_page_html(p,index,series,phase,input_dir):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--input',required=True);ap.add_argument('--output',required=True);ap.add_argument('--medium',choices=['image','video'],default='image');args=ap.parse_args()
     src=Path(args.input).resolve();out=Path(args.output).resolve();data=json.loads(src.read_text());validate(data)
+    if data['phase'] != 'template' and not data.get('research_bundle'):
+        raise ValueError('research_bundle_required_before_html')
     if data.get('research_bundle'):
         from control import check_research_file,resolve_path
         bundle,check=check_research_file(resolve_path(data['research_bundle'],src.parent))
         if check['status']!='PASS':raise ValueError('research bundle failed: '+str(check['errors']))
         if bundle['series']!=data['series']:raise ValueError('research bundle series mismatch')
+        if data['phase'] != 'template':
+            from research_desk import check_copy, digest
+            sources = {s['id']: s for s in bundle['sources']}
+            claims = {c['id']: c for c in bundle['claims']}
+            if len(data['pages']) != len(bundle['pages']):
+                raise ValueError('research_page_count_mismatch')
+            for page, binding in zip(data['pages'], bundle['pages']):
+                tied = [claims[k] for k in binding['claim_ids']]
+                refs = {k for c in tied for k in c['source_ids']}
+                urls = {sources[k]['url'] for k in refs}
+                shown = {s['url'] for s in page.get('sources', [])}
+                if page.get('source_url'):
+                    shown.add(page['source_url'])
+                if not refs or not shown.issubset(urls) or page['title'] != binding['role']:
+                    raise ValueError('research_page_binding_mismatch')
+                visible = json.dumps(page, ensure_ascii=False)
+                if not all(c['text'] in visible for c in tied):
+                    raise ValueError('research_claim_text_changed')
+                check_copy(visible, ' '.join(sources[k]['summary'] for k in refs))
+            review_sha = digest([bundle,data])
     protected={src}|({resolve_path(data['research_bundle'],src.parent)} if data.get('research_bundle') else set())|{(src.parent/p['image']).resolve() for p in data['pages'] if p.get('image')}
     if protected.intersection({out/'publication.html',out/'manifest.json'}):raise ValueError('output would overwrite input')
     profiles = [visual_profile(p, data.get('visual_profile', 'nia-editorial')) for p in data['pages']]
@@ -165,6 +191,8 @@ def main():
     document='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAMES[data['series']]+'</title><style>'+(STYLE+layouts.STYLE+analysis.STYLE+skin_style).replace('height:1440px','height:'+str(height)+'px')+'</style></head><body>'+pages+'<script>'+SCRIPT.replace('1440*s',str(height)+'*s')+'</script></body></html>'
     out.mkdir(parents=True,exist_ok=True);(out/'publication.html').write_text(document)
     manifest={'series':data['series'],'phase':data['phase'],'visual_profile':data.get('visual_profile','nia-editorial'),'rendered_profiles':profiles,'page_count':len(data['pages']),'external_cover_pages':data.get('external_cover_pages',0),'publication_page_count':len(data['pages'])+data.get('external_cover_pages',0),'canvas_width':1080,'canvas_height':height,'medium':args.medium,'contains_embedded_local_images':any(p.get('image') or p.get('photo') or p.get('ip') or p.get('proof_pair') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'local_only_photo':any(p.get('image') or p.get('photo') or any(x.get('image') for x in p.get('panels',[])) for p in data['pages']),'status':'html_generated_not_browser_verified','image_provenance':'local_originals_or_declared_generated_ip; see input spec','public_release':'unverified'}
+    if data['phase'] != 'template':
+        manifest['editorial_sha256']=review_sha
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest))
 
 if __name__=='__main__':main()

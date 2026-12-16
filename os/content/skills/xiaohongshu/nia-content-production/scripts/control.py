@@ -16,6 +16,27 @@ from typing import Dict, List, Optional, Any
 from urllib.parse import urlsplit
 
 
+def surf_identity(review=False, directory=None):
+    """Resolve only the local, hash-bound NeoOS 2 PNG. A study cannot become release art."""
+    directory = Path(directory) if directory else Path.home() / 'content-os/data/editorial/neoos'
+    policy = {"spec": "accounts/nia-ai/ip/README.md", "release_approved": False,
+              "version": "2.0", "asset_status": "reference_missing"}
+    for state in (("approved", "candidate") if review else ("approved",)):
+        manifest = directory / (state + ".json")
+        if not manifest.exists():
+            continue
+        meta = json.loads(manifest.read_text(encoding="utf-8"))
+        png = directory / (state + ".png")
+        raw = png.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if (png.is_symlink() or not raw.startswith(b'\x89PNG\r\n\x1a\n')
+                or meta.get("version") != policy["version"] or meta.get("sha256") != digest
+                or meta.get("state") != state or meta.get("owner_approved") is not (state == "approved")):
+            raise ValueError("NeoOS asset does not match the registered identity")
+        return {**policy, "asset_status": state, "asset_sha256": digest}, png
+    return policy, None
+
+
 def resolve_path(path_str: str, base: Optional[Path] = None) -> Path:
     """Resolve path safely, prevent traversal attacks."""
     path_obj = Path(path_str)
@@ -737,6 +758,8 @@ def cmd_route(args):
         "approved_reference": "requires_separate_reference",
         "release_approved": False,
     })
+    if args.series == "surf":
+        result["brand_identity"]["neoos"], _ = surf_identity(review=True)
     result["production_status"] = config["status"]
     if args.input_kind == "html":
         result["html_note"] = routing["html"]["note"]

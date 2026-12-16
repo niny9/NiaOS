@@ -101,3 +101,43 @@ def validate_surf_argument(bundle):
         normalized = {''.join(x.casefold().split()).strip('。！？!?') for x in parts}
         if len(normalized) != len(parts) or seen.intersection(normalized):
             raise ValueError('news_recycled_explanation')
+
+
+def check_copy(text, material):
+    """Catch ungrounded quantities. A literal match alone cannot establish truth."""
+    import re
+    def amounts(value):
+        clean = re.sub(r'https?://\S+', '', value).replace('％', '%')
+        return set(re.findall(r'(?<!\d)(?<!\d\.)\d+(?:\.\d+)?(?:%|倍|万人|万元|亿美元|万|亿|元|美元|人次|天|年|月|日|小时|分钟|秒|个百分点|[kK][mM]?)', re.sub(r'(?<=\d)[ \t]+(?=\D)', '', clean)))
+    if not text.strip() or not material.strip():
+        raise ValueError('editorial_material_required')
+    if amounts(text) - amounts(material):
+        raise ValueError('editorial_quantity_unbound')
+    if re.search(r'待补(?:证据|来源|数据)|待核实|来源[：:]\s*待|TODO\b|\{\{.+?\}\}', text, re.I):
+        raise ValueError('editorial_unresolved_placeholder')
+
+
+def review_copy(bundle, post, visible=None):
+    report = validate(bundle, post)
+    if bundle['series'] == 'surf':
+        validate_surf_argument(bundle)
+    sources = {s['id']: s for s in bundle['sources']}
+    if len(sources) != len(bundle['sources']) or len({s['url'].split('#')[0] for s in sources.values()}) != len(sources):
+        raise ValueError('duplicate_research_source')
+    if visible is not None and len(visible) != len(post['slides']):
+        raise ValueError('visible_page_count_mismatch')
+    evidence = {key: s['summary'] for key, s in sources.items()}
+    check_copy('\n'.join(post['titles'] + [post['body']]), '\n'.join(evidence.values()))
+    seen = set()
+    for i, slide in enumerate(post['slides']):
+        key = ''.join(slide['text'].casefold().split())
+        if key in seen:
+            raise ValueError('duplicate_editorial_page')
+        seen.add(key)
+        copy = [slide['title'], slide['text']]
+        if visible is not None:
+            copy.append(visible[i])
+        check_copy('\n'.join(copy), '\n'.join(evidence[k] for k in slide['source_ids']))
+    return {'research': report, 'policy': 'evidence-before-html-v1',
+            'review_sha256': digest([bundle, post, visible, hashlib.sha256(Path(__file__).read_bytes()).hexdigest()]),
+            'human_approved': False, 'new_model_calls': 0, 'release_approved': False}
