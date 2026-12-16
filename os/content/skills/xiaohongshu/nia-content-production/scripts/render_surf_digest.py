@@ -65,7 +65,7 @@ def image(path, alt):
 
 
 def masthead(n, total, section):
-    return (f'<header class="masthead"><span class="wordmark">Nia · AI 冲浪速报</span>'
+    return (f'<header class="masthead"><span class="wordmark">AI 冲浪速报</span>'
             f'<span class="page-number">{n:02d} / {total:02d}　{section}</span></header>')
 
 
@@ -75,11 +75,11 @@ def footer(left, right):
 
 def cover(doc, total, cat):
     tags = "".join(f"<span>{escape(tag)}</span>" for tag in doc["tags"])
-    return (masthead(1, total, "周末版") + f'<p class="cover-date">{field(doc, "date_label")}</p>'
+    return (masthead(1, total, "本期问题")
             + headlines(doc) + f'<p class="cover-deck">{field(doc, "deck")}</p>'
             f'<div class="tags">{tags}</div><div class="cover-art">{cat}'
             f'<p class="speech">{field(doc, "cover_note")}</p></div>'
-            + footer("这期新闻范围", field(doc, "window")))
+            + footer("阅读目录", "下一页"))
 
 
 def directory(doc, total, cat):
@@ -89,7 +89,7 @@ def directory(doc, total, cat):
             f'<li><a href="#story-{i}"><span class="ordinal">{i + 2:02d}</span>'
             f'<span class="listing"><strong>{field(story, "menu")}</strong>'
             f'<small>{field(story, "menu_deck")}</small></span>'
-            f'<small class="timestamp">{field(story, "date")}<br>{field(story, "publisher")}</small></a></li>'
+            f'<small class="timestamp">{field(story, "publisher")}</small></a></li>'
         )
     return (masthead(2, total, "目录") + "<h1>按你手上的活翻</h1>"
             f'<p class="deck">{field(doc, "index_deck")}</p><ol class="directory">{"".join(entries)}</ol>'
@@ -124,12 +124,12 @@ def figure_markup(figure, sources, input_dir):
 
 def story_markup(story, n, total, cat, input_dir):
     return (masthead(n, total, field(story, "category"))
-            + f'<p class="kicker">{field(story, "product")} / {field(story, "date")}</p>'
+            + f'<p class="kicker">{field(story, "product")}</p>'
             + headlines(story) + f'<p class="deck">{field(story, "deck")}</p>'
             + figure_markup(story["figure"], story["sources"], input_dir)
             + f'<section class="facts"><h2>发生了什么</h2><p>{field(story, "fact")}</p>'
             f'<p class="scope">{field(story, "limit")}</p></section>'
-            f'<aside class="editor-note">{cat}<div class="comment"><small>Nia 批注</small>'
+            f'<aside class="editor-note">{cat}<div class="comment"><small>我的判断</small>'
             f'<p>{field(story, "note")}</p></div></aside>'
             + footer("公开资料整理", field(story, "footer")))
 

@@ -15,6 +15,10 @@ metadata:
 
 小红书栏目走下文分流。商单进 `nia-xhs-brand-collab`，承接已确认 Brief 和审批稿。技术播客进 `the-z-prompt-solo-workflow`，研究口播进 `research-podcast-tts`；已有语音或拍摄素材交视频 Skill。公众号进 [文章与草稿](../../wechat/wechat-draft/SKILL.md)。独立视频按素材和交付类型选用 `nia-video-editing-os` 或 `content-os-video-edit`。发布和数据回收按相应平台的真实回执与内容授权执行。
 
+## AI 冲浪速报单题稿
+
+只处理已选定的小红书 AI 账号速报。用外部信源核对读者当下要做的决定，找一个改变答案的反例。先按“说人话”和 Humanizer-zh 校正文稿，再按[刊物流程](references/surf-digest.md)跑本地复核。审核前不出图，改稿后重验。人工确认前不得启用自动生成或扩展栏目。
+
 ## 账号与渠道范围
 
 这里的三栏目、封面、发布画幅、标题正文、频率和指标属于 **Content OS → AI 小红书账号（Nia | AI Product Builder）→ 小红书渠道**，不是 Content OS 的所有账号与渠道规则。栏目仍为 AI 冲浪速报、文科生拆 AI、Build in Public。当前 research-upgrade 三张样页是简洁结构验版，用户已指出逻辑浅，内容深度未通过；不得将技术验收或允许归档解释为发布与深度验收通过。后续制作须补主题事实、机制、竞争解释、反证和条件影响，不能仅扩充节点或加装饰。
