@@ -1,0 +1,22 @@
+{
+  "repository": "NEXUS99991/nexis-content-flow-docker",
+  "revision": "d165e319aa00ded648aa5fae240c364c937e03d8",
+  "columns": {
+    "hotspots": {
+      "SKILL.md": "548955310c381a2dfca744ade71b01e8668e94cadac3abaa46a3023b2b1cd0f7",
+      "references/reference-article.md": "950d846ca66408c6a2d42ae0e836c48cb2dde5f5c9c896b3aac9bd19c0b3c768"
+    },
+    "model-tests": {
+      "SKILL.md": "9849c9a3e512aac369c140ca0e854f6cb7efcfddb80c9bcd4ae402cfc7c544d1",
+      "references/reference-article.md": "5b6cd4920a4f67223146d2658defc6ee301495a533137bdb5f21c012018a45ae"
+    },
+    "skill-breakdown": {
+      "SKILL.md": "959643be93bf14f8028548863b65a19a3a3d10cf9de709c86aace6e7467194c4",
+      "references/reference-article.md": "1a034ea4589f286d3c89c328110de28055db8a8b1f3ef147c1900c0d462bd7af"
+    }
+  },
+  "publisher": {
+    "SKILL.md": "1e968542f16fec9140e3e41486798210fe107073ba11fa02a5bf934247e9f648",
+    "scripts/nexis_wechat.py": "a924decb6a1765f42c3b8dd5b66c15ce5914529ae84bdc799faf8c8a05ecf8c1"
+  }
+}
