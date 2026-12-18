@@ -12,7 +12,7 @@
 
 同一任务目录内，research-bundle.json 保存来源、主张和反证，post.json 保存全文，layout-copy.json 按页保存 section 与 lines。decision.json 分别记录 reader_question、alternative、decision、failure_signal、outcome 和 source_limit。禁止把拟议实验写成结果。页面按内容分段，日期留在证据层，不加反复署名。
 
-运行 `python3 scripts/surf_review.py review "$TASK" "$DEAI" personal_nia_ai xhs notes`。DEAI 指向版本锁定的 deai.py。三个本地子进程分别核对论据、文字、决策，按输入和规则复用。仍需原生产流程全文校验和编辑逐项查证，任何一项失败都退回正文。发布、回采和视觉确认沿用工作台权限。
+运行 `python3 scripts/surf_review.py review "$TASK" "$DEAI" personal_nia_ai xhs notes`。DEAI 指向版本锁定的 deai.py。四项本地复核分别检查论据、语言、决策和完整文稿。全文检查使用已安装的 deai.py 和词表，词表变化只重跑全文检查。记录 copy_id，改样式或换规则不会自动解除同一正文的退修要求。仍需原生产流程全文校验和编辑逐项查证，任何一项失败都退回正文。发布、回采和视觉确认沿用工作台权限。
 
 用 feedback.json 的 revision 和 items 关联被反馈版本。每项绑定 scope、revision、source_ref、question 和 kind。owner_edit 退回修订，reader_question 只触发外部核查，performance 需真实 published_id、window（24h 或 7d）、reads、saves、follows。follow-up.json 只列后续动作，不自动选题。
 

@@ -45,3 +45,28 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'incomplete'):
             gate.follow_up(gate.SCOPE,rev,[row])
         self.assertEqual(gate.follow_up(gate.SCOPE,rev,[dict(row,follows=0)])['queue'][0]['action'],'compare_same_window')
+
+    def test_conflicting_analytics(self):
+        rev='a'*64
+        row=dict(scope=gate.SCOPE,revision=rev,kind='performance',question='反馈',source_ref='receipt',
+                 window='24h',published_id='external',reads=100,saves=1,follows=0)
+        with self.assertRaisesRegex(ValueError,'conflicting_observation'):
+            gate.follow_up(gate.SCOPE,rev,[row,dict(row,saves=2)])
+
+    def test_checker_failure_cannot_pass(self):
+        with patch.object(gate.subprocess, 'run') as check:
+            check.return_value.returncode=1
+            with self.assertRaisesRegex(ValueError, 'language_blocked'):
+                gate.check_editorial_text(dict(titles=['稿件'],body='正文',slides=[]),'原文','deai.py')
+
+    def test_changed_policy_cannot_clear_owner_revision(self):
+        import tempfile
+        import json
+        rev='1'*64
+        with tempfile.TemporaryDirectory() as tmp:
+            record=dict(revision=rev,copy_id='2'*64,items=[dict(scope=gate.SCOPE,revision=rev,
+                        kind='owner_edit',source_ref='receipt',question='重写正文')])
+            Path(tmp,'feedback.json').write_text(json.dumps(record))
+            with patch.object(gate,'preflight',return_value=dict(revision='3'*64,copy_id='2'*64)):
+                with self.assertRaisesRegex(ValueError,'revision_requested'):
+                    gate.review_folder(tmp,gate.SCOPE,None)

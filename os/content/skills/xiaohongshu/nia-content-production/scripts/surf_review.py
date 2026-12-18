@@ -63,8 +63,32 @@ def review_decision(bundle, memo):
     return {'decision_sha256':desk.digest(memo),'status':'proposal','observed_lift':None}
 
 
+def check_editorial_text(post, material, checker):
+    """Use the installed offline linter on the complete manuscript, without external URLs."""
+    lines = post['titles'] + [post['body']] + [
+        slide['title'] + '\n' + slide['text'] for slide in post['slides']]
+    text = '\n'.join(lines)
+    reports = {}
+    with tempfile.TemporaryDirectory() as work:
+        copy = Path(work) / 'editorial.txt'
+        notes = Path(work) / 'material.txt'
+        copy.write_text(text, encoding='utf-8')
+        notes.write_text(material, encoding='utf-8')
+        tests = {'language': ['scan', str(copy), '--profile', 'analysis', '--require-material'],
+                 'facts': ['check-facts', str(copy), '--source', str(notes)]}
+        for label, args in tests.items():
+            result = subprocess.run([sys.executable, '-I', '-B', str(checker), *args, '--json'],
+                                    env={'LANG':'en_US.UTF-8'}, capture_output=True,
+                                    text=True, timeout=25, check=False)
+            if result.returncode or json.loads(result.stdout).get('pass') is not True:
+                raise ValueError('manuscript_' + label + '_blocked')
+            reports[label] = 'passed'
+    return dict(reports, manuscript_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                evidence_sha256=hashlib.sha256(material.encode()).hexdigest())
+
+
 def worker(role, payload):
-    return {'evidence':review_evidence,'language':review_language,'decision':review_decision}[role](*payload)
+    return {'evidence':review_evidence,'language':review_language,'decision':review_decision,'manuscript':check_editorial_text}[role](*payload)
 
 
 def preflight(folder, scope, checker):
@@ -75,14 +99,21 @@ def preflight(folder, scope, checker):
     bundle,post,screens,memo=[load(k) for k in ('research-bundle','post','layout-copy','decision')]
     if bundle['series']!='surf':
         raise ValueError('wrong_column')
+    checker = Path(checker).resolve(strict=True)
+    if checker.name != 'deai.py':
+        raise ValueError('unexpected_manuscript_checker')
+    blacklist = checker.parent.parent / 'references' / 'blacklist.json'
+    material = '\n'.join(s['title'] + '\n' + s['summary'] for s in bundle['sources'])
     modules=[Path(__file__),Path(desk.__file__),Path(copy_review.__file__),
-             Path(desk.__file__).resolve().parents[5]/'market/content-research/content_handoff.py',Path(checker)]
+             Path(desk.__file__).resolve().parents[5]/'market/content-research/content_handoff.py']
     policy=desk.digest([hashlib.sha256(p.read_bytes()).hexdigest() for p in modules])
     reports={}
     jobs={'evidence':[bundle,post,screens],'language':[post,screens],'decision':[bundle,memo]}
     # Each child only gets its assigned inputs, cannot grant a publishing right and has no API environment.
+    jobs['manuscript'] = [post, material, str(checker)]
     for role,payload in jobs.items():
-        key=desk.digest([scope,role,policy,payload])
+        checks = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (checker, blacklist)] if role == 'manuscript' else []
+        key=desk.digest([scope,role,policy,checks,payload])
         receipt=root/('review-'+role+'.json')
         try:
             old=json.loads(receipt.read_text())
@@ -94,13 +125,13 @@ def preflight(folder, scope, checker):
                 text=True,input=json.dumps(payload,ensure_ascii=False),capture_output=True,
                 env={'LANG':'en_US.UTF-8'},timeout=25)
             if proc.returncode:
-                raise ValueError(role+': '+proc.stderr.strip().splitlines()[-1][:200])
+                raise ValueError(role+': '+(proc.stderr.strip() or 'local review failed').splitlines()[-1][:200])
             result=json.loads(proc.stdout)
             old={'result':result,'key':key,'proof':desk.digest([key,result])}
             store(receipt,old)
         reports[role]={'proof':old['proof'],'reused':valid}
     return {'roles':reports,'revision':desk.digest([r['proof'] for r in reports.values()]),
-            'scope':scope,'new_model_calls':0,'human_approved':False,'publication_allowed':False}
+            'copy_id':desk.digest([scope,post,screens]),'scope':scope,'new_model_calls':0,'human_approved':False,'publication_allowed':False}
 
 
 
@@ -110,6 +141,7 @@ def follow_up(scope, revision, feedback):
         raise ValueError('unknown_revision')
     queue=[]
     seen=set()
+    observations={}
     for item in feedback:
         if tuple(item['scope'])!=SCOPE or item['revision']!=revision:
             raise ValueError('feedback_mismatch')
@@ -123,6 +155,11 @@ def follow_up(scope, revision, feedback):
                 raise ValueError('missing_publication')
             if not all(type(item.get(k)) is int and item[k]>=0 for k in ('reads','saves','follows')):
                 raise ValueError('incomplete_observation')
+            slot=(item['published_id'],item['window'])
+            observation=tuple(item[k] for k in ('reads','saves','follows'))
+            if slot in observations and observations[slot]!=observation:
+                raise ValueError('conflicting_observation')
+            observations[slot]=observation
         key=desk.digest([revision,kind,item['source_ref'],item['question'].strip(),item.get('window')])
         if key not in seen:
             seen.add(key)
@@ -137,7 +174,10 @@ def review_folder(folder, scope, checker):
     if (root/'feedback.json').is_file():
         record=json.loads((root/'feedback.json').read_text())
         queue=follow_up(scope,record['revision'],record['items'])
-        if record['revision']==note['revision'] and any(
+        identifiers = {note['revision'], note['copy_id']}
+        if (root/'package.json').is_file():
+            identifiers.add(hashlib.sha256((root/'package.json').read_bytes()).hexdigest())
+        if (record['revision'] in identifiers or record.get('copy_id') == note['copy_id']) and any(
                 i['action']=='revise_and_recheck' for i in queue['queue']):
             raise ValueError('revision_requested')
         store(root/'follow-up.json',queue)
