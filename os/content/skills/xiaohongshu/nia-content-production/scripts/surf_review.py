@@ -10,6 +10,7 @@ import subprocess
 if __name__=="__main__":sys.path.insert(0,str(Path(__file__).resolve().parent))
 import research_desk as desk
 import copy_review
+import reader_test
 
 SCOPE = ('personal_nia_ai', 'xhs', 'notes')
 
@@ -88,7 +89,7 @@ def check_editorial_text(post, material, checker):
 
 
 def worker(role, payload):
-    return {'evidence':review_evidence,'language':review_language,'decision':review_decision,'manuscript':check_editorial_text}[role](*payload)
+    return {'reader':reader_test.review,'evidence':review_evidence,'language':review_language,'decision':review_decision,'manuscript':check_editorial_text}[role](*payload)
 
 
 def preflight(folder, scope, checker):
@@ -104,11 +105,15 @@ def preflight(folder, scope, checker):
         raise ValueError('unexpected_manuscript_checker')
     blacklist = checker.parent.parent / 'references' / 'blacklist.json'
     material = '\n'.join(s['title'] + '\n' + s['summary'] for s in bundle['sources'])
-    modules=[Path(__file__),Path(desk.__file__),Path(copy_review.__file__),
+    modules=[Path(__file__),Path(reader_test.__file__),Path(desk.__file__),Path(copy_review.__file__),
              Path(desk.__file__).resolve().parents[5]/'market/content-research/content_handoff.py']
     policy=desk.digest([hashlib.sha256(p.read_bytes()).hexdigest() for p in modules])
     reports={}
     jobs={'evidence':[bundle,post,screens],'language':[post,screens],'decision':[bundle,memo]}
+    brief=memo.get('reader_test',{})
+    observations=reader_test.load_observations(root,brief)
+    material+='\n'+reader_test.supporting_material(brief,observations,root)
+    jobs['reader']=[post,bundle,brief,observations]
     # Each child only gets its assigned inputs, cannot grant a publishing right and has no API environment.
     jobs['manuscript'] = [post, material, str(checker)]
     for role,payload in jobs.items():
@@ -164,7 +169,7 @@ def follow_up(scope, revision, feedback):
         if key not in seen:
             seen.add(key)
             queue.append({'action':action,'key':key,'input':item})
-    return dict(queue=queue, human_approved=False, publication_allowed=False,
+    return dict(queue=queue, retrospective=reader_test.retrospective(feedback), human_approved=False, publication_allowed=False,
                 model_calls=0, automatically_generate=False)
 
 
